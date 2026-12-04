@@ -881,6 +881,8 @@ namespace Content.Shared.Preferences
         {
             if (_traitPreferences.Remove("Paracusia"))
                 _traitPreferences.Add("TraitParacusiaAuditory");
+            if (_traitPreferences.Remove("N14BalloonPilotPerk"))
+                _traitPreferences.Add("N14VertibirdPilotPerk");
         }
 
         public HumanoidCharacterProfile Validated(ICommonSession session, IDependencyCollection collection)

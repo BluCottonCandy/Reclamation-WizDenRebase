@@ -1,0 +1,10 @@
+- type: trait
+  id: N14VertibirdPilotPerk
+  name: trait-name-reclamation-aircraft-pilot
+  description: trait-description-reclamation-aircraft-pilot
+  category: Mental
+  cost: 10
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: VertibirdPilotPerk

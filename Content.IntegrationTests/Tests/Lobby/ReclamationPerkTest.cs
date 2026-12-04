@@ -257,6 +257,33 @@ public sealed class ReclamationPerkTest : GameTest
         Assert.That(Content.Server._Misfits.Hallucinations.MentalParacusiaSystem.TierAt(TimeSpan.FromMinutes(minutes)), Is.EqualTo(tier));
     }
 
+    [TestCase(true, false)]
+    [TestCase(false, true)]
+    [TestCase(true, true)]
+    public async Task ExistingPilotTrainingCostsTenOnce(bool balloon, bool vertibird)
+    {
+        await CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var old = new HumanoidCharacterProfile();
+            var picks = new HashSet<ProtoId<TraitPrototype>>();
+            if (balloon)
+                picks.Add("N14BalloonPilotPerk");
+            if (vertibird)
+                picks.Add("N14VertibirdPilotPerk");
+            var profile = new HumanoidCharacterProfile(old.Name, old.FlavorText, old.Species, old.Age, old.Sex,
+                old.Voice, old.Gender, old.Appearance, old.SpawnPriority, new(), old.PreferenceUnavailable,
+                new(), picks, new());
+            var selected = profile.TraitPreferences.Single();
+            Assert.That(selected.Id, Is.EqualTo("N14VertibirdPilotPerk"));
+            Assert.That(SProtoMan.Index(selected).Cost, Is.EqualTo(10));
+            Assert.That(SProtoMan.HasIndex<TraitPrototype>("N14BalloonPilotPerk"), Is.False);
+            var pilot = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            Apply(pilot, selected.Id);
+            Assert.That(SEntMan.HasComponent<Content.Shared._Misfits.Vehicles.Vertibird.VertibirdPilotPerkComponent>(pilot), Is.True);
+        });
+    }
+
     [TestCase(false)]
     [TestCase(true)]
     public async Task ExistingParacusiaPickLoadsOnceWithReclamationSettings(bool alsoSelectedNew)
