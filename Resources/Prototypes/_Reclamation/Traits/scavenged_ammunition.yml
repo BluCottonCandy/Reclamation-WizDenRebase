@@ -708,6 +708,9 @@
   categories:
   - HideSpawnMenu
   components:
+  - type: BulletEmbedChance
+    chance: 0.15
+    fragment: ReclamationBulletFragmentRifle
   - type: Projectile
     damage:
       types:
@@ -725,6 +728,9 @@
   categories:
   - HideSpawnMenu
   components:
+  - type: BulletEmbedChance
+    chance: 0.2
+    fragment: ReclamationBulletFragmentPistol
   - type: Reflective
     reflective:
     - SmallCaliber
@@ -744,6 +750,9 @@
   categories:
   - HideSpawnMenu
   components:
+  - type: BulletEmbedChance
+    chance: 0.2
+    fragment: ReclamationBulletFragmentPistol
   - type: Reflective
     reflective:
     - SmallCaliber
@@ -763,6 +772,9 @@
   categories:
   - HideSpawnMenu
   components:
+  - type: BulletEmbedChance
+    chance: 0.15
+    fragment: ReclamationBulletFragmentRifle
   - type: Projectile
     damage:
       types:
@@ -865,6 +877,9 @@
   categories:
   - HideSpawnMenu
   components:
+  - type: BulletEmbedChance
+    chance: 0.2
+    fragment: ReclamationBulletFragmentPistol
   - type: Reflective
     reflective:
     - SmallCaliber
@@ -884,6 +899,9 @@
   categories:
   - HideSpawnMenu
   components:
+  - type: BulletEmbedChance
+    chance: 0.2
+    fragment: ReclamationBulletFragmentPistol
   - type: Reflective
     reflective:
     - SmallCaliber
@@ -903,6 +921,9 @@
   categories:
   - HideSpawnMenu
   components:
+  - type: BulletEmbedChance
+    chance: 0.15
+    fragment: ReclamationBulletFragmentRifle
   - type: Projectile
     damage:
       types:
@@ -920,6 +941,9 @@
   - HideSpawnMenu
   parent: BaseBullet
   components:
+  - type: BulletEmbedChance
+    chance: 0.25
+    fragment: ReclamationBulletFragmentPellet
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     state: buckshot
@@ -938,6 +962,9 @@
   - HideSpawnMenu
   parent: BaseBullet
   components:
+  - type: BulletEmbedChance
+    chance: 0.25
+    fragment: ReclamationBulletFragmentPellet
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     state: buckshot

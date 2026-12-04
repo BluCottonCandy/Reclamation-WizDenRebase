@@ -163,6 +163,7 @@ namespace Content.Shared.Preferences
             PreferenceUnavailable = preferenceUnavailable;
             _antagPreferences = antagPreferences;
             _traitPreferences = traitPreferences;
+            MigrateTraitPreferences();
             _loadouts = loadouts;
 
             var hasHighPrority = false;
@@ -782,6 +783,7 @@ namespace Content.Shared.Preferences
                 .Where(id => prototypeManager.TryIndex(id, out var antag) && antag.SetPreference)
                 .ToList();
 
+            MigrateTraitPreferences();
             var traits = TraitPreferences
                          .Where(prototypeManager.HasIndex)
                          .ToList();
@@ -873,6 +875,12 @@ namespace Content.Shared.Preferences
                 result.RemoveAll(id => protoManager.Index(id).Reclamation != null);
 
             return result;
+        }
+
+        private void MigrateTraitPreferences()
+        {
+            if (_traitPreferences.Remove("Paracusia"))
+                _traitPreferences.Add("TraitParacusiaAuditory");
         }
 
         public HumanoidCharacterProfile Validated(ICommonSession session, IDependencyCollection collection)

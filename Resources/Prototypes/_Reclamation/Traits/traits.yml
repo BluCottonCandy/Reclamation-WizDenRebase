@@ -179,6 +179,43 @@
     languagesUnderstood:
     - Tribal
 - type: trait
+  id: MisfitsAdamantiumSkeleton
+  name: trait-name-MisfitsAdamantiumSkeleton
+  description: trait-description-MisfitsAdamantiumSkeleton
+  category: Physical
+  cost: 4
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - MisfitsBloodyMess
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: true
+    components:
+    - type: GibModifier
+      ungibbable: true
+- type: trait
+  id: MisfitsBloodyMess
+  name: trait-name-MisfitsBloodyMess
+  description: trait-description-MisfitsBloodyMess
+  category: Physical
+  cost: -6
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - MisfitsAdamantiumSkeleton
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: true
+    components:
+    - type: GibModifier
+      gibThresholdMultiplier: 0.5
+      severThresholdMultiplier: 0.5
+- type: trait
   id: MisfitsPetDogEnclave
   name: trait-name-MisfitsPetDogEnclave
   description: trait-description-MisfitsPetDogEnclave
@@ -1833,6 +1870,24 @@
   specials:
   - !type:AmputateLimbSpecial
     limb: LegRight
+- type: trait
+  id: ReclamationFieldMedic
+  name: trait-name-ReclamationFieldMedic
+  description: trait-description-ReclamationFieldMedic
+  category: Physical
+  cost: 5
+  reclamation:
+    requirements:
+    - kind: Species
+      values:
+      - Gen3Synth
+      - Courser
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: SelfMedic
 - type: trait
   id: ReclamationOutspoken
   name: trait-name-ReclamationOutspoken

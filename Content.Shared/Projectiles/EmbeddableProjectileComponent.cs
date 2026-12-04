@@ -52,4 +52,7 @@ public sealed partial class EmbeddableProjectileComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public EntityUid? EmbeddedIntoUid;
+
+    [DataField]
+    public Content.Shared._Shitmed.Targeting.TargetBodyPart? TargetBodyPart;
 }

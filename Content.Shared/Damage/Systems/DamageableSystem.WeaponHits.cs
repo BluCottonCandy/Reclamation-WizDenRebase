@@ -1,3 +1,8 @@
+using Content.Shared._Shitmed.Targeting;
+using Content.Shared._Misfits.Traits;
+using Content.Shared.Body;
+using Content.Shared.Damage.Prototypes;
+using Robust.Shared.Prototypes;
 using Content.Shared._Misfits.Talents;
 using Content.Shared._Misfits.Talents.Components;
 using Content.Shared.Damage.Components;
@@ -6,6 +11,8 @@ namespace Content.Shared.Damage.Systems;
 
 public sealed partial class DamageableSystem
 {
+    private static readonly ProtoId<DamageModifierSetPrototype> PartDamage = "PartDamage";
+
     public DamageSpecifier ChangeWeaponDamage(Entity<DamageableComponent?> target, DamageSpecifier damage,
         EntityUid? origin, bool ignoreResistances = false)
     {
@@ -24,17 +31,66 @@ public sealed partial class DamageableSystem
         if (spend)
             fortune!.BonusStrikeReady = false;
 
-        var result = ChangeDamage(target, damage, ignoreResistances, origin: attacker);
+        var aim = EntityManager.System<AimedHitSystem>();
+        var aimed = aim.TryResolveAim(attacker, target.Owner, out var part, out var organ);
+        if (aimed)
+            damage *= AimedHitSystem.Multiplier(part);
+
+        DamageSpecifier Strike()
+        {
+            var dealt = ChangeDamage(target, damage, ignoreResistances, origin: attacker, reportApplied: true);
+            if (aimed && dealt.AnyPositive() && !TerminatingOrDeleted(organ))
+                DamageLimb(organ, dealt, attacker);
+            return dealt;
+        }
+
+        var result = Strike();
         if (!spend)
             return result;
 
         if (!result.AnyPositive())
             fortune!.BonusStrikeReady = true;
         else if (!TerminatingOrDeleted(target.Owner))
-            result += ChangeDamage(target, damage, ignoreResistances, origin: attacker);
+            result += Strike();
 
         Dirty(attacker, fortune!);
         return result;
+    }
+
+    public void DamageLimb(EntityUid organ, DamageSpecifier applied, EntityUid? origin = null)
+    {
+        if (!TryComp<InjurableComponent>(organ, out var injurable))
+        {
+            injurable = EnsureComp<InjurableComponent>(organ);
+            injurable.DamageContainer = "OrganicPart";
+            Dirty(organ, injurable);
+        }
+        var injury = EnsureComp<DamageableComponent>(organ);
+        var damage = DamageSpecifier.ApplyModifierSet(applied, ProtoMan.Index(PartDamage));
+        var dealt = ChangeDamage((organ, injury), damage, ignoreResistances: true, interruptsDoAfters: false,
+            origin: origin, ignoreGlobalModifiers: true, reportApplied: true);
+        if (!dealt.AnyPositive() ||
+            !TryComp<LimbIntegrityComponent>(organ, out var integrity) ||
+            !TryComp<OrganComponent>(organ, out var anatomy) || anatomy.Body is not {} patient ||
+            anatomy.Category?.Id == "Torso" || !HasComp<TargetingComponent>(patient))
+            return;
+
+        TryComp<GibModifierComponent>(patient, out var modifier);
+        if (modifier?.Ungibbable == true || (modifier == null && !integrity.NormallySeverable))
+            return;
+
+        var threshold = integrity.SeverDamage * (modifier?.SeverThresholdMultiplier ?? 1f);
+        if (GetTotalDamage((organ, injury)).Float() < threshold)
+            return;
+
+        foreach (var (type, amount) in dealt.DamageDict)
+        {
+            if (amount > 0 && type.Id is "Slash" or "Piercing" or "Blunt" or "Heat" or "Caustic" or "Cold")
+            {
+                EntityManager.System<DetachableOrganSystem>().Detach(organ);
+                return;
+            }
+        }
     }
 
     public bool TryChangeWeaponDamage(Entity<DamageableComponent?> target, DamageSpecifier damage,

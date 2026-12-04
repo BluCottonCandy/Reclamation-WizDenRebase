@@ -123,7 +123,8 @@ public sealed partial class DamageableSystem
         bool ignoreResistances = false,
         bool interruptsDoAfters = true,
         EntityUid? origin = null,
-        bool ignoreGlobalModifiers = false
+        bool ignoreGlobalModifiers = false,
+        bool reportApplied = false
     )
     {
         var damageDone = new DamageSpecifier();
@@ -162,7 +163,7 @@ public sealed partial class DamageableSystem
         var evt = new DamageDealtEvent(damage, origin, interruptsDoAfters);
         RaiseLocalEvent(ent, ref evt);
 
-        return damage;
+        return reportApplied ? evt.Applied ?? damageDone : damage;
     }
 
     /// <summary>

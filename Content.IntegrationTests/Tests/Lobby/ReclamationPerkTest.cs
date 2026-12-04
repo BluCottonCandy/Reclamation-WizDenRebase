@@ -9,6 +9,7 @@ using YamlDotNet.RepresentationModel;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared._ReclamationProject.Blindness;
 using Content.Shared.Body;
+using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Hands.Components;
@@ -39,6 +40,205 @@ public sealed class ReclamationPerkTest : GameTest
     {
         foreach (var special in SProtoMan.Index<TraitPrototype>(id).Specials)
             special.AfterEquip(mob);
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ExistingParacusiaPickLoadsOnceWithReclamationSettings(bool alsoSelectedNew)
+    {
+        await CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var old = new HumanoidCharacterProfile();
+            var picks = new HashSet<ProtoId<TraitPrototype>> { "Paracusia" };
+            if (alsoSelectedNew)
+                picks.Add("TraitParacusiaAuditory");
+            var loaded = new HumanoidCharacterProfile(old.Name, old.FlavorText, old.Species, old.Age, old.Sex,
+                old.Voice, old.Gender, old.Appearance, old.SpawnPriority, new(), old.PreferenceUnavailable,
+                new(), picks, new());
+            var selected = loaded.TraitPreferences.Single();
+            Assert.That(selected.Id, Is.EqualTo("TraitParacusiaAuditory"));
+            Assert.That(SProtoMan.HasIndex<TraitPrototype>("Paracusia"), Is.False);
+            Assert.That(SProtoMan.Index(selected).Cost, Is.EqualTo(-2));
+            var mob = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            Apply(mob, selected.Id);
+            var sounds = SComp<Content.Shared.Traits.Assorted.ParacusiaComponent>(mob);
+            Assert.That(sounds.MinTimeBetweenIncidents, Is.EqualTo(30));
+            Assert.That(sounds.MaxTimeBetweenIncidents, Is.EqualTo(60));
+        });
+    }
+
+    [Test]
+    public async Task BloodyMessOptInAppliesOnlyToItsWearer()
+    {
+        await CreateTestMap();
+        EntityUid ordinary = default, bloody = default;
+        await Server.WaitAssertion(() =>
+        {
+            ordinary = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            bloody = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            Apply(bloody, "MisfitsBloodyMess");
+            var damage = SEntMan.System<DamageableSystem>();
+            void Hit(EntityUid mob, int amount) => damage.ChangeDamage(mob,
+                new DamageSpecifier { DamageDict = { ["Blunt"] = amount } }, ignoreResistances: true);
+            Hit(ordinary, 410);
+            Hit(bloody, 199);
+            Assert.That(SEntMan.IsQueuedForDeletion(bloody), Is.False);
+            Hit(bloody, 1);
+        });
+        await RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.EntityExists(ordinary), Is.True);
+            Assert.That(SEntMan.System<MobStateSystem>().IsDead(ordinary), Is.True);
+            Assert.That(SEntMan.EntityExists(bloody), Is.False);
+        });
+    }
+
+    [TestCase(null, 100, true)]
+    [TestCase(null, 190, false)]
+    [TestCase("MisfitsBloodyMess", 91, true)]
+    [TestCase("MisfitsBloodyMess", 100, false)]
+    [TestCase("MisfitsAdamantiumSkeleton", 300, true)]
+    public async Task LimbSeveranceRespectsCharacterTrait(string? trait, int blunt, bool remains)
+    {
+        await CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var patient = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            if (trait != null)
+                Apply(patient, trait);
+            var aim = SEntMan.System<AimedHitSystem>();
+            Assert.That(aim.TryFindLimb(patient, TargetBodyPart.LeftArm, out var arm), Is.True);
+            SEntMan.System<DamageableSystem>().DamageLimb(arm, new DamageSpecifier { DamageDict = { ["Blunt"] = blunt } });
+            Assert.That(aim.TryFindLimb(patient, TargetBodyPart.LeftArm, out _), Is.EqualTo(remains));
+            Assert.That(aim.TryFindLimb(patient, TargetBodyPart.LeftHand, out _), Is.EqualTo(remains));
+        });
+    }
+
+    [Test]
+    public async Task AssessHealthAndHandheldScanOpenTheSamePatientWindow()
+    {
+        await CreateTestMap();
+        var session = ServerSession!;
+        var original = session.AttachedEntity;
+        EntityUid medic = default, patient = default, scanner = default;
+        NetEntity patientNet = default, medicNet = default;
+        var second = Server.ResolveDependency<IGameTiming>().TickRate;
+        Content.Shared.Verbs.Verb? Assessment() => SEntMan.System<Content.Shared.Verbs.SharedVerbSystem>()
+            .GetLocalVerbs(patient, medic, typeof(Content.Shared.Verbs.Verb)).SingleOrDefault(v => v.Text == "Assess Health");
+        Task CheckWindow(NetEntity? target) => Client.WaitAssertion(() =>
+            Assert.That(CEntMan.System<Content.Client._ReclamationProject.Medical.BioMonitor.BioMonitorUiSystem>().ViewedPatient, Is.EqualTo(target)));
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                medic = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+                patient = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+                patientNet = SEntMan.GetNetEntity(patient);
+                medicNet = SEntMan.GetNetEntity(medic);
+                Server.PlayerMan.SetAttachedEntity(session, medic);
+                Assert.That(Assessment(), Is.Null);
+                Apply(medic, "ReclamationFieldMedic");
+                var verb = Assessment();
+                Assert.That(verb, Is.Not.Null);
+                verb!.Act!.Invoke();
+            });
+            await RunTicksSync(second);
+            await CheckWindow(patientNet);
+            await Server.WaitAssertion(() =>
+            {
+                SEntMan.RemoveComponent<Content.Shared._ReclamationProject.Medical.BioMonitor.SelfMedicComponent>(medic);
+            });
+            await RunTicksSync(2 * second);
+            await CheckWindow(null);
+            await Server.WaitAssertion(() =>
+            {
+                Assert.That(Assessment(), Is.Null);
+                scanner = SSpawnAtPosition("N14HandheldHealthAnalyzer", TestMap.GridCoords);
+                var hands = SEntMan.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
+                Assert.That(hands.TryPickupAnyHand(medic, scanner), Is.True);
+                SEntMan.EventBus.RaiseLocalEvent(scanner, new Content.Shared.Interaction.Events.UseInHandEvent(medic));
+            });
+            await RunTicksSync(second);
+            await CheckWindow(medicNet);
+            await Server.WaitAssertion(() =>
+            {
+                var scan = new Content.Shared.Interaction.AfterInteractEvent(medic, scanner, patient, TestMap.GridCoords, true);
+                SEntMan.EventBus.RaiseLocalEvent(scanner, scan);
+            });
+            await RunTicksSync(2 * second);
+            await CheckWindow(patientNet);
+            await Server.WaitAssertion(() =>
+            {
+                var backup = SSpawnAtPosition("HandheldHealthAnalyzer", TestMap.GridCoords);
+                var hands = SEntMan.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
+                Assert.That(hands.TryPickupAnyHand(medic, backup), Is.True);
+                Assert.That(hands.TryDrop(medic, scanner), Is.True);
+            });
+            await RunTicksSync(2 * second);
+            await CheckWindow(null);
+        }
+        finally
+        {
+            await Server.WaitPost(() => Server.PlayerMan.SetAttachedEntity(session, original));
+        }
+    }
+
+    [TestCase(TargetBodyPart.Head, 5f)]
+    [TestCase(TargetBodyPart.Torso, 10f)]
+    [TestCase(TargetBodyPart.LeftArm, 7f)]
+    [TestCase(TargetBodyPart.RightFoot, 7f)]
+    public async Task AimedHitsAppearOnTheSelectedLimb(TargetBodyPart part, float expected)
+    {
+        await CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var attacker = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            var patient = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            var aim = SEntMan.System<AimedHitSystem>();
+            aim.SelectPart(attacker, part);
+            aim.SelectPart(attacker, TargetBodyPart.All);
+            Assert.That(SComp<TargetingComponent>(attacker).Target, Is.EqualTo(part));
+            var damage = SEntMan.System<DamageableSystem>();
+            var hit = new DamageSpecifier { DamageDict = { ["Blunt"] = 10 } };
+            var dealt = damage.ChangeWeaponDamage(patient, hit, attacker);
+            Assert.That(dealt.GetTotal().Float(), Is.EqualTo(expected).Within(0.01f));
+            var monitor = SEntMan.System<Content.Server._ReclamationProject.Medical.BioMonitor.BioMonitorSystem>();
+            var state = monitor.BuildState(attacker, patient, Content.Shared._ReclamationProject.Medical.BioMonitor.BioMonitorSource.Scanner);
+            Assert.That(state.TotalDamage, Is.EqualTo(expected).Within(0.01f));
+            var hurt = state.Parts.Single(p => p.Damage.Count > 0);
+            Assert.That(hurt.Part, Is.EqualTo((ushort) part));
+            Assert.That(hurt.Health, Is.EqualTo(100f * (1f - expected * 0.8f / 90f)).Within(0.1f));
+            Assert.That(hurt.Damage["Blunt"], Is.EqualTo(expected * 0.8f).Within(0.05f));
+        });
+    }
+
+    [Test]
+    public async Task MonitorListsActualLimbsAndDeepFragments()
+    {
+        await CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var patient = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            var medic = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            var fragment = SSpawnAtPosition("ReclamationBulletFragmentRifle", TestMap.GridCoords);
+            var system = SEntMan.System<Content.Server._ReclamationProject.Medical.BioMonitor.BioMonitorSystem>();
+            var source = Content.Shared._ReclamationProject.Medical.BioMonitor.BioMonitorSource.Scanner;
+            var part = Content.Shared._Shitmed.Targeting.TargetBodyPart.LeftFoot;
+            Assert.That(system.EmbedFragment(fragment, patient, part), Is.True);
+            var state = system.BuildState(medic, patient, source);
+            Assert.That(state.Parts.Count(p => !p.Missing && p.Health == 100), Is.EqualTo(10));
+            var foot = state.Parts.Single(p => p.Part == (ushort) part);
+            Assert.That(foot.Embedded.Single().NeedsTool, Is.True);
+            var hemostat = SSpawnAtPosition("Hemostat", TestMap.GridCoords);
+            Assert.That(SEntMan.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>().TryPickupAnyHand(medic, hemostat), Is.True);
+            Assert.That(system.BuildState(medic, patient, source).Parts.Single(p => p.Part == (ushort) part).Embedded.Single().NeedsTool, Is.False);
+            system.RemoveFragment((fragment, SComp<Content.Shared._ReclamationProject.Medical.BioMonitor.BulletFragmentComponent>(fragment)), medic);
+            Assert.That(system.HasStuckFragments(patient), Is.False);
+            Assert.That(SEntMan.HasComponent<Content.Shared._ReclamationProject.Medical.BioMonitor.LodgedBulletFragmentComponent>(fragment), Is.False);
+            Assert.That(system.BuildState(medic, patient, source).Parts.SelectMany(p => p.Embedded), Is.Empty);
+        });
     }
 
     [Test]

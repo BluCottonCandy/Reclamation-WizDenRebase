@@ -324,6 +324,14 @@ trait-description-LanguageTribal = You can understand and speak the local Tribal
 
 trait-description-LanguageTribalGeneral = You can understand and speak the local Tribal language. Were you from the Tribe?
 
+trait-description-MisfitsAdamantiumSkeleton =
+    Whether though augmentation or mutation, your bones are especially resistant to trauma.
+    Your limbs are impossible to sever from your body through any means but surgery.
+
+trait-description-MisfitsBloodyMess =
+    You're [color=yellow]doubly prone[/color] to [color=red]dismemberment[/color] and [color=red]exploding into gore[/color].
+    Hope you know a good doctor...
+
 trait-description-MisfitsPetDogEnclave =
     You have an Enclave-issued cybernetic dog that follows you.
     A butchered but serviceable cybernetic canine in Enclave olive, loyal to its scientist handler.
@@ -692,6 +700,10 @@ trait-name-LanguageSpanish = Spanish Language
 trait-name-LanguageTribal = Tribal Language
 
 trait-name-LanguageTribalGeneral = Tribal Language
+
+trait-name-MisfitsAdamantiumSkeleton = Adamantium Skeleton
+
+trait-name-MisfitsBloodyMess = Bloody Mess
 
 trait-name-MisfitsPetDogEnclave = Enclave Cyberdog
 

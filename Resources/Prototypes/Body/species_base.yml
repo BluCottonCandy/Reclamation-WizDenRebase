@@ -42,6 +42,8 @@
   - type: RotationVisuals
     defaultRotation: 90
     horizontalRotation: 90
+  - type: Targeting
+  - type: Ungibbable
   - type: HumanoidProfile
   - type: TypingIndicator
   - type: SlowOnDamage

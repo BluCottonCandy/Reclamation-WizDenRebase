@@ -109,8 +109,6 @@
         type: RingerBoundUserInterface
       enum.InstrumentUiKey.Key:
         type: InstrumentBoundUserInterface
-      enum.HealthAnalyzerUiKey.Key:
-        type: HealthAnalyzerBoundUserInterface
   - type: RemoteStore # PDAs can access uplinks so they need this component.
   - type: Tag
     tags:
@@ -1618,8 +1616,6 @@
         type: RingerBoundUserInterface
       enum.InstrumentUiKey.Key:
         type: InstrumentBoundUserInterface
-      enum.HealthAnalyzerUiKey.Key:
-        type: HealthAnalyzerBoundUserInterface
       enum.ChameleonUiKey.Key:
         type: ChameleonBoundUserInterface
 
