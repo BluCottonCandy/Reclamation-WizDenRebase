@@ -1,0 +1,66 @@
+- type: damageType
+  id: Starvation
+  name: damage-type-starvation
+
+- type: damageType
+  id: Dehydration
+  name: damage-type-dehydration
+
+- type: damageGroup
+  id: Malnutrition
+  name: damage-group-malnutrition
+  damageTypes: [Starvation, Dehydration]
+
+- type: damageContainer
+  id: ReclamationBiological
+  supportedGroups: [Brute, Burn, Toxin, Airloss, Genetic, Malnutrition]
+
+- type: entity
+  id: ReclamationNeedsDamage
+  abstract: true
+  components:
+  - type: Injurable
+    damageContainer: ReclamationBiological
+  - type: SatiationDamage
+    stopDamageAtCritical: true
+    ignoreResistances: true
+    satiations:
+      Hunger:
+        thresholds:
+          Starving:
+            types: { Starvation: 0.15 }
+          Peckish: {}
+          Overfed:
+            types: { Starvation: -0.30 }
+      Thirst:
+        thresholds:
+          Parched:
+            types: { Dehydration: 0.15 }
+          Thirsty: {}
+          Overhydrated:
+            types: { Dehydration: -0.30 }
+
+- type: entity
+  id: ReclamationGlowingNeedsDamage
+  abstract: true
+  components:
+  - type: Injurable
+    damageContainer: ReclamationBiological
+  - type: SatiationDamage
+    stopDamageAtCritical: true
+    ignoreResistances: true
+    satiations:
+      Hunger:
+        thresholds:
+          Starving:
+            types: { Starvation: 0.5 }
+          Peckish: {}
+          Overfed:
+            types: { Starvation: -0.5 }
+      Thirst:
+        thresholds:
+          Parched:
+            types: { Dehydration: 0.25 }
+          Thirsty: {}
+          Overhydrated:
+            types: { Dehydration: -0.35 }

@@ -34,10 +34,12 @@ public sealed partial class SatiationDamageSystem :
 
             foreach (var (_, thresholds) in comp.Satiations)
             {
-                if (thresholds.Current is not { } damage)
+                if (thresholds.Current is not { Empty: false } damage ||
+                    (comp.StopDamageAtCritical && damage.AnyPositive() && !_mobState.IsAlive(ent)) ||
+                    (!damage.AnyPositive() && _damageable.GetTotalDamage(ent) == 0))
                     continue;
 
-                _damageable.TryChangeDamage(ent, damage, interruptsDoAfters: false);
+                _damageable.TryChangeDamage(ent, damage, ignoreResistances: comp.IgnoreResistances, interruptsDoAfters: false);
             }
         }
     }

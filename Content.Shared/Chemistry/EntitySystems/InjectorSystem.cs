@@ -511,7 +511,11 @@ public sealed partial class InjectorSystem : EntitySystem
         _reactiveSystem.DoEntityReaction(target, removedSolution, ReactionMethod.Injection);
 
         if (!asRefill)
+        {
             _solutionContainer.Inject(target, targetSolution, removedSolution);
+            var injected = new BodyInjectedEvent(user, target);
+            RaiseLocalEvent(injector, ref injected);
+        }
         else
             _solutionContainer.Refill(target, targetSolution, removedSolution);
 

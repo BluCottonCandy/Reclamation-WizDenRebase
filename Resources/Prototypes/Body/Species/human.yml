@@ -90,10 +90,12 @@
 - type: entity
   parent:
   - AppearanceHuman
+  - ReclamationNeedsDamage
   - BaseSpeciesMobOrganic
   id: MobHuman
   name: Urist McHands
   components:
+  - type: GhoulifyOnRadiationDeath
   - type: Butcherable
     spawned:
     - id: FoodMeatHuman

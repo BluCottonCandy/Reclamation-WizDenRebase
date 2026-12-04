@@ -141,6 +141,8 @@ public sealed partial class DamageableSystem
         if (before.Cancelled)
             return damageDone;
 
+        damage = before.Damage;
+
         // Apply resistances
         if (!ignoreResistances)
         {

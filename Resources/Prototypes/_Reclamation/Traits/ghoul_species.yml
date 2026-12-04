@@ -1,0 +1,566 @@
+- type: damageModifierSet
+  id: Ghoul
+  coefficients:
+    Blunt: 1.05
+    Slash: 1.05
+    Piercing: 1.05
+    Cold: 1
+    Poison: 0.8
+    Cellular: 0.2
+    Radiation: 0.2
+    Asphyxiation: 0.1
+    Bloodloss: 0.8
+
+- type: damageModifierSet
+  id: GhoulGlowing
+  coefficients:
+    Blunt: 1.1
+    Slash: 1.1
+    Piercing: 1.1
+    Cold: 0.57
+    Poison: 0.48
+    Cellular: 0.02
+    Radiation: 0
+    Asphyxiation: 0.01
+    Bloodloss: 0.64
+    Heat: 0.95
+    Shock: 0.95
+
+- type: species
+  id: Ghoul
+  name: species-name-ghoul
+  roundStart: true
+  prototype: N14MobGhoul
+  dollPrototype: N14MobGhoulDummy
+  skinColoration: HumanToned
+  minAge: 18
+  oldAge: 250
+  maxAge: 300
+
+- type: entity
+  parent: OrganHumanTorso
+  id: N14TorsoGhoul
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+
+- type: entity
+  parent: OrganHumanHead
+  id: N14HeadGhoul
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+
+- type: entity
+  parent: OrganHumanArmLeft
+  id: N14LeftArmGhoul
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+
+- type: entity
+  parent: OrganHumanArmRight
+  id: N14RightArmGhoul
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+
+- type: entity
+  parent: OrganHumanHandRight
+  id: N14RightHandGhoul
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+
+- type: entity
+  parent: OrganHumanHandLeft
+  id: N14LeftHandGhoul
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+
+- type: entity
+  parent: OrganHumanLegLeft
+  id: N14LeftLegGhoul
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+
+- type: entity
+  parent: OrganHumanLegRight
+  id: N14RightLegGhoul
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+
+- type: entity
+  parent: OrganHumanFootLeft
+  id: N14LeftFootGhoul
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+
+- type: entity
+  parent: OrganHumanFootRight
+  id: N14RightFootGhoul
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/Ghoul/parts.rsi
+
+- type: entity
+  parent: OrganHumanBrain
+  id: N14OrganGhoulBrain
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/organs.rsi
+
+- type: entity
+  parent: OrganHumanEyes
+  id: N14OrganGhoulEyes
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/organs.rsi
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Human/parts.rsi
+
+- type: entity
+  parent: OrganHumanTongue
+  id: N14OrganGhoulTongue
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/organs.rsi
+
+- type: entity
+  parent: OrganHumanAppendix
+  id: N14OrganGhoulAppendix
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/organs.rsi
+
+- type: entity
+  parent: OrganHumanEars
+  id: N14OrganGhoulEars
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/organs.rsi
+
+- type: entity
+  parent: OrganHumanLungs
+  id: N14OrganGhoulLungs
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/organs.rsi
+
+- type: entity
+  parent: OrganHumanHeart
+  id: N14OrganGhoulHeart
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/organs.rsi
+
+- type: entity
+  parent: OrganHumanStomach
+  id: N14OrganGhoulStomach
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/organs.rsi
+
+- type: entity
+  parent: OrganHumanLiver
+  id: N14OrganGhoulLiver
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/organs.rsi
+
+- type: entity
+  parent: OrganHumanKidneys
+  id: N14OrganGhoulKidneys
+  suffix: ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Ghoul/organs.rsi
+
+- type: entity
+  parent: AppearanceHuman
+  id: N14MobGhoulDummy
+  name: ghoul appearance
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: InitialBody
+    organs:
+      Torso: N14TorsoGhoul
+      Head: N14HeadGhoul
+      ArmLeft: N14LeftArmGhoul
+      ArmRight: N14RightArmGhoul
+      HandRight: N14RightHandGhoul
+      HandLeft: N14LeftHandGhoul
+      LegLeft: N14LeftLegGhoul
+      LegRight: N14RightLegGhoul
+      FootLeft: N14LeftFootGhoul
+      FootRight: N14RightFootGhoul
+      Brain: N14OrganGhoulBrain
+      Eyes: N14OrganGhoulEyes
+      Tongue: N14OrganGhoulTongue
+      Appendix: N14OrganGhoulAppendix
+      Ears: N14OrganGhoulEars
+      Lungs: N14OrganGhoulLungs
+      Heart: N14OrganGhoulHeart
+      Stomach: N14OrganGhoulStomach
+      Liver: N14OrganGhoulLiver
+      Kidneys: N14OrganGhoulKidneys
+  - type: HumanoidProfile
+    species: Ghoul
+
+- type: entity
+  parent:
+  - N14MobGhoulDummy
+  - ReclamationNeedsDamage
+  - BaseSpeciesMobOrganic
+  id: N14MobGhoul
+  name: Urist McGhoul
+  components:
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.5
+      Thirst:
+        thresholds:
+          Parched: 0.75
+  - type: NpcFactionMember
+    factions:
+    - Wastelander
+  - type: Perishable
+    rotAfter: 3600
+  - type: Damageable
+    damageModifierSet: Ghoul
+  - type: GhoulRadiationHealing
+    immune: false
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Critical
+      150: Dead
+
+- type: species
+  id: GhoulGlowing
+  name: species-name-ghoul-glowing
+  roundStart: true
+  prototype: N14MobGhoulGlowing
+  dollPrototype: N14MobGhoulGlowingDummy
+  skinColoration: HumanToned
+  minAge: 200
+  oldAge: 250
+  maxAge: 300
+
+- type: entity
+  parent: OrganHumanTorso
+  id: N14TorsoGhoulGlowing
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+
+- type: entity
+  parent: OrganHumanHead
+  id: N14HeadGhoulGlowing
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+
+- type: entity
+  parent: OrganHumanArmLeft
+  id: N14LeftArmGhoulGlowing
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+
+- type: entity
+  parent: OrganHumanArmRight
+  id: N14RightArmGhoulGlowing
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+
+- type: entity
+  parent: OrganHumanHandRight
+  id: N14RightHandGhoulGlowing
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+
+- type: entity
+  parent: OrganHumanHandLeft
+  id: N14LeftHandGhoulGlowing
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+
+- type: entity
+  parent: OrganHumanLegLeft
+  id: N14LeftLegGhoulGlowing
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+
+- type: entity
+  parent: OrganHumanLegRight
+  id: N14RightLegGhoulGlowing
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+
+- type: entity
+  parent: OrganHumanFootLeft
+  id: N14LeftFootGhoulGlowing
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+
+- type: entity
+  parent: OrganHumanFootRight
+  id: N14RightFootGhoulGlowing
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Nuclear14/Mobs/Species/GhoulGlowing/parts.rsi
+
+- type: entity
+  parent: OrganHumanBrain
+  id: N14OrganGhoulGlowingBrain
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/organs.rsi
+
+- type: entity
+  parent: OrganHumanEyes
+  id: N14OrganGhoulGlowingEyes
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/organs.rsi
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Human/parts.rsi
+
+- type: entity
+  parent: OrganHumanTongue
+  id: N14OrganGhoulGlowingTongue
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/organs.rsi
+
+- type: entity
+  parent: OrganHumanAppendix
+  id: N14OrganGhoulGlowingAppendix
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/organs.rsi
+
+- type: entity
+  parent: OrganHumanEars
+  id: N14OrganGhoulGlowingEars
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/organs.rsi
+
+- type: entity
+  parent: OrganHumanLungs
+  id: N14OrganGhoulGlowingLungs
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/organs.rsi
+
+- type: entity
+  parent: OrganHumanHeart
+  id: N14OrganGhoulGlowingHeart
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/organs.rsi
+
+- type: entity
+  parent: OrganHumanStomach
+  id: N14OrganGhoulGlowingStomach
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/organs.rsi
+
+- type: entity
+  parent: OrganHumanLiver
+  id: N14OrganGhoulGlowingLiver
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/organs.rsi
+
+- type: entity
+  parent: OrganHumanKidneys
+  id: N14OrganGhoulGlowingKidneys
+  suffix: glowing ghoul
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/GhoulGlowing/organs.rsi
+
+- type: entity
+  parent: AppearanceHuman
+  id: N14MobGhoulGlowingDummy
+  name: glowing ghoul appearance
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: InitialBody
+    organs:
+      Torso: N14TorsoGhoulGlowing
+      Head: N14HeadGhoulGlowing
+      ArmLeft: N14LeftArmGhoulGlowing
+      ArmRight: N14RightArmGhoulGlowing
+      HandRight: N14RightHandGhoulGlowing
+      HandLeft: N14LeftHandGhoulGlowing
+      LegLeft: N14LeftLegGhoulGlowing
+      LegRight: N14RightLegGhoulGlowing
+      FootLeft: N14LeftFootGhoulGlowing
+      FootRight: N14RightFootGhoulGlowing
+      Brain: N14OrganGhoulGlowingBrain
+      Eyes: N14OrganGhoulGlowingEyes
+      Tongue: N14OrganGhoulGlowingTongue
+      Appendix: N14OrganGhoulGlowingAppendix
+      Ears: N14OrganGhoulGlowingEars
+      Lungs: N14OrganGhoulGlowingLungs
+      Heart: N14OrganGhoulGlowingHeart
+      Stomach: N14OrganGhoulGlowingStomach
+      Liver: N14OrganGhoulGlowingLiver
+      Kidneys: N14OrganGhoulGlowingKidneys
+  - type: HumanoidProfile
+    species: GhoulGlowing
+
+- type: entity
+  parent:
+  - N14MobGhoulGlowingDummy
+  - ReclamationGlowingNeedsDamage
+  - BaseSpeciesMobOrganic
+  id: N14MobGhoulGlowing
+  name: Urist McGlow
+  components:
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.5
+      Thirst:
+        thresholds:
+          Parched: 0.75
+  - type: NpcFactionMember
+    factions:
+    - Wastelander
+  - type: Perishable
+    rotAfter: 3600
+  - type: Damageable
+    damageModifierSet: GhoulGlowing
+  - type: GhoulRadiationHealing
+    immune: true
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      90: Critical
+      130: Dead
+  - type: PointLight
+    radius: 2
+    energy: 0.5
+    color: '#4CBB17FF'
+  - type: RadiationSource
+    intensity: 0.5
+    slope: 0.25

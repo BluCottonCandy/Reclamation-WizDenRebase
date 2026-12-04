@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared.DisplacementMap;
 using Content.Shared.Humanoid.Markings;
+using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Humanoid;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
@@ -120,6 +121,29 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         ent.Comp.MarkingsDisplacement = displacement.ShallowClone();
         ent.Comp.HideableLayers = hideability;
         Dirty(ent);
+    }
+
+    /// <summary>Change the species art of attached natural limbs without replacing the limbs or their markings.</summary>
+    public void ChangeSpeciesSprites(EntityUid body, ProtoId<SpeciesPrototype> from, ProtoId<SpeciesPrototype> to)
+    {
+        if (!_container.TryGetContainer(body, BodyComponent.ContainerID, out var organs))
+            return;
+
+        var previous = _marking.GetOrgans(from);
+        var next = _marking.GetOrgans(to);
+        foreach (var uid in organs.ContainedEntities)
+        {
+            if (!TryComp<VisualOrganComponent>(uid, out var visual) ||
+                Comp<OrganComponent>(uid).Category is not {} category ||
+                !previous.TryGetValue(category, out var oldOrgan) || !next.TryGetValue(category, out var newOrgan) ||
+                !ProtoMan.Index(oldOrgan).TryComp<VisualOrganComponent>(out var oldVisual, Factory) ||
+                !ProtoMan.Index(newOrgan).TryComp<VisualOrganComponent>(out var newVisual, Factory) ||
+                visual.Data.RsiPath != oldVisual.Data.RsiPath || oldVisual.Data.RsiPath == newVisual.Data.RsiPath)
+                continue;
+
+            visual.Data.RsiPath = newVisual.Data.RsiPath;
+            SetOrganAppearance((uid, visual), visual.Data, visual.Displacement);
+        }
     }
 
     private void OnVisualOrganCopyAppearance(Entity<VisualOrganComponent> ent, ref BodyRelayedEvent<OrganCopyAppearanceEvent> args)

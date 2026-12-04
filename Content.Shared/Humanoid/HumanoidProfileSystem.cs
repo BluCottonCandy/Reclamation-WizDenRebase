@@ -39,6 +39,12 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
         }
     }
 
+    public void SetSpecies(Entity<HumanoidProfileComponent> ent, ProtoId<SpeciesPrototype> species)
+    {
+        ent.Comp.Species = species;
+        Dirty(ent);
+    }
+
     private void OnExamined(Entity<HumanoidProfileComponent> ent, ref ExaminedEvent args)
     {
         if (!ent.Comp.Examinable)
