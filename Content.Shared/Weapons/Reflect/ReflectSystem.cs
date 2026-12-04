@@ -98,12 +98,35 @@ public sealed partial class ReflectSystem : EntitySystem
         }
     }
 
+    public static float GetReflectChance(ReflectComponent reflector, ReflectType incoming)
+    {
+        var matched = reflector.Reflects & incoming;
+        if (matched == ReflectType.None)
+            return 0f;
+
+        if (reflector.ReflectProbByType != null)
+        {
+            foreach (var (type, chance) in reflector.ReflectProbByType)
+            {
+                if ((type & matched) != 0)
+                    return chance;
+            }
+        }
+
+        return reflector.ReflectProb;
+    }
+
+    private bool DoesReflect(ReflectComponent reflector, ReflectType incoming)
+    {
+        var chance = GetReflectChance(reflector, incoming);
+        return chance > 0f && _random.Prob(chance);
+    }
+
     private bool TryReflectProjectile(Entity<ReflectComponent> reflector, EntityUid user, Entity<ProjectileComponent?> projectile)
     {
         if (!TryComp<ReflectiveComponent>(projectile, out var reflective) ||
-            (reflector.Comp.Reflects & reflective.Reflective) == 0x0 ||
             !_toggle.IsActivated(reflector.Owner) ||
-            !_random.Prob(reflector.Comp.ReflectProb) ||
+            !DoesReflect(reflector.Comp, reflective.Reflective) ||
             !TryComp<PhysicsComponent>(projectile, out var physics))
         {
             return false;
@@ -149,9 +172,7 @@ public sealed partial class ReflectSystem : EntitySystem
         ReflectType hitscanReflectType,
         [NotNullWhen(true)] out Vector2? newDirection)
     {
-        if ((reflector.Comp.Reflects & hitscanReflectType) == 0x0 ||
-            !_toggle.IsActivated(reflector.Owner) ||
-            !_random.Prob(reflector.Comp.ReflectProb))
+        if (!_toggle.IsActivated(reflector.Owner) || !DoesReflect(reflector.Comp, hitscanReflectType))
         {
             newDirection = null;
             return false;
@@ -211,8 +232,22 @@ public sealed partial class ReflectSystem : EntitySystem
         // Trust me, universal verb for the potential weapons, armor and walls looks awful.
         var value = MathF.Round(ent.Comp.ReflectProb * 100, 1);
 
-        if (!_toggle.IsActivated(ent.Owner) || value == 0 || ent.Comp.Reflects == ReflectType.None)
+        if (!_toggle.IsActivated(ent.Owner) || (value == 0 && ent.Comp.ReflectProbByType is not { Count: > 0 }) || ent.Comp.Reflects == ReflectType.None)
             return;
+
+        if (ent.Comp.ReflectProbByType is { Count: > 0 })
+        {
+            foreach (var kind in Enum.GetValues<ReflectType>())
+            {
+                if (kind == ReflectType.None || (ent.Comp.Reflects & kind) == 0)
+                    continue;
+
+                var label = Loc.GetString($"reflect-component-{kind.ToString().ToLowerInvariant()}");
+                args.PushMarkup(Loc.GetString("reflect-component-examine",
+                    ("value", MathF.Round(GetReflectChance(ent.Comp, kind) * 100, 1)), ("type", label)));
+            }
+            return;
+        }
 
         var compTypes = ent.Comp.Reflects.ToString().Split(", ");
 
