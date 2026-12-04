@@ -1,3 +1,4 @@
+using Content.Shared.Language;
 using Content.Server._ReclamationProject.Blindness;
 using Robust.Shared.Physics;
 using System.Linq;
@@ -66,15 +67,29 @@ public sealed partial class ChatSystem
     /// <summary>
     ///     Sends a chat message to the given players in range of the source entity.
     /// </summary>
-    private void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null)
+    private void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null,
+        LanguagePrototype? language = null, string? obscured = null, string? wrappedObscured = null)
     {
         foreach (var (session, data) in GetRecipients(source, VoiceRange,
-                     channel == ChatChannel.Local ? BlindConcentrationSystem.SpeakingRange : 0f))
+                     channel == ChatChannel.Local && language?.SpeechOverride.RequireSpeech != false ? BlindConcentrationSystem.SpeakingRange : 0f))
         {
             var entRange = MessageRangeCheck(session, data, range);
             if (entRange == MessageRangeCheckResult.Disallowed)
                 continue;
             var entHideChat = entRange == MessageRangeCheckResult.HideChat;
+            if (language != null && !data.Observer && session.AttachedEntity is {} listener)
+            {
+                if (!language.SpeechOverride.RequireSpeech && source != listener &&
+                    (TryComp<Content.Shared.Eye.Blinding.Components.BlindableComponent>(listener, out var eyes) && eyes.IsBlind ||
+                     !_examineSystem.InRangeUnOccluded(source, listener, VoiceRange)))
+                    continue;
+
+                if (!_languages.CanUnderstand(listener, language.ID) && obscured != null && wrappedObscured != null)
+                {
+                    _chatManager.ChatMessageToOne(channel, obscured, wrappedObscured, source, entHideChat, session.Channel, author: author);
+                    continue;
+                }
+            }
             _chatManager.ChatMessageToOne(channel, message, wrappedMessage, source, entHideChat, session.Channel, author: author);
         }
 

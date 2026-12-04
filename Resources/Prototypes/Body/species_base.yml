@@ -17,6 +17,10 @@
   id: BaseSpeciesMobNoCrawl
   save: false
   components:
+  - type: LanguageSpeaker
+  - type: LanguageKnowledge
+    speaks: [English]
+    understands: [English]
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     targetLayers:

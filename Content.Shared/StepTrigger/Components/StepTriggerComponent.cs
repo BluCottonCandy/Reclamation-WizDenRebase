@@ -57,6 +57,9 @@ public sealed partial class StepTriggerComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool StepOn = false;
+
+    [DataField, AutoNetworkedField]
+    public Content.Shared.StepTrigger.Prototypes.StepTriggerGroup? TriggerGroups;
 }
 
 [RegisterComponent]

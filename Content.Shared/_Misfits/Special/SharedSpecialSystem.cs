@@ -445,7 +445,10 @@ public sealed partial class SharedSpecialSystem : EntitySystem
         // Luck rolls share the same curved scale as other SPECIAL effects and
         // clamp at probability bounds to keep callers simple.
         var delta = GetCurvedEffectDelta(uid, SpecialStat.Luck, component);
-        return Math.Clamp(baseChance + delta * chancePerPoint, 0f, 1f);
+        var chance = baseChance + delta * chancePerPoint;
+        if (HasComp<Content.Shared._Misfits.Talents.Components.TraitFortunesFavorComponent>(uid))
+            chance *= 1.25f;
+        return Math.Clamp(chance, 0f, 1f);
     }
 
     public SpecialProfile ToProfile(EntityUid uid, SpecialComponent? component = null)

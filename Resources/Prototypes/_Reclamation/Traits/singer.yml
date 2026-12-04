@@ -1,0 +1,11 @@
+- type: entity
+  parent: BaseMentalAction
+  id: ActionReclamationSing
+  name: Sing
+  description: Sing a melody using your voice.
+  components:
+  - type: Sprite
+    layers:
+    - texture: DeltaV/Interface/Actions/harpy_sing.png
+  - type: InstantAction
+    event: !type:SingActionEvent

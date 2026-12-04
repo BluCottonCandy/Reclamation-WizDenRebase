@@ -1,3 +1,4 @@
+using Content.Shared.Language;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 
@@ -16,9 +17,9 @@ public abstract partial class SharedRadioSystem : EntitySystem
         string message,
         ProtoId<RadioChannelPrototype> channel,
         EntityUid radioSource,
-        bool escapeMarkup = true)
+        bool escapeMarkup = true, LanguagePrototype? language = null)
     {
-        SendRadioMessage(messageSource, message, ProtoMan.Index(channel), radioSource, escapeMarkup: escapeMarkup);
+        SendRadioMessage(messageSource, message, ProtoMan.Index(channel), radioSource, escapeMarkup: escapeMarkup, language: language);
     }
 
     /// <summary>
@@ -34,7 +35,7 @@ public abstract partial class SharedRadioSystem : EntitySystem
         string message,
         RadioChannelPrototype channel,
         EntityUid radioSource,
-        bool escapeMarkup = true)
+        bool escapeMarkup = true, LanguagePrototype? language = null)
     {
 
     }

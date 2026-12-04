@@ -352,6 +352,8 @@
     state: pda-clown
   - type: Slippery # secretly made of bananium
   - type: StepTrigger
+    triggerGroups:
+      types: [SlipEntity]
   - type: CollisionWake
     enabled: false
   - type: Physics

@@ -270,6 +270,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
         if (id.FullName == fullName)
             return false;
         id.FullName = fullName;
+        RaiseLocalEvent(uid, new Content.Shared._Misfits.Pets.PetCollarNameChangedEvent());
         Dirty(uid, id);
         UpdateEntityName(uid, id);
         _identity.QueueIdentityUpdate(GetIdHolder(uid));

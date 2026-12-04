@@ -182,6 +182,8 @@
   - type: EdgeSpreader
     id: Puddle
   - type: StepTrigger
+    triggerGroups:
+      types: [SlipTile]
   - type: Edible
     edible: Drink
     delay: 3

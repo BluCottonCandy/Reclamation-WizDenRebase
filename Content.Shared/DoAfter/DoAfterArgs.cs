@@ -258,7 +258,13 @@ public sealed partial class DoAfterArgs
 
     #endregion
 
-    //The almighty pyramid returns.......
+    public DoAfterArgs WithActionSpeed(float speed)
+    {
+        var copy = (DoAfterArgs) MemberwiseClone();
+        copy.Delay = Delay / speed;
+        return copy;
+    }
+
     public DoAfterArgs(DoAfterArgs other)
     {
         User = other.User;

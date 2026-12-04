@@ -1,3 +1,7 @@
+using System.Linq;
+using Content.Shared.Traits.Assorted.Components;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
@@ -12,6 +16,8 @@ public sealed partial class HealthExaminableSystem : EntitySystem
 {
     [Dependency] private ExamineSystemShared _examineSystem = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+
+    [Dependency] private MobThresholdSystem _threshold = default!;
 
     public override void Initialize()
     {
@@ -31,7 +37,9 @@ public sealed partial class HealthExaminableSystem : EntitySystem
         {
             Act = () =>
             {
-                var markup = CreateMarkup(uid, component, damage);
+                var markup = args.User == uid && TryComp<SelfAwareComponent>(uid, out var selfAware)
+                    ? CreateMarkupSelfAware(uid, selfAware, component, damage)
+                    : CreateMarkup(uid, component, damage);
                 _examineSystem.SendExamineTooltip(args.User, uid, markup, false, false);
             },
             Text = Loc.GetString("health-examinable-verb-text"),
@@ -101,6 +109,104 @@ public sealed partial class HealthExaminableSystem : EntitySystem
 
         return msg;
     }
+
+    private FormattedMessage CreateMarkupSelfAware(EntityUid target, SelfAwareComponent selfAware, HealthExaminableComponent component, DamageableComponent damage)
+    {
+        var msg = new FormattedMessage();
+
+        var first = true;
+
+        var damageTypes = _damageable.GetAllDamage((target, damage));
+        var damageGroups = _damageable.GetDamagePerGroup((target, damage));
+        foreach (var type in selfAware.AnalyzableTypes)
+        {
+            if (!damageTypes.DamageDict.TryGetValue(type, out var typeDmgUnrounded))
+                continue;
+
+            var typeDmg = (int) Math.Round(typeDmgUnrounded.Float(), 0);
+            if (typeDmg <= 0)
+                continue;
+
+            var damageString = Loc.GetString(
+                "health-examinable-selfaware-type-text",
+                ("damageType", Loc.GetString($"health-examinable-selfaware-type-{type}")),
+                ("amount", typeDmg)
+            );
+
+            if (!first)
+                msg.PushNewline();
+            else
+                first = false;
+            msg.AddMarkupOrThrow(damageString);
+        }
+
+        var adjustedThresholds = GetAdjustedThresholdsWithLocKeys(target, selfAware.Thresholds);
+
+        foreach (var group in selfAware.DetectableGroups)
+        {
+            if (!damageGroups.TryGetValue(group, out var groupDmg)
+                || groupDmg == FixedPoint2.Zero)
+                continue;
+
+            FixedPoint2 closest = FixedPoint2.Zero;
+
+            string chosenLocStr = string.Empty;
+            foreach (var (threshold, locThreshold) in adjustedThresholds)
+            {
+                var locName = $"health-examinable-selfaware-group-{group}-{locThreshold}";
+                var locStr = Loc.GetString(locName);
+
+                var locDoesNotExist = locStr == locName;
+                if (locDoesNotExist)
+                    continue;
+
+                if (groupDmg > threshold && threshold > closest)
+                {
+                    chosenLocStr = locStr;
+                    closest = threshold;
+                }
+            }
+
+            if (closest == FixedPoint2.Zero)
+                continue;
+
+            if (!first)
+                msg.PushNewline();
+            else
+                first = false;
+            msg.AddMarkupOrThrow(chosenLocStr);
+        }
+
+        if (msg.IsEmpty)
+            msg.AddMarkupOrThrow(Loc.GetString($"health-examinable-selfaware-none"));
+
+        // Event listeners can know if the examination is Self-Aware.
+        RaiseLocalEvent(target, new HealthBeingExaminedEvent(msg, true), true);
+
+        return msg;
+    }
+
+    private List<(FixedPoint2 Threshold, FixedPoint2 LocThreshold)> GetAdjustedThresholdsWithLocKeys(EntityUid uid, List<FixedPoint2> thresholdPercentages)
+    {
+        var critThreshold = GetCriticalThreshold(uid);
+
+        return thresholdPercentages
+            .Select(percentage => (Threshold: critThreshold * percentage, LocThreshold: FixedPoint2.New(100) * percentage))
+            .ToList();
+    }
+
+    private FixedPoint2 GetCriticalThreshold(EntityUid uid)
+    {
+        FixedPoint2 critThreshold = 0;
+        if (TryComp<MobThresholdsComponent>(uid, out var threshold))
+            critThreshold = _threshold.GetThresholdForState(uid, Shared.Mobs.MobState.Critical, threshold);
+
+        // Fallback to 100 crit threshold if none found
+        if (critThreshold == 0)
+            critThreshold = 100;
+
+        return critThreshold;
+    }
 }
 
 /// <summary>
@@ -112,8 +218,11 @@ public sealed class HealthBeingExaminedEvent
 {
     public FormattedMessage Message;
 
-    public HealthBeingExaminedEvent(FormattedMessage message)
+    public readonly bool IsSelfAware;
+
+    public HealthBeingExaminedEvent(FormattedMessage message, bool isSelfAware = false)
     {
         Message = message;
+        IsSelfAware = isSelfAware;
     }
 }

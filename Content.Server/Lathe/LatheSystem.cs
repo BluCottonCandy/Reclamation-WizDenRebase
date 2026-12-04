@@ -1,3 +1,6 @@
+using Content.Shared._Misfits.Special;
+using Content.Shared._Misfits.Special.Components;
+using Content.Shared._Misfits.Talents.Components;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Administration.Logs;
@@ -166,7 +169,21 @@ namespace Content.Server.Lathe
             return ev.Recipes.ToList();
         }
 
-        public bool TryAddToQueue(EntityUid uid, LatheRecipePrototype recipe, int quantity, LatheComponent? component = null)
+        [Dependency] private SharedSpecialSystem _special = default!;
+
+        private float GetOperatorTimeMultiplier(EntityUid? user)
+        {
+            if (user == null || !TryComp<SpecialComponent>(user, out var stats))
+                return 1f;
+
+            var intelligence = _special.GetEffective(user.Value, SpecialStat.Intelligence, stats);
+            var multiplier = 1f - SharedSpecialSystem.GetCurvedEffectDelta(intelligence) * _special.GetTuning().IntelligenceLatheTimeMultiplierPerPoint;
+            if (HasComp<TraitSwiftLearnerComponent>(user))
+                multiplier *= 0.9f;
+            return MathF.Max(0.1f, multiplier);
+        }
+
+        public bool TryAddToQueue(EntityUid uid, LatheRecipePrototype recipe, int quantity, LatheComponent? component = null, EntityUid? user = null)
         {
             if (!Resolve(uid, ref component))
                 return false;
@@ -181,10 +198,11 @@ namespace Content.Server.Lathe
             foreach (var (mat, amount) in GetAdjustedAmount(component, recipe))
                 _materialStorage.TryChangeMaterialAmount(uid, mat, -amount * quantity);
 
-            if (component.Queue.Last is { } node && node.ValueRef.Recipe == recipe.ID)
+            var multiplier = GetOperatorTimeMultiplier(user);
+            if (component.Queue.Last is { } node && node.ValueRef.Recipe == recipe.ID && node.ValueRef.OperatorTimeMultiplier == multiplier)
                 node.ValueRef.ItemsRequested += quantity;
             else
-                component.Queue.AddLast(new LatheRecipeBatch(recipe.ID, 0, quantity));
+                component.Queue.AddLast(new LatheRecipeBatch(recipe.ID, 0, quantity, multiplier));
 
             return true;
         }
@@ -202,12 +220,13 @@ namespace Content.Server.Lathe
                 component.Queue.RemoveFirst();
             var recipe = ProtoMan.Index(batch.Recipe);
 
-            var time = _reagentSpeed.ApplySpeed(uid, recipe.CompleteTime) * component.TimeMultiplier;
+            var time = _reagentSpeed.ApplySpeed(uid, recipe.CompleteTime) * component.TimeMultiplier * batch.OperatorTimeMultiplier;
 
             var lathe = EnsureComp<LatheProducingComponent>(uid);
             lathe.StartTime = _timing.CurTime;
             lathe.ProductionLength = time;
             component.CurrentRecipe = recipe;
+            component.CurrentOperatorTimeMultiplier = batch.OperatorTimeMultiplier;
 
             var ev = new LatheStartPrintingEvent(recipe);
             RaiseLocalEvent(uid, ref ev);
@@ -476,10 +495,10 @@ namespace Content.Server.Lathe
                 if (component.Queue.Count > 0)
                 {
                     var batch = component.Queue.First();
-                    if (batch.Recipe != component.CurrentRecipe)
+                    if (batch.Recipe != component.CurrentRecipe || batch.OperatorTimeMultiplier != component.CurrentOperatorTimeMultiplier)
                     {
                         // Batch on top doesn't match, create a new one to store the current recipe.
-                        var newBatch = new LatheRecipeBatch(component.CurrentRecipe.Value, 0, 1);
+                        var newBatch = new LatheRecipeBatch(component.CurrentRecipe.Value, 0, 1, component.CurrentOperatorTimeMultiplier);
                         component.Queue.AddFirst(newBatch);
                     }
                     else if (batch.ItemsPrinted > 0)
@@ -496,7 +515,7 @@ namespace Content.Server.Lathe
                 else
                 {
                     // Nothing exists, create a new batch to save the current recipe.
-                    var newBatch = new LatheRecipeBatch(component.CurrentRecipe.Value, 0, 1);
+                    var newBatch = new LatheRecipeBatch(component.CurrentRecipe.Value, 0, 1, component.CurrentOperatorTimeMultiplier);
                     component.Queue.AddFirst(newBatch);
                 }
 
@@ -514,7 +533,7 @@ namespace Content.Server.Lathe
         {
             if (ProtoMan.TryIndex(args.ID, out LatheRecipePrototype? recipe))
             {
-                if (TryAddToQueue(uid, recipe, args.Quantity, component))
+                if (TryAddToQueue(uid, recipe, args.Quantity, component, args.Actor))
                 {
                     _adminLogger.Add(LogType.Action,
                         LogImpact.Low,

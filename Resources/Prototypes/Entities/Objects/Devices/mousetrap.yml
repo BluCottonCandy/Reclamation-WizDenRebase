@@ -11,6 +11,8 @@
       - state: mousetrap
         map: ["enum.ToggleableVisuals.Layer"]
     - type: StepTrigger
+      triggerGroups:
+        types: [Mousetrap]
       intersectRatio: 0.2
       requiredTriggeredSpeed: 2
     - type: Mousetrap

@@ -3,6 +3,8 @@ using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Examine;
+using Content.Shared.Eye.Blinding.Components;
+using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Flash.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -27,6 +29,7 @@ namespace Content.Shared.Flash;
 
 public abstract partial class SharedFlashSystem : EntitySystem
 {
+    [Dependency] private BlindableSystem _eyes = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedChargesSystem _sharedCharges = default!;
@@ -224,9 +227,16 @@ public abstract partial class SharedFlashSystem : EntitySystem
         if (attempt.Cancelled)
             return;
 
+        if (TryComp<FlashSensitivityComponent>(target, out var sensitivity))
+            flashDuration *= sensitivity.DurationMultiplier;
+
         // don't paralyze, slowdown or convert to rev if the target is immune to flashes
         if (!_statusEffectsSystem.TryAddStatusEffectDuration(target, FlashedKey, flashDuration))
             return;
+
+        if (sensitivity != null && TryComp<BlindableComponent>(target, out var eyes) && !eyes.IsBlind &&
+            SharedRandomExtensions.PredictedProb(_timing, sensitivity.EyeDamageChance, GetNetEntity(target)))
+            _eyes.AdjustEyeDamage((target, eyes), sensitivity.EyeDamage);
 
         if (stunDuration != null)
             _stun.TryUpdateParalyzeDuration(target, stunDuration.Value);

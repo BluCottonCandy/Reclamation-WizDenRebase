@@ -2,6 +2,8 @@
 // Adapted from Reclamation's TraitModifyUnarmed, TraitStatModifierSystem and TraitAmputateLimb.
 using System.Linq;
 using Content.Shared.Body;
+using Content.Shared.Language;
+using Content.Server.Language;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Traits;
@@ -88,5 +90,18 @@ public sealed partial class AmputateLimbSpecial : JobSpecial
                     entities.DeleteEntity(part);
             }
         }
+    }
+}
+
+public sealed partial class LearnLanguagesSpecial : JobSpecial
+{
+    [DataField] public List<ProtoId<LanguagePrototype>> LanguagesSpoken = [];
+    [DataField] public List<ProtoId<LanguagePrototype>> LanguagesUnderstood = [];
+
+    public override void AfterEquip(EntityUid mob)
+    {
+        var languages = IoCManager.Resolve<IEntityManager>().System<LanguageSystem>();
+        foreach (var id in LanguagesSpoken.Union(LanguagesUnderstood))
+            languages.AddLanguage(mob, id, LanguagesSpoken.Contains(id), LanguagesUnderstood.Contains(id));
     }
 }

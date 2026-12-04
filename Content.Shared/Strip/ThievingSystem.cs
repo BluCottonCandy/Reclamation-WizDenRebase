@@ -13,6 +13,7 @@ public sealed partial class ThievingSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<PickpocketComponent, BeforeStripEvent>((_, perk, ev) => ev.Multiplier *= perk.StripTimeMultiplier);
         SubscribeLocalEvent<ThievingComponent, BeforeStripEvent>(OnBeforeStrip);
         SubscribeLocalEvent<ThievingComponent, InventoryRelayedEvent<BeforeStripEvent>>((e, c, ev) =>
             OnBeforeStrip(e, c, ev.Args));

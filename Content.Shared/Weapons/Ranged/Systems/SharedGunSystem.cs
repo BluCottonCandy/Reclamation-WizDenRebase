@@ -288,6 +288,8 @@ public abstract partial class SharedGunSystem : EntitySystem
         if (gun.Comp.SelectedMode == SelectiveFire.Burst || gun.Comp.BurstActivated)
             fireRate = TimeSpan.FromSeconds(1f / gun.Comp.BurstFireRate);
 
+        fireRate /= EntityManager.System<Content.Shared._Misfits.Talents.CombatTalentSystem>().ActionSpeed(user);
+
         // First shot
         // Previously we checked shotcounter but in some cases all the bullets got dumped at once
         // curTime - fireRate is insufficient because if you time it just right you can get a 3rd shot out slightly quicker.
