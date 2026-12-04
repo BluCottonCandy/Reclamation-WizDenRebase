@@ -1,0 +1,11 @@
+materials-N14silver = silver
+materials-raw-N14silver = raw silver
+trait-name-ReclamationBlacksmith = Blacksmith
+trait-description-ReclamationBlacksmith = You learned the hammer and the anvil the old way. At a forge you can make medieval weapons (swords, axes, polearms, shields, bows, crossbows, matchlocks and musket balls) and medieval armour. Without this trait the forge shows the recipes but you can't make them.
+rp-blacksmith-denied = You don't know how to forge this. You need the Blacksmith trait.
+lathe-category-rp-blacksmith-weapons = Smithing: weapons
+lathe-category-rp-blacksmith-armor = Smithing: armour
+materials-leather = leather
+materials-thread = thread
+materials-N14iron = iron
+materials-raw-N14iron = raw iron

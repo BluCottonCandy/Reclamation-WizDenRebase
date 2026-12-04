@@ -19,6 +19,7 @@ using Content.Shared.Chemistry.Reagent;
 using Content.Shared.UserInterface;
 using Content.Shared.Database;
 using Content.Shared.Emag.Systems;
+using Content.Shared._ReclamationProject.Medieval;
 using Content.Shared.Lathe;
 using Content.Shared.Lathe.Prototypes;
 using Content.Shared.Localizations;
@@ -190,6 +191,15 @@ namespace Content.Server.Lathe
 
             if (quantity <= 0)
                 return false;
+            if (TryComp<BlacksmithLatheComponent>(uid, out var forge) &&
+                recipe.Categories.Any(forge.Categories.Contains) &&
+                !HasComp<BlacksmithComponent>(user))
+            {
+                if (user is {} operatorUid)
+                    _popup.PopupEntity(Loc.GetString(forge.DeniedPopup), uid, operatorUid);
+                return false;
+            }
+
             quantity = int.Min(quantity, MaxItemsPerRequest);
 
             if (!CanProduce(uid, recipe, quantity, component))

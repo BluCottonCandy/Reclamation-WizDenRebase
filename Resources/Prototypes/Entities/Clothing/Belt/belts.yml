@@ -41,8 +41,9 @@
   parent: ClothingBeltStorageBase
   id: ClothingBeltQuiver
   name: quiver
-  description: Can hold up to 16 arrows, and fits snug around your waist.
+  description: A belt quiver that holds up to 16 arrows. A bow draws its next arrow from the quiver while you wear it.
   components:
+  - type: BowQuiver
   - type: Sprite
     sprite: Clothing/Belt/quiver.rsi
     layers:

@@ -1,0 +1,104 @@
+- type: material
+  id: N14Silver
+  stackEntity: N14IngotSilver1
+  name: materials-N14silver
+  unit: materials-unit-bar
+  icon: { sprite: _Nuclear14/Objects/Misc/materials.rsi, state: ingot_silver }
+  color: "#C0C0C0"
+  price: 0.05 # Corvax-Change
+
+- type: material
+  id: N14RawSilver
+  stackEntity: N14SilverOre
+  name: materials-raw-N14silver
+  unit: materials-unit-chunk
+  icon: { sprite: _Nuclear14/Objects/Misc/materials.rsi, state: silver }
+  color: "#C0C0C0"
+  price: 0.05 # Corvax-Change
+
+- type: stack
+  id: N14SilverOre
+  name: silver ore
+  icon: { sprite: "_Nuclear14/Objects/Misc/materials.rsi", state: silver }
+  spawn: N14SilverOre1
+  maxCount: 30
+
+- type: stack
+  id: N14Silver
+  name: silver
+  icon: { sprite: "_Nuclear14/Objects/Misc/materials.rsi", state: ingot_silver }
+  spawn: N14IngotSilver1
+  maxCount: 30
+
+- type: entity
+  parent: OreBase
+  id: N14SilverOre
+  name: silver ore
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: N14SilverOre
+    count: 30
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: silver
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      N14RawSilver: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Silver
+        Quantity: 10
+
+- type: entity
+  parent: N14SilverOre
+  id: N14SilverOre1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: IngotBase
+  id: N14IngotSilver
+  name: silver bar
+  suffix: Full, 30
+  components:
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      N14Silver: 100
+  - type: Stack
+    stackType: N14Silver
+    baseLayer: base
+    layerStates:
+    - ingot_silver
+    - ingot_silver
+    - ingot_silver
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: ingot_silver
+    layers:
+    - state: ingot_silver
+      map: ["base"]
+  - type: Item
+    heldPrefix: ingot_silver
+  - type: Appearance
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Silver
+        Quantity: 10
+
+- type: entity
+  parent: N14IngotSilver
+  id: N14IngotSilver1
+  name: silver bar
+  suffix: Single
+  components:
+  - type: Sprite
+    state: ingot_silver
+  - type: Stack
+    count: 1

@@ -1,0 +1,720 @@
+- type: entity
+  abstract: true
+  parent:
+  - Clothing
+  - AllowSuitStorageClothing
+  id: N14FalloutArmorBase
+  components:
+  - type: Clothing
+    slots:
+    - outerClothing
+  - type: Sprite
+    state: icon
+
+- type: entity
+  parent: ClothingBeltStorageBase
+  id: N14ClothingBeltStorageBase
+  name: Abstract Belt
+  description: You shouldn't be seeing this.
+  abstract: true
+  components:
+  - type: Storage
+    whitelist:
+      tags:
+      - CigPack
+      - N14AmmoCell
+      - Document
+      components:
+      - BallisticAmmoProvider
+      - CartridgeAmmo
+
+- type: entity
+  abstract: true
+  parent: N14ClothingBeltStorageBase
+  id: MisfitsClothingBeltMedievalBase
+  components:
+  - type: Storage
+    whitelist:
+      tags:
+      - CigPack
+      - N14AmmoCell
+      - Document
+      - Bottle
+      - Spray
+      - Brutepack
+      - Bloodpack
+      - Gauze
+      - Ointment
+      - PillCanister
+      - N14Bandage
+      - N14TribalMedicine
+      - Phial
+      components:
+      - BallisticAmmoProvider
+      - CartridgeAmmo
+      - Injector
+      - Pill
+      - Healing
+  - type: Appearance
+
+- type: entity
+  abstract: true
+  parent: MisfitsClothingBeltMedievalBase
+  id: MisfitsClothingBeltMedievalToolBase
+  components:
+  - type: Storage
+    whitelist:
+      tags:
+      - CigPack
+      - N14AmmoCell
+      - Document
+      - Bottle
+      - Spray
+      - Brutepack
+      - Bloodpack
+      - Gauze
+      - Ointment
+      - PillCanister
+      - N14Bandage
+      - N14TribalMedicine
+      - Phial
+      - Powerdrill
+      - Wirecutter
+      - Crowbar
+      - Screwdriver
+      - Flashlight
+      - Wrench
+      - GeigerCounter
+      - Flare
+      - CableCoil
+      - Radio
+      - HolofanProjector
+      - Multitool
+      - AppraisalTool
+      - JawsOfLife
+      - GPS
+      - WeldingMask
+      - Torch
+      - WeldingGoggles
+      - N14Welder
+      components:
+      - BallisticAmmoProvider
+      - CartridgeAmmo
+      - Injector
+      - Pill
+      - Healing
+      - SprayPainter
+      - NetworkConfigurator
+      - RCD
+      - RCDAmmo
+      - Welder
+      - PowerCell
+      - Geiger
+      - PlantAnalyzer
+      - GasAnalyzer
+      - HandLabeler
+
+- type: entity
+  parent: MisfitsClothingBeltMedievalBase
+  id: MisfitsClothingBeltMedievalBaldricPouched
+  name: pouched leather baldric
+  description: A leather strap across the chest, hung with pouches for ammunition and medicine.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Belt/baldric_pouched.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Belt/baldric_pouched.rsi
+
+- type: entity
+  parent: MisfitsClothingBeltMedievalBase
+  id: MisfitsClothingBeltMedievalLeatherBandolier
+  name: leather bandolier
+  description: A single leather bandolier with a row of pouches for ammunition and medicine.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Belt/leather_bandolier.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Belt/leather_bandolier.rsi
+
+- type: entity
+  parent: MisfitsClothingBeltMedievalToolBase
+  id: MisfitsClothingBeltMedievalCraftsmanBelt
+  name: craftsman's belt
+  description: A sturdy waist belt with loops and pouches for tools, ammunition and medicine.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Belt/craftsman_belt.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Belt/craftsman_belt.rsi
+
+- type: entity
+  parent: MisfitsClothingBeltMedievalBase
+  id: MisfitsClothingBeltMedievalPouchHarnessAzure
+  name: azure pouch harness
+  description: Blue-dyed straps over both shoulders, hung with pouches for ammunition and medicine.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Belt/pouch_harness_azure.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Belt/pouch_harness_azure.rsi
+
+- type: entity
+  parent: MisfitsClothingBeltMedievalBase
+  id: MisfitsClothingBeltMedievalShoulderHarness
+  name: leather shoulder harness
+  description: Leather straps over both shoulders with pouches for ammunition and medicine.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Belt/shoulder_harness.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Belt/shoulder_harness.rsi
+
+- type: entity
+  parent: MisfitsClothingBeltMedievalToolBase
+  id: MisfitsClothingBeltMedievalSmithBelt
+  name: smith's belt
+  description: A heavy knotted waist belt with loops for a smith's tools, and room for ammunition and medicine.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Belt/smith_belt.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Belt/smith_belt.rsi
+
+- type: entity
+  parent: MisfitsClothingBeltMedievalBase
+  id: MisfitsClothingBeltMedievalCrossedBaldricCrimson
+  name: crimson crossed baldric
+  description: Two leather straps crossed over the chest, trimmed in crimson and hung with pouches for ammunition and
+    medicine.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Belt/crossed_baldric_crimson.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Belt/crossed_baldric_crimson.rsi
+
+- type: entity
+  parent: ClothingHandsBase
+  id: MisfitsClothingHandsMedievalLeatherGloves
+  name: leather gloves
+  description: Plain leather gloves, worn soft from use.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Hands/leather_gloves.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Hands/leather_gloves.rsi
+
+- type: entity
+  parent: ClothingHandsBase
+  id: MisfitsClothingHandsMedievalGauntletsCrimson
+  name: crimson gauntlets
+  description: Steel-plated gauntlets with crimson cuffs.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Hands/gauntlets_crimson.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Hands/gauntlets_crimson.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95
+
+- type: entity
+  parent: ClothingHandsBase
+  id: MisfitsClothingHandsMedievalBlackLeatherGloves
+  name: black leather gloves
+  description: Supple gloves of black-dyed leather.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Hands/black_leather_gloves.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Hands/black_leather_gloves.rsi
+
+- type: entity
+  parent: ClothingHandsBase
+  id: MisfitsClothingHandsMedievalPlateGauntletsAzure
+  name: azure plate gauntlets
+  description: Fingered gauntlets of blued steel plate.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Hands/plate_gauntlets_azure.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Hands/plate_gauntlets_azure.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+
+- type: entity
+  abstract: true
+  parent: ClothingHeadBase
+  id: MisfitsClothingHeadMedievalBase
+  components:
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - FacialHair
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalKettleHatCrimson
+  name: crimson kettle hat
+  description: A wide-brimmed steel war hat with a plate guarding the chin and a crimson scarf at the neck.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/kettle_hat_crimson.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/kettle_hat_crimson.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalKettleHatVisoredCrimson
+  name: crimson visored kettle hat
+  description: A wide-brimmed steel war hat with a slotted visor and a crimson scarf at the neck.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/kettle_hat_visored_crimson.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/kettle_hat_visored_crimson.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalCloseHelmBarred
+  name: barred close helm
+  description: A rounded steel helm that closes over the whole face, with bars across the visor to see through.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/close_helm_barred.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/close_helm_barred.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalBarbuteCrimson
+  name: crimson barbute
+  description: A tall steel helm with a narrow opening down the face and a crimson scarf at the neck.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/barbute_crimson.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/barbute_crimson.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalSalletCrimson
+  name: crimson sallet
+  description: A swept-back steel helm with a slit visor, a long tail guarding the neck and a crimson scarf.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/sallet_crimson.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/sallet_crimson.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalSugarloafHelm
+  name: sugarloaf helm
+  description: A tall rounded great helm with a cross-shaped slit for sight and breath.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/sugarloaf_helm.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/sugarloaf_helm.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalKettleHatAzure
+  name: azure kettle hat
+  description: A wide-brimmed war hat of blued steel with a plate guarding the chin.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/kettle_hat_azure.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/kettle_hat_azure.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalKettleHatVisoredAzure
+  name: azure visored kettle hat
+  description: A wide-brimmed war hat of blued steel with a toothed grille visor.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/kettle_hat_visored_azure.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/kettle_hat_visored_azure.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalCloseHelmBarredAzure
+  name: azure barred close helm
+  description: A tall helm of blued steel that closes over the whole face, with bars across the visor.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/close_helm_barred_azure.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/close_helm_barred_azure.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalBarbuteAzure
+  name: azure barbute
+  description: A tall helm of blued steel with a narrow face opening and a cloth guard at the neck.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/barbute_azure.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/barbute_azure.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalArmetGilded
+  name: gilded armet
+  description: A close-fitting steel helm with a hinged visor, its edges picked out in gold.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/armet_gilded.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/armet_gilded.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+
+- type: entity
+  parent: MisfitsClothingHeadMedievalBase
+  id: MisfitsClothingHeadMedievalKnightSallet
+  name: knight's visored sallet
+  description: A knight's sallet of heavy steel with a full visor and a long neck guard, made to go with the full plate
+    harness.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Head/knight_sallet.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Head/knight_sallet.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+
+- type: entity
+  parent: N14FalloutArmorBase
+  id: MisfitsClothingOuterMedievalJackOfPlatesCrimson
+  name: crimson jack of plates
+  description: A leather coat with small steel plates riveted inside, trimmed in crimson. Light enough to run in.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/jack_of_plates_crimson.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/jack_of_plates_crimson.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.7
+        Piercing: 0.7
+        Heat: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 1.05
+    sprintModifier: 1.05
+
+- type: entity
+  parent: N14FalloutArmorBase
+  id: MisfitsClothingOuterMedievalCorseletSteel
+  name: steel corselet
+  description: A steel breastplate with heavy shoulder plates, worn over a leather coat. Solid protection that still
+    lets you move.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/corselet_steel.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/corselet_steel.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.65
+        Piercing: 0.65
+        Heat: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+
+- type: entity
+  parent: N14FalloutArmorBase
+  id: MisfitsClothingOuterMedievalHalfPlateCrimson
+  name: crimson half-plate
+  description: Steel plate over the chest, belly and shoulders, worn on a crimson-trimmed leather coat. Heavy, and hard
+    to cut through.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/half_plate_crimson.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/half_plate_crimson.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.6
+        Piercing: 0.6
+        Heat: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+
+- type: entity
+  parent: N14FalloutArmorBase
+  id: MisfitsClothingOuterMedievalPlateCuirassCrimson
+  name: crimson plate cuirass
+  description: A thick blackened steel cuirass with a great rounded pauldron and a crimson strap. It stops a lot, and
+    you feel every step.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/plate_cuirass_crimson.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/plate_cuirass_crimson.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.55
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+
+- type: entity
+  parent: N14FalloutArmorBase
+  id: MisfitsClothingOuterMedievalJackOfPlatesAzure
+  name: azure jack of plates
+  description: A blue-dyed coat with small steel plates riveted inside. Light enough to run in.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/jack_of_plates_azure.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/jack_of_plates_azure.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.7
+        Piercing: 0.7
+        Heat: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 1.05
+    sprintModifier: 1.05
+
+- type: entity
+  parent: N14FalloutArmorBase
+  id: MisfitsClothingOuterMedievalHalfPlateAzure
+  name: azure half-plate
+  description: Steel plate over the chest, belly and shoulders, worn on a blue coat. Heavy, and hard to cut through.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/half_plate_azure.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/half_plate_azure.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.6
+        Piercing: 0.6
+        Heat: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+
+- type: entity
+  parent: N14FalloutArmorBase
+  id: MisfitsClothingOuterMedievalCorseletBrass
+  name: brass-trimmed corselet
+  description: A steel breastplate and shoulder plates edged in brass, worn over leather. Solid protection that still
+    lets you move.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/corselet_brass.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/corselet_brass.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.65
+        Piercing: 0.65
+        Heat: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+
+- type: entity
+  parent: N14FalloutArmorBase
+  id: MisfitsClothingOuterMedievalKnightHarness
+  name: knight's full plate harness
+  description: A complete harness of tempered steel plate, fitted piece by piece over mail and padding. It is brutally
+    heavy and slows every step, but almost nothing gets through it.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/knight_harness.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/OuterClothing/knight_harness.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.45
+        Piercing: 0.45
+        Heat: 0.45
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
+
+- type: entity
+  abstract: true
+  parent:
+  - ClothingShoesBase
+  - ClothingSlotBase
+  id: MisfitsClothingShoesMedievalBase
+  components:
+  - type: Matchbox
+  - type: ItemSlots
+    slots:
+      item:
+        name: clothing-boots-sidearm
+        whitelist:
+          tags:
+          - Knife
+          components:
+          - RevolverAmmoProvider
+
+- type: entity
+  parent: MisfitsClothingShoesMedievalBase
+  id: MisfitsClothingShoesMedievalRidingBoots
+  name: leather riding boots
+  description: Tall strapped leather boots with room in the shaft for a knife or a revolver.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Shoes/riding_boots.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Shoes/riding_boots.rsi
+
+- type: entity
+  parent: MisfitsClothingShoesMedievalBase
+  id: MisfitsClothingShoesMedievalPlatedBootsCrimson
+  name: crimson plated boots
+  description: Leather boots with steel plates strapped over the shins and crimson trim. A knife or a revolver fits inside.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Shoes/plated_boots_crimson.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Shoes/plated_boots_crimson.rsi
+
+- type: entity
+  parent: MisfitsClothingShoesMedievalBase
+  id: MisfitsClothingShoesMedievalBlackLeatherBoots
+  name: black leather boots
+  description: Tall boots of black leather. A knife or a revolver fits inside.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Shoes/black_leather_boots.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Shoes/black_leather_boots.rsi
+
+- type: entity
+  parent: MisfitsClothingShoesMedievalBase
+  id: MisfitsClothingShoesMedievalSabatonsAzure
+  name: azure sabatons
+  description: Boots armored in blued steel plate from toe to knee. A knife or a revolver fits inside.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Medieval/Shoes/sabatons_azure.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Medieval/Shoes/sabatons_azure.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95
