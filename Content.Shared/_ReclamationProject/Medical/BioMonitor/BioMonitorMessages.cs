@@ -72,6 +72,7 @@ public sealed class BioMonitorStateMessage : EntityEventArgs
     public bool Self;
     public bool Dead;
     public bool Critical;
+    public bool Unconscious;
     /// <summary>0..100</summary>
     public float Overall = 100f;
     /// <summary>0..100</summary>

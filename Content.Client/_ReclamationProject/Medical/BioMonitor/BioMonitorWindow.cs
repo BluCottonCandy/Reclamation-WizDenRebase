@@ -213,6 +213,7 @@ public sealed class BioMonitorWindow : DefaultWindow
         _header.Text = state.Self ? source : $"{source} - {Loc.GetString("bio-monitor-patient", ("name", state.TargetName))}";
         _status.Text = state.Dead ? Loc.GetString("bio-monitor-status-dead")
             : state.Critical ? Loc.GetString("bio-monitor-status-crit")
+            : state.Unconscious ? Loc.GetString("bio-monitor-status-unconscious")
             : string.Empty;
 
         // Vitals.

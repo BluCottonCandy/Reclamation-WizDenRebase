@@ -10,7 +10,9 @@ public sealed partial class StencilOverlay
 {
     private void DrawWeather(
         in OverlayDrawArgs args,
-        HashSet<Entity<WeatherStatusEffectComponent, StatusEffectComponent>> weathers)
+        HashSet<Entity<WeatherStatusEffectComponent, StatusEffectComponent>>? weathers,
+        WeatherStatusEffectComponent? privateWeather,
+        float privateAlpha)
     {
         var worldHandle = args.WorldHandle;
         var worldAABB = args.WorldAABB;
@@ -35,9 +37,16 @@ public sealed partial class StencilOverlay
         worldHandle.DrawTextureRect(stencil.Texture, worldBounds);
         var curTime = _timing.RealTime;
 
-        foreach (var (uid, weather, status) in weathers)
+        if (weathers != null)
         {
-            var alpha = _weather.GetWeatherPercent((uid, status));
+            foreach (var (uid, weather, status) in weathers)
+                DrawLayer(weather, _weather.GetWeatherPercent((uid, status)));
+        }
+        if (privateWeather != null)
+            DrawLayer(privateWeather, privateAlpha);
+
+        void DrawLayer(WeatherStatusEffectComponent weather, float alpha)
+        {
             var sprite = _sprite.GetFrame(weather.Sprite, curTime);
 
             // Draw the rain

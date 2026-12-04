@@ -394,8 +394,11 @@ public sealed partial class MobThresholdSystem : EntitySystem
                 return;
             }
 
+            var displayedDamage = _damageable.GetTotalDamage((target, damageable));
+            if (TryComp<Content.Shared._ReclamationProject.Hallucinations.HallucinationPainComponent>(target, out var perceived))
+                displayedDamage += perceived.Amount;
             if (TryGetNextState(target, currentMobState, out var nextState, threshold) &&
-                TryGetPercentageForState(target, nextState.Value, _damageable.GetTotalDamage((target, damageable)), out var percentage))
+                TryGetPercentageForState(target, nextState.Value, displayedDamage, out var percentage))
             {
                 percentage = FixedPoint2.Clamp(percentage.Value, 0, 1);
 

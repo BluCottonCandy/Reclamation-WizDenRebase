@@ -1,3 +1,6 @@
+using Content.Server._ReclamationProject.Hallucinations;
+using Content.Shared._ReclamationProject.Hallucinations;
+using Content.Shared.StatusEffectNew;
 // #Reclamation Project - Pip-Boy bio-monitor + bullet embedding
 using System.Linq;
 using Content.Shared.Body;
@@ -144,11 +147,14 @@ public sealed partial class BioMonitorSystem : EntitySystem
     /// <summary>Viewer entity -> what they are looking at.</summary>
     private readonly Dictionary<EntityUid, Viewing> _viewers = new();
     private TimeSpan _nextUpdate;
+    private readonly HashSet<EntityUid> _consciousnessChanged = new();
 
     public override void Initialize()
     {
         base.Initialize();
 
+        SubscribeLocalEvent<HallucinationConsciousnessChangedEvent>(
+            (ref HallucinationConsciousnessChangedEvent ev) => QueueConsciousnessUpdate(ev.Patient));
         SubscribeLocalEvent<BodyComponent, PlayerAttachedEvent>((uid, _, _) => RefreshAction(uid));
         SubscribeLocalEvent<BodyComponent, PlayerDetachedEvent>((uid, _, _) => Close(uid, false));
         SubscribeLocalEvent<BodyComponent, DidEquipHandEvent>((uid, _, _) => RefreshAction(uid));
@@ -398,6 +404,12 @@ public sealed partial class BioMonitorSystem : EntitySystem
             Close(viewer, false);
     }
 
+    private void QueueConsciousnessUpdate(EntityUid target)
+    {
+        if (_viewers.Count > 0)
+            _consciousnessChanged.Add(target);
+    }
+
     public override void Update(float frameTime)
     {
         if (_changedUsers.Count != 0)
@@ -410,13 +422,16 @@ public sealed partial class BioMonitorSystem : EntitySystem
         if (_viewers.Count == 0)
             return;
 
-        if (_timing.CurTime < _nextUpdate)
+        var periodic = _timing.CurTime >= _nextUpdate;
+        if (!periodic && _consciousnessChanged.Count == 0)
             return;
-
-        _nextUpdate = _timing.CurTime + UpdateInterval;
+        if (periodic)
+            _nextUpdate = _timing.CurTime + UpdateInterval;
 
         foreach (var (viewer, view) in _viewers.ToArray())
         {
+            if (!periodic && !_consciousnessChanged.Contains(view.Target))
+                continue;
             if (!TryComp<ActorComponent>(viewer, out var actor))
             {
                 Close(viewer, false);
@@ -431,6 +446,7 @@ public sealed partial class BioMonitorSystem : EntitySystem
 
             RaiseNetworkEvent(BuildState(viewer, view.Target, view.Source), actor.PlayerSession);
         }
+        _consciousnessChanged.Clear();
     }
 
     public BioMonitorStateMessage BuildState(EntityUid viewer, EntityUid target, BioMonitorSource source)
@@ -447,6 +463,7 @@ public sealed partial class BioMonitorSystem : EntitySystem
             Self = viewer == target,
             Dead = _mobState.IsDead(target),
             Critical = _mobState.IsCritical(target),
+            Unconscious = EntityManager.System<StatusEffectsSystem>().HasEffectComp<HallucinationCollapseComponent>(target),
             ViewerHasTool = hasTool,
             ViewerSkilled = skilled,
             InstituteStyle = IsInstituteViewer(viewer),

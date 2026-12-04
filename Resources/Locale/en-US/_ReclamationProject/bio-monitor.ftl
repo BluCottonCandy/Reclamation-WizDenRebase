@@ -87,6 +87,7 @@ bio-monitor-chem-other = other
 bio-monitor-in-blood-none = Nothing
 bio-monitor-status-dead = DECEASED
 bio-monitor-status-crit = CRITICAL
+bio-monitor-status-unconscious = UNCONSCIOUS
 
 bio-monitor-hunger-overfed = Stuffed
 bio-monitor-hunger-okay = Fed
