@@ -1968,6 +1968,18 @@
     components:
     - type: TraitNerdRage
 - type: trait
+  id: TraitParacusia
+  name: trait-name-TraitParacusia
+  description: trait-description-TraitParacusia
+  category: Mental
+  cost: -2
+  reclamation: {}
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: MisfitsParacusia
+- type: trait
   id: TraitParacusiaAuditory
   name: trait-name-TraitParacusiaAuditory
   description: trait-description-TraitParacusiaAuditory

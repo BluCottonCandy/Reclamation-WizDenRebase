@@ -1,4 +1,5 @@
 using Content.Shared.Language;
+using Content.Shared._Misfits.Hallucinations;
 using Content.Server._ReclamationProject.Blindness;
 using Robust.Shared.Physics;
 using System.Linq;
@@ -68,7 +69,7 @@ public sealed partial class ChatSystem
     ///     Sends a chat message to the given players in range of the source entity.
     /// </summary>
     private void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null,
-        LanguagePrototype? language = null, string? obscured = null, string? wrappedObscured = null)
+        LanguagePrototype? language = null, string? obscured = null, string? wrappedObscured = null, string? speakerName = null)
     {
         foreach (var (session, data) in GetRecipients(source, VoiceRange,
                      channel == ChatChannel.Local && language?.SpeechOverride.RequireSpeech != false ? BlindConcentrationSystem.SpeakingRange : 0f))
@@ -77,6 +78,8 @@ public sealed partial class ChatSystem
             if (entRange == MessageRangeCheckResult.Disallowed)
                 continue;
             var entHideChat = entRange == MessageRangeCheckResult.HideChat;
+            var words = message;
+            var wrapped = wrappedMessage;
             if (language != null && !data.Observer && session.AttachedEntity is {} listener)
             {
                 if (!language.SpeechOverride.RequireSpeech && source != listener &&
@@ -86,11 +89,19 @@ public sealed partial class ChatSystem
 
                 if (!_languages.CanUnderstand(listener, language.ID) && obscured != null && wrappedObscured != null)
                 {
-                    _chatManager.ChatMessageToOne(channel, obscured, wrappedObscured, source, entHideChat, session.Channel, author: author);
-                    continue;
+                    words = obscured;
+                    wrapped = wrappedObscured;
+                }
+
+                if (!entHideChat && language.SpeechOverride.RequireSpeech && speakerName != null &&
+                    channel == ChatChannel.Local && TryComp<MisfitsParacusiaComponent>(listener, out var paracusia))
+                {
+                    if (paracusia.Heard.Count == 50)
+                        paracusia.Heard.Dequeue();
+                    paracusia.Heard.Enqueue((speakerName, words));
                 }
             }
-            _chatManager.ChatMessageToOne(channel, message, wrappedMessage, source, entHideChat, session.Channel, author: author);
+            _chatManager.ChatMessageToOne(channel, words, wrapped, source, entHideChat, session.Channel, author: author);
         }
 
         _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));

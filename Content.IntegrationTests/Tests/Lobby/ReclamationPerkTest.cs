@@ -42,6 +42,59 @@ public sealed class ReclamationPerkTest : GameTest
             special.AfterEquip(mob);
     }
 
+    [Test]
+    public async Task MentalParacusiaRemembersOnlyDeliveredSpeech()
+    {
+        await CreateTestMap();
+        var session = ServerSession!;
+        var original = session.AttachedEntity;
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                var listener = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+                var speaker = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+                var distant = SSpawnAtPosition("MobHuman", TestMap.GridCoords.Offset(new System.Numerics.Vector2(80, 0)));
+                Server.PlayerMan.SetAttachedEntity(session, listener);
+                Apply(listener, "TraitParacusia");
+                var trait = SComp<Content.Shared._Misfits.Hallucinations.MisfitsParacusiaComponent>(listener);
+                var chat = SEntMan.System<Content.Server.Chat.Systems.ChatSystem>();
+                void Say(EntityUid source, string line, bool hidden = false) =>
+                    chat.TrySendInGameICMessage(source, line, Content.Shared.Chat.InGameICChatType.Speak, hidden, hideLog: true, nameOverride: "A stranger");
+                Say(speaker, "First local line.");
+                Assert.That(trait.Heard.Single().Speaker, Is.EqualTo("A stranger"));
+                Assert.That(trait.Heard.Single().Words, Is.EqualTo("First local line."));
+                Say(distant, "Out of range.");
+                Say(speaker, "Hidden local line.", true);
+                Assert.That(trait.Heard.Count, Is.EqualTo(1));
+                Apply(speaker, "LanguageSpanish");
+                SEntMan.System<Content.Server.Language.LanguageSystem>().SetLanguage(speaker, "Spanish");
+                Say(speaker, "Untranslated secret.");
+                Assert.That(trait.Heard.Count, Is.EqualTo(2));
+                Assert.That(trait.Heard.Last().Words, Is.Not.EqualTo("Untranslated secret."));
+                Assert.That(trait.Heard.Last().Words, Is.Not.Empty);
+                for (var i = 0; i < 51; i++)
+                    Say(speaker, "Next line.");
+                Assert.That(trait.Heard.Count, Is.EqualTo(50));
+                Assert.That(trait.Heard.Any(line => line.Words == "First local line."), Is.False);
+            });
+        }
+        finally
+        {
+            await Server.WaitPost(() => Server.PlayerMan.SetAttachedEntity(session, original));
+        }
+    }
+
+    [TestCase(0, 1)]
+    [TestCase(9.99, 1)]
+    [TestCase(10, 2)]
+    [TestCase(30, 3)]
+    [TestCase(60, 4)]
+    public void MentalParacusiaProgressesAtReclamationsTierTimes(double minutes, int tier)
+    {
+        Assert.That(Content.Server._Misfits.Hallucinations.MentalParacusiaSystem.TierAt(TimeSpan.FromMinutes(minutes)), Is.EqualTo(tier));
+    }
+
     [TestCase(false)]
     [TestCase(true)]
     public async Task ExistingParacusiaPickLoadsOnceWithReclamationSettings(bool alsoSelectedNew)

@@ -83,7 +83,7 @@ public sealed partial class ChatSystem
         var obscured = _languages.ObfuscateSpeech(message, language);
         var wrappedObscured = WrapLanguage(wrap, InGameICChatType.Speak, messageName, obscured, language, speech, verb);
         SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range,
-            language: language, obscured: obscured, wrappedObscured: wrappedObscured);
+            language: language, obscured: obscured, wrappedObscured: wrappedObscured, speakerName: name);
         if (language.SpeechOverride.RequireSpeech && originalMessage.TrimEnd().EndsWith("!!", StringComparison.Ordinal))
             RaiseLocalEvent(new LoudVoiceEvent(source, LoudVoiceEvent.YellRange));
 

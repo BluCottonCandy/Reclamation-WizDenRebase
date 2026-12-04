@@ -676,6 +676,11 @@ trait-description-TraitJunkerFinder = Once per pile per refresh, you can search 
 
 trait-description-TraitNerdRage = Below 25% health, you deal 20% more damage and act 15% faster.
 
+trait-description-TraitParacusia =
+    You hear things that aren't there. Whispers, footsteps, voices calling your name —
+    sometimes even snippets of conversations that never happened. Harmless to your body,
+    but it grows worse the longer you stay conscious.
+
 trait-description-TraitParacusiaAuditory =
     Silence rarely stays silent for you. Your mind fills the gaps with sounds that have no source,
     subtle at first, then harder to ignore as exhaustion sets in. What you hear may feel perfectly real,
@@ -884,6 +889,8 @@ trait-name-TraitFortunesFavor = Fortune's Favor
 trait-name-TraitJunkerFinder = Junker Finder
 
 trait-name-TraitNerdRage = Nerd Rage!
+
+trait-name-TraitParacusia = Paracusia
 
 trait-name-TraitParacusiaAuditory = Auditory Paracusia
 
