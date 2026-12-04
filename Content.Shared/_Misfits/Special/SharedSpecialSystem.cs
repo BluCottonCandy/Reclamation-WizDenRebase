@@ -20,6 +20,8 @@ public sealed partial class SharedSpecialSystem : EntitySystem
     // server-authoritative timed effect while the summed modifier values still network.
     private readonly List<TemporaryModifierEntry> _temporaryModifiers = new();
 
+    private TimeSpan _nextModifierExpiry = TimeSpan.MaxValue;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -35,13 +37,22 @@ public sealed partial class SharedSpecialSystem : EntitySystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
+        if (now < _nextModifierExpiry)
+            return;
+        _nextModifierExpiry = TimeSpan.MaxValue;
 
         // Iterate backwards because expired entries remove themselves in-place.
         for (var i = _temporaryModifiers.Count - 1; i >= 0; i--)
         {
             var entry = _temporaryModifiers[i];
-            if (!entry.Expires || entry.ExpiresAt > now)
+            if (!entry.Expires)
                 continue;
+            if (entry.ExpiresAt > now)
+            {
+                if (entry.ExpiresAt < _nextModifierExpiry)
+                    _nextModifierExpiry = entry.ExpiresAt;
+                continue;
+            }
 
             _temporaryModifiers.RemoveAt(i);
             if (TryComp<SpecialComponent>(entry.Entity, out var comp))
@@ -192,6 +203,13 @@ public sealed partial class SharedSpecialSystem : EntitySystem
         SpecialComponent? component = null)
     {
         return GetCurvedEffectModifier(GetCurvedEffectDelta(uid, stat, component), multiplierPerPoint);
+    }
+
+    public float GetCarryPullSpeedMultiplier(EntityUid user)
+    {
+        if (!TryComp<SpecialComponent>(user, out var special))
+            return 1f;
+        return MathF.Max(0.1f, 1f + GetCurvedEffectModifier(user, SpecialStat.Strength, GetTuning().StrengthCarryPullSpeedMultiplierPerPoint, special));
     }
 
     public static float GetCurvedEffectModifier(float curvedDelta, float multiplierPerPoint)
@@ -413,13 +431,17 @@ public sealed partial class SharedSpecialSystem : EntitySystem
         // the individual entries so a single source/duration can be removed later.
         ApplyTemporary(uid, component, stat, modifier);
 
+        var expiry = duration.HasValue ? _timing.CurTime + duration.Value : TimeSpan.MaxValue;
+        if (expiry < _nextModifierExpiry)
+            _nextModifierExpiry = expiry;
+
         _temporaryModifiers.Add(new TemporaryModifierEntry(
             uid,
             stat,
             modifier,
             source,
             duration.HasValue,
-            duration.HasValue ? _timing.CurTime + duration.Value : TimeSpan.Zero));
+            expiry));
 
         return true;
     }

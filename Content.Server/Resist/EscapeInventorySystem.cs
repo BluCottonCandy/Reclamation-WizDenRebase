@@ -56,7 +56,7 @@ public sealed partial class EscapeInventorySystem : EntitySystem
             AttemptEscape(uid, container.Owner, component);
     }
 
-    private void AttemptEscape(EntityUid user, EntityUid container, CanEscapeInventoryComponent component, float multiplier = 1f)
+    public void AttemptEscape(EntityUid user, EntityUid container, CanEscapeInventoryComponent component, float multiplier = 1f)
     {
         if (component.IsEscaping)
             return;
@@ -82,7 +82,10 @@ public sealed partial class EscapeInventorySystem : EntitySystem
         if (args.Handled || args.Cancelled)
             return;
 
-        _containerSystem.AttachParentToContainerOrGrid((uid, Transform(uid)));
+        if (TryComp<Content.Server.Carrying.BeingCarriedComponent>(uid, out var passenger))
+            EntityManager.System<Content.Server.Carrying.CarryingSystem>().DropCarried(passenger.Carrier, uid);
+        else
+            _containerSystem.AttachParentToContainerOrGrid((uid, Transform(uid)));
         args.Handled = true;
     }
 

@@ -41,6 +41,32 @@
     components:
     - type: ChronicPain
 - type: trait
+  id: FiremanCarry
+  name: trait-name-FiremanCarry
+  description: trait-description-FiremanCarry
+  category: Physical
+  cost: 2
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - FollowerHead
+      - FollowerDoctor
+      - FollowerGuard
+      - FollowerVolunteer
+      - SuperMutantFollowerDoctor
+      inverted: true
+    - kind: Species
+      values:
+      - SuperMutant
+      - Nightkin
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: CanFiremanCarry
+- type: trait
   id: LanguageChinese
   name: trait-name-LanguageChinese
   description: trait-description-LanguageChinese
@@ -963,6 +989,17 @@
     - type: LightweightDrunk
       boozeStrengthMultiplier: 0.5
 - type: trait
+  id: N14PetBrahmin
+  name: trait-name-N14PetBrahmin
+  description: trait-description-N14PetBrahmin
+  category: PetsLarge
+  cost: 5
+  reclamation: {}
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerBrahmin
+- type: trait
   id: N14PetCat
   name: trait-name-N14PetCat
   description: trait-description-N14PetCat
@@ -1200,6 +1237,52 @@
     prototypes:
     - MisfitsPetSpawnerDogNCRK9Medical
 - type: trait
+  id: N14PetPigrat
+  name: trait-name-N14PetPigrat
+  description: trait-description-N14PetPigrat
+  category: PetsSmall
+  cost: 4
+  reclamation:
+    requirements:
+    - kind: Department
+      values:
+      - Wastelander
+      - Tribe
+      - Townsfolk
+      - Eighties
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerPigrat
+- type: trait
+  id: N14PetRadChicken
+  name: trait-name-N14PetRadChicken
+  description: trait-description-N14PetRadChicken
+  category: PetsSmall
+  cost: 5
+  reclamation: {}
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerRadChicken
+- type: trait
+  id: N14PetRoach
+  name: trait-name-N14PetRoach
+  description: trait-description-N14PetRoach
+  category: PetsSmall
+  cost: 3
+  reclamation:
+    requirements:
+    - kind: Department
+      values:
+      - Wastelander
+      - Tribe
+      - Townsfolk
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerRoach
+- type: trait
   id: N14PhoenixArmor
   name: trait-name-N14PhoenixArmor
   description: trait-description-N14PhoenixArmor
@@ -1372,6 +1455,23 @@
     components:
     - type: ReplacementAccent
       accent: n14RadioAnnouncer
+- type: trait
+  id: N14RidingPerk
+  name: trait-name-N14RidingPerk
+  description: trait-description-N14RidingPerk
+  category: Physical
+  cost: 2
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - EightiesRoadRash
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: RidingPerk
 - type: trait
   id: N14ScottishAccent
   name: trait-name-N14ScottishAccent

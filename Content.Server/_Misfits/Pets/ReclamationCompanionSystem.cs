@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._NC.Mountable;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
@@ -42,6 +43,13 @@ public sealed partial class ReclamationCompanionSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<ReclamationCompanionComponent, GetVerbsEvent<Verb>>(OnOrders);
+        SubscribeLocalEvent<ReclamationCompanionComponent, MountMovementControlAttemptEvent>(OnMount);
+    }
+
+    private void OnMount(Entity<ReclamationCompanionComponent> pet, ref MountMovementControlAttemptEvent args)
+    {
+        if (pet.Comp.Commander is {} owner && owner != args.Rider)
+            args.Cancelled = true;
     }
 
     public EntityUid SpawnCompanion(EntityUid owner, EntProtoId spawnerId)

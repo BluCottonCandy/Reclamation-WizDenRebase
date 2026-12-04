@@ -34,12 +34,11 @@
     - state: healingpowder
       color: '#A2AF79'
     sprite: _Nuclear14/Objects/Specific/Medical/drugs.rsi
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: ReclamationSoothingPowder
-          Quantity: 10
+  - type: Solution
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: ReclamationSoothingPowder
+        Quantity: 10
   - type: Item
     size: Small

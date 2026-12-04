@@ -98,6 +98,17 @@ public abstract partial class SharedBuckleSystem
 
     #region Transform
 
+    /// <summary>Move the occupants with their seat while keeping the buckle's position in sync.</summary>
+    public void SetBuckleOffset(Entity<StrapComponent?> strap, Vector2 offset)
+    {
+        if (!Resolve(strap, ref strap.Comp, false) || strap.Comp.BuckleOffset == offset)
+            return;
+        strap.Comp.BuckleOffset = offset;
+        Dirty(strap);
+        foreach (var rider in strap.Comp.BuckledEntities)
+            _transform.SetLocalPositionNoLerp(rider, offset);
+    }
+
     private void OnParentChanged(Entity<BuckleComponent> ent, ref EntParentChangedMessage args)
     {
         BuckleTransformCheck(ent, args.Transform);

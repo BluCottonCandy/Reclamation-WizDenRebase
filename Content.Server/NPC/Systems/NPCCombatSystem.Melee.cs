@@ -75,7 +75,7 @@ public sealed partial class NPCCombatSystem
             return;
         }
 
-        if (distance > TargetMeleeLostRange)
+        if (distance > _proximity.GetTargetRange(uid, component.Target, TargetMeleeLostRange))
         {
             component.Status = CombatStatus.TargetUnreachable;
             return;

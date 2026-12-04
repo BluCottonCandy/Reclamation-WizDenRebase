@@ -310,6 +310,8 @@ trait-description-ChronicPain =
     Old injuries never fully healed, leaving you with persistent pain that flares up without medication.
     Painkillers and proper treatment can suppress the symptoms for a while.
 
+trait-description-FiremanCarry = You can pick people up and drag them without losing speed.
+
 trait-description-LanguageChinese = You can understand and speak the Chinese language, whether through learning or backstory.
 
 trait-description-LanguageLatin = You can understand and speak the Italian language. Whether through learning or backstory.
@@ -441,6 +443,11 @@ trait-description-N14PartyAnimal =
     As a result, the effects of alcohol on your cognitive functions are considerably less noticeable.
     Note: This pertrains solely to the [color=blue]visual effects[/color] of intoxication, and does not affect the alchohol poisoning threshold.
 
+trait-description-N14PetBrahmin =
+    You have a brahmin that follows you into the wastes.
+    Two-headed and stubborn, this beast of burden plods loyally at your heels. Won't win any beauty contests, but it'll carry what needs carrying.
+    (The trait creates a ghost role for another player. There is no guarantee that someone takes it.)
+
 trait-description-N14PetCat =
     You have a cat that tolerates your presence.
     It doesn't listen, it doesn't help, but it's yours and that's enough.
@@ -530,6 +537,21 @@ trait-description-N14PetDogNCR =
 trait-description-N14PetDogNCRK9Medical =
     You (might) have an NCRA trained medical dog companion assigned to you.
 
+trait-description-N14PetPigrat =
+    You (might) have a pet pigrat that follows and obeys you.
+    Pigrats don't eat a lot and are common enough that it's easy to replace them, or you can protect them for their mutated cuteness.
+    (The trait creates a ghost role for another player, there is guarantee that someone takes it.)
+
+trait-description-N14PetRadChicken =
+    You have a rad chicken that follows you around.
+    Clucks, pecks, glows faintly. A loyal, if useless, companion. Don't eat it.
+    (The trait creates a ghost role for another player. There is no guarantee that someone takes it.)
+
+trait-description-N14PetRoach =
+    You (might) have a pet radroach that follows and obeys you.
+    Radroaches are not the toughest creatures, but they are pretty decent for espionage, or you can simply keep them for their insect cuteness.
+    (The trait creates a ghost role for another player, there is guarantee that someone takes it.)
+
 trait-description-N14PhoenixArmor =
     Because the Brotherhood chapter captured Vault 0 you have access to many advanced technologies.
     Among them is this set of energy dispersing subdermal lattice, which increases your resistance towards energy- and heat-based weapons.
@@ -556,6 +578,10 @@ trait-description-N14RadClaws =
 
 trait-description-N14RadioAnnouncerAccent =
     You've got a voice made for radio, and you know it. Every sentence sounds like it's going out live to the whole wasteland, folks.
+
+trait-description-N14RidingPerk =
+    You know how to handle wasteland motorcycles and ride the beasts of the wastes.
+    Old engines, bad roads, improvised frames, and stubborn brahmin or brahdo are all familiar enough that you can keep moving without wrecking yourself.
 
 trait-description-N14ScottishAccent =
     Fer tha folk who come frae Hielan clan. You have Scottish accent, that's about it. Do I have to explain it?
@@ -653,6 +679,8 @@ trait-description-TraitSwiftLearner = Hand crafting and lathe work take 15% less
 
 trait-name-ChronicPain = Chronic Pain
 
+trait-name-FiremanCarry = Fireman Carry
+
 trait-name-LanguageChinese = Chinese Language
 
 trait-name-LanguageLatin = Italian Language
@@ -731,6 +759,8 @@ trait-name-N14Pacifist = Pacifist
 
 trait-name-N14PartyAnimal = Party Animal
 
+trait-name-N14PetBrahmin = Brahmin
+
 trait-name-N14PetCat = Cat
 
 trait-name-N14PetCatBlack = Black Cat
@@ -767,6 +797,12 @@ trait-name-N14PetDogNCR = Warhound
 
 trait-name-N14PetDogNCRK9Medical = NCR Medical K9
 
+trait-name-N14PetPigrat = Pet Pigrat
+
+trait-name-N14PetRadChicken = Rad Chicken
+
+trait-name-N14PetRoach = Pet Radroach
+
 trait-name-N14PhoenixArmor = Phoenix Armor
 
 trait-name-N14Photophobia = Photophobia
@@ -780,6 +816,8 @@ trait-name-N14Poisoned = Poisoned
 trait-name-N14RadClaws = Rad Claws
 
 trait-name-N14RadioAnnouncerAccent = Radio Announcer
+
+trait-name-N14RidingPerk = Riding
 
 trait-name-N14ScottishAccent = Scottish Accent
 

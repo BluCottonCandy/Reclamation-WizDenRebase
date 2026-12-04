@@ -25,6 +25,16 @@ namespace Content.IntegrationTests.Tests.Lobby;
 
 public sealed class ReclamationPerkTest : GameTest
 {
+    [Robust.UnitTesting.Pool.TestPrototypes]
+    private const string ShortMemoryBrahmin = """
+        - type: entity
+          id: TestReclamationBrahminShortMemory
+          parent: N14MobBrahmin
+          components:
+          - type: NPCRetaliation
+            attackMemoryLength: 1
+        """;
+
     private void Apply(EntityUid mob, string id)
     {
         foreach (var special in SProtoMan.Index<TraitPrototype>(id).Specials)
@@ -250,13 +260,245 @@ public sealed class ReclamationPerkTest : GameTest
     }
 
     [Test]
-    public async Task ValidateImportedTraitData()
+    public async Task WastelandFoodAndPainReliefContainTheirIntendedDoses()
     {
-        var errors = new List<string>();
+        await CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var resources = Server.ResolveDependency<IResourceManager>();
-            var serializer = Server.ResolveDependency<ISerializationManager>();
+            var solutions = SEntMan.System<Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem>();
+            var powder = SSpawnAtPosition("ReclamationSoothingPowder", TestMap.GridCoords);
+            Assert.That(solutions.TryGetSolution(powder, "food", out _, out var medicine), Is.True);
+            Assert.That(medicine!.GetTotalPrototypeQuantity("ReclamationSoothingPowder").Float(), Is.EqualTo(10));
+            var meat = SSpawnAtPosition("N14FoodMeatPigrat", TestMap.GridCoords);
+            Assert.That(solutions.TryGetSolution(meat, "food", out _, out var food), Is.True);
+            Assert.That(food!.GetTotalPrototypeQuantity("N14UncookedAnimalProteinsRad").Float(), Is.EqualTo(9));
+            foreach (var id in new[] { "N14MobPetRoach", "N14MobPetPigrat", "N14MobPetRadChicken" })
+            {
+                var animal = SSpawnAtPosition(id, TestMap.GridCoords);
+                Assert.That(SEntMan.HasComponent<Content.Server._Misfits.Pets.ReclamationCompanionComponent>(animal), Is.True, id);
+            }
+        });
+    }
+
+    [Test]
+    public async Task ProximityAiWakesAtThirtyTilesAndSleepsOutsideUnlessPursuing()
+    {
+        await CreateTestMap();
+        var session = ServerSession!;
+        var previous = session.AttachedEntity;
+        EntityUid mob = default;
+        EntityUid player = default;
+        var ticks = Server.ResolveDependency<IGameTiming>().TickRate * 6;
+        void MovePlayer(float distance)
+        {
+            var transform = SEntMan.System<SharedTransformSystem>();
+            var mobPosition = transform.GetMapCoordinates(mob);
+            transform.SetMapCoordinates(player, mobPosition.Offset(new System.Numerics.Vector2(distance, 0)));
+        }
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                mob = SSpawnAtPosition("TestReclamationBrahminShortMemory", TestMap.GridCoords);
+                SComp<Content.Server.NPC.HTN.HTNComponent>(mob).Enabled = false;
+                player = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+                MovePlayer(31);
+                Server.PlayerMan.SetAttachedEntity(session, player);
+                Assert.That(SEntMan.HasComponent<Content.Shared.NPC.ActiveNPCComponent>(mob), Is.False);
+            });
+            await RunTicksSync(ticks);
+            await Server.WaitAssertion(() =>
+            {
+                Assert.That(SEntMan.HasComponent<Content.Shared.NPC.ActiveNPCComponent>(mob), Is.False);
+                MovePlayer(30);
+            });
+            await RunTicksSync(ticks);
+            await Server.WaitAssertion(() =>
+            {
+                Assert.That(SEntMan.HasComponent<Content.Shared.NPC.ActiveNPCComponent>(mob), Is.True);
+                MovePlayer(31);
+            });
+            await RunTicksSync(ticks);
+            await Server.WaitAssertion(() =>
+            {
+                Assert.That(SEntMan.HasComponent<Content.Shared.NPC.ActiveNPCComponent>(mob), Is.False);
+                var factions = SEntMan.System<Content.Shared.NPC.Systems.NpcFactionSystem>();
+                factions.ClearFactions(player);
+                factions.AddFaction(player, "SimpleHostile");
+                Assert.That(SEntMan.System<Content.Server.NPC.Systems.NPCRetaliationSystem>()
+                    .TryRetaliate((mob, SComp<Content.Server.NPC.Components.NPCRetaliationComponent>(mob)), player), Is.True);
+            });
+            await RunTicksSync(ticks);
+            await Server.WaitAssertion(() =>
+            {
+                Assert.That(SEntMan.HasComponent<Content.Shared.NPC.ActiveNPCComponent>(mob), Is.True);
+                Assert.That(SComp<Content.Server.NPC.Components.NPCRetaliationComponent>(mob).AttackMemories, Is.Empty);
+                Assert.That(SEntMan.System<Content.Server._Misfits.NPC.ProximityNPCSystem>().TryGetPursuitTarget(mob, out var attacker), Is.True);
+                Assert.That(attacker, Is.EqualTo(player));
+                MovePlayer(65);
+            });
+            await RunTicksSync(ticks);
+            await Server.WaitAssertion(() => Assert.That(SEntMan.HasComponent<Content.Shared.NPC.ActiveNPCComponent>(mob), Is.False));
+        }
+        finally
+        {
+            await Server.WaitPost(() => Server.PlayerMan.SetAttachedEntity(session, previous));
+        }
+    }
+
+    [Test]
+    public async Task PainChecksOnlyConnectedCharactersAndTemporaryStatsExpireSeparately()
+    {
+        await CreateTestMap();
+        var sleepers = new List<EntityUid>();
+        var player = ServerSession!;
+        var original = player.AttachedEntity;
+        EntityUid character = default;
+        var strength = Content.Shared._Misfits.Special.SpecialStat.Strength;
+        var stats = SEntMan.System<Content.Shared._Misfits.Special.SharedSpecialSystem>();
+        var baseline = 0;
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                for (var i = 0; i < 24; i++)
+                {
+                    var uid = SEntMan.SpawnEntity(null, TestMap.GridCoords);
+                    var pain = SEntMan.EnsureComponent<Content.Shared._Misfits.ChronicPain.Components.ChronicPainComponent>(uid);
+                    pain.NextUpdateTime = TimeSpan.Zero;
+                    sleepers.Add(uid);
+                }
+                character = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+                Server.PlayerMan.SetAttachedEntity(player, character);
+                var active = SEntMan.EnsureComponent<Content.Shared._Misfits.ChronicPain.Components.ChronicPainComponent>(character);
+                active.NextUpdateTime = TimeSpan.Zero;
+                SEntMan.EnsureComponent<Content.Shared._Misfits.Special.Components.SpecialComponent>(character);
+                baseline = stats.GetEffective(character, strength);
+                Assert.That(stats.TryModifyTemporary(character, strength, 1, TimeSpan.FromSeconds(10)), Is.True);
+                Assert.That(stats.TryModifyTemporary(character, strength, 1, TimeSpan.FromSeconds(1)), Is.True);
+                Assert.That(stats.TryModifyTemporary(character, strength, 1, source: "permanent"), Is.True);
+            });
+            var ticks = Server.ResolveDependency<IGameTiming>().TickRate;
+            await RunTicksSync(ticks * 6);
+            await Server.WaitAssertion(() =>
+            {
+                Assert.That(stats.GetEffective(character, strength), Is.EqualTo(baseline + 2));
+                Assert.That(SComp<Content.Shared._Misfits.ChronicPain.Components.ChronicPainComponent>(character).NextUpdateTime, Is.GreaterThan(TimeSpan.Zero));
+                foreach (var uid in sleepers)
+                    Assert.That(SComp<Content.Shared._Misfits.ChronicPain.Components.ChronicPainComponent>(uid).NextUpdateTime, Is.EqualTo(TimeSpan.Zero));
+            });
+            await RunTicksSync(ticks * 5);
+            await Server.WaitAssertion(() =>
+            {
+                Assert.That(stats.GetEffective(character, strength), Is.EqualTo(baseline + 1));
+                stats.ClearTemporaryModifiers(character, "permanent");
+                Assert.That(stats.GetEffective(character, strength), Is.EqualTo(baseline));
+            });
+        }
+        finally
+        {
+            await Server.WaitPost(() => Server.PlayerMan.SetAttachedEntity(player, original));
+        }
+    }
+
+    [Test]
+    public async Task FiremanCarryRemovesTheMobSlowdownAndFreesBothHandsOnDrop()
+    {
+        await CreateTestMap();
+        EntityUid user = default;
+        EntityUid passenger = default;
+        float speed = 0;
+        var carry = SEntMan.System<Content.Server.Carrying.CarryingSystem>();
+        var hands = SEntMan.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
+        var stats = SEntMan.System<Content.Shared._Misfits.Special.SharedSpecialSystem>();
+        var pull = SEntMan.System<Content.Shared.Movement.Pulling.Systems.PullingSystem>();
+        await Server.WaitAssertion(() =>
+        {
+            user = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            passenger = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            speed = SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(user).CurrentSprintSpeed;
+            Assert.That(carry.TryStartCarry(user, passenger), Is.True);
+            Assert.That(carry.TryStartCarry(user, passenger), Is.False);
+        });
+        await RunTicksSync(Server.ResolveDependency<IGameTiming>().TickRate * 4);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<Content.Server.Carrying.CarryingComponent>(user).Carried, Is.EqualTo(passenger));
+            Assert.That(SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(user).CurrentSprintSpeed, Is.LessThan(speed));
+            carry.DropCarried(user, passenger);
+        });
+        await RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
+            SEntMan.EnsureComponent<Content.Shared._Misfits.Special.Components.SpecialComponent>(user);
+            Assert.That(stats.TrySetBase(user, Content.Shared._Misfits.Special.SpecialStat.Strength, 3), Is.True);
+            Assert.That(pull.TryStartPull(user, passenger), Is.True);
+            var movement = SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(user);
+            Assert.That(movement.CurrentSprintSpeed, Is.EqualTo(speed * 0.95f * stats.GetCarryPullSpeedMultiplier(user)).Within(0.001f));
+            pull.TryStopPull(passenger, SComp<Content.Shared.Movement.Pulling.Components.PullableComponent>(passenger), user);
+        });
+        await RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
+            Apply(user, "FiremanCarry");
+            Assert.That(carry.TryCarry(user, passenger), Is.True);
+            Assert.That(SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(user).CurrentSprintSpeed, Is.EqualTo(speed).Within(0.001f));
+            Assert.That(hands.GetEmptyHandCount(user), Is.Zero);
+            Assert.That(hands.TryDrop(user), Is.True);
+        });
+        await RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.HasComponent<Content.Server.Carrying.BeingCarriedComponent>(passenger), Is.False);
+            Assert.That(hands.GetEmptyHandCount(user), Is.EqualTo(2));
+            Assert.That(pull.TryStartPull(user, passenger), Is.True);
+            Assert.That(SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(user).CurrentSprintSpeed, Is.EqualTo(speed).Within(0.001f));
+        });
+    }
+
+    [Test]
+    public async Task BrahminRidingRequiresTrainingAndRestoresMovementOnDismount()
+    {
+        await CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var rider = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            var mount = SSpawnAtPosition("N14MobPetBrahmin", TestMap.GridCoords);
+            var buckles = SEntMan.System<Content.Shared.Buckle.SharedBuckleSystem>();
+            var movement = SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(mount);
+            var speed = movement.CurrentSprintSpeed;
+            Assert.That(buckles.TryBuckle(rider, rider, mount, popup: false), Is.False);
+            foreach (var special in SProtoMan.Index<TraitPrototype>("N14RidingPerk").Specials)
+                special.AfterEquip(rider);
+            Assert.That(buckles.TryBuckle(rider, rider, mount, popup: false), Is.True);
+            Assert.That(SComp<Content.Shared.Movement.Components.RelayInputMoverComponent>(rider).RelayEntity, Is.EqualTo(mount));
+            Assert.That(movement.CurrentSprintSpeed, Is.EqualTo(speed * 1.5f).Within(0.001f));
+            var player = ServerSession!;
+            var original = player.AttachedEntity;
+            try
+            {
+                Server.PlayerMan.SetAttachedEntity(player, mount);
+                Assert.That(SEntMan.HasComponent<Content.Shared.Movement.Components.RelayInputMoverComponent>(rider), Is.False);
+                Assert.That(SComp<Content.Shared._NC.Mountable.Components.MountableComponent>(mount).Rider, Is.EqualTo(rider));
+            }
+            finally
+            {
+                Server.PlayerMan.SetAttachedEntity(player, original);
+            }
+            Assert.That(SComp<Content.Shared.Movement.Components.RelayInputMoverComponent>(rider).RelayEntity, Is.EqualTo(mount));
+            buckles.Unbuckle(rider, null);
+            Assert.That(SEntMan.HasComponent<Content.Shared.Movement.Components.RelayInputMoverComponent>(rider), Is.False);
+            Assert.That(movement.CurrentSprintSpeed, Is.EqualTo(speed).Within(0.001f));
+        });
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ValidateImportedTraitData(bool client)
+    {
+        var errors = new List<string>();
+        void Validate(IResourceManager resources, ISerializationManager serializer, IPrototypeManager prototypes)
+        {
             foreach (var file in resources.ContentFindFiles(new ResPath("/Prototypes/_Reclamation/Traits")))
             {
                 if (file.Extension != "yml")
@@ -267,8 +509,11 @@ public sealed class ReclamationPerkTest : GameTest
                 foreach (var node in ((YamlSequenceNode) yaml.Documents.Single().RootNode).Children.Cast<YamlMappingNode>())
                 {
                     var id = node["id"].ToString();
-                    if (!SProtoMan.TryGetKindType(node["type"].ToString(), out var type) ||
-                        !SProtoMan.TryGetMapping(type, id, out var inherited))
+                    var kind = node["type"].ToString();
+                    if (prototypes.IsIgnored(kind))
+                        continue;
+                    if (!prototypes.TryGetKindType(kind, out var type) ||
+                        !prototypes.TryGetMapping(type, id, out var inherited))
                     {
                         errors.Add($"{id}: prototype was not loaded");
                         continue;
@@ -278,10 +523,17 @@ public sealed class ReclamationPerkTest : GameTest
                     // The prototype loader consumes the discriminator before deserializing fields.
                     var fields = inherited.Copy();
                     fields.Remove("type");
-                    errors.AddRange(serializer.ValidateNode(type, fields).GetErrors().Select(e => $"{id}: {e.ErrorReason}"));
+                    // The client loads only its own fields. Validate its actual view while the server checks the raw source mapping.
+                    var data = client ? serializer.WriteValue(type, prototypes.Index(type, id)) : fields;
+                    errors.AddRange(serializer.ValidateNode(type, data).GetErrors().Select(e => $"{id}: {e.ErrorReason}"));
                 }
             }
-        });
+        }
+
+        if (client)
+            await Client.WaitAssertion(() => Validate(Client.ResolveDependency<IResourceManager>(), Client.ResolveDependency<ISerializationManager>(), CProtoMan));
+        else
+            await Server.WaitAssertion(() => Validate(Server.ResolveDependency<IResourceManager>(), Server.ResolveDependency<ISerializationManager>(), SProtoMan));
         if (errors.Count != 0)
             TestContext.Progress.WriteLine(string.Join("\n", errors));
         Assert.That(errors, Is.Empty, string.Join("\n", errors));

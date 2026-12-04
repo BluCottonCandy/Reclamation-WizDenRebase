@@ -161,6 +161,7 @@
       0: Alive
       80: Critical
       160: Dead
+    allowRevives: true
   - type: DamageStateVisuals
     states:
       Alive:

@@ -244,4 +244,5 @@
   id: BaseSpeciesMobOrganic
   save: false
   components:
+  - type: Carriable
   - type: Crawler

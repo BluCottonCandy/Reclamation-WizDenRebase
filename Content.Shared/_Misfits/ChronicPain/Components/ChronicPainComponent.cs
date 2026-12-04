@@ -31,14 +31,14 @@ public sealed partial class ChronicPainComponent : Component
     ///     When to next tick and check for popup/suppression state.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
-    [AutoPausedField, AutoNetworkedField]
+    [AutoPausedField]
     public TimeSpan NextUpdateTime = TimeSpan.Zero;
 
     /// <summary>
     ///     When to show the next pain effect popup.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
-    [AutoPausedField, AutoNetworkedField]
+    [AutoPausedField]
     public TimeSpan NextPopupTime = TimeSpan.Zero;
 
     /// <summary>
