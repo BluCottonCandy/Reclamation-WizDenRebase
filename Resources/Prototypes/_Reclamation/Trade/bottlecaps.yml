@@ -1,5 +1,7 @@
 - type: Tag
   id: BottleCap
+- type: Tag
+  id: Currency
 - type: entity
   parent: BaseItem
   id: N14CurrencyCap
@@ -16,6 +18,7 @@
   - type: Tag
     tags:
     - BottleCap
+    - Currency
   - type: Stack
     stackType: Caps
     count: 1

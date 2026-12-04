@@ -6,6 +6,9 @@ using Content.Shared._Misfits.Talents;
 using Content.Shared._Misfits.Talents.Components;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Serialization.Manager;
+using Robust.Shared.Serialization.Markdown.Mapping;
+using Robust.Shared.Serialization.Markdown.Validation;
+using Robust.Shared.Serialization.Markdown.Value;
 using YamlDotNet.RepresentationModel;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared._ReclamationProject.Blindness;
@@ -909,6 +912,7 @@ public sealed class ReclamationPerkTest : GameTest
     public async Task ValidateImportedTraitData(bool client)
     {
         var errors = new List<string>();
+        var clientFields = new List<(string Id, string Component, string Key, string Error)>();
         void Validate(IResourceManager resources, ISerializationManager serializer, IPrototypeManager prototypes)
         {
             foreach (var file in resources.ContentFindFiles(new ResPath("/Prototypes/_Reclamation/Traits"))
@@ -940,7 +944,17 @@ public sealed class ReclamationPerkTest : GameTest
                     fields.Remove("type");
                     // The client loads only its own fields. Validate its actual view while the server checks the raw source mapping.
                     var data = client ? serializer.WriteValue(type, prototypes.Index(type, id)) : fields;
-                    errors.AddRange(serializer.ValidateNode(type, data).GetErrors().Select(e => $"{id}: {e.ErrorReason}"));
+                    foreach (var error in serializer.ValidateNode(type, data).GetErrors())
+                    {
+                        if (!client && type == typeof(EntityPrototype) && error is FieldNotFoundErrorNode missing &&
+                            typeof(IComponent).IsAssignableFrom(missing.FieldType) && missing.Node is ValueDataNode key)
+                        {
+                            var component = Server.ResolveDependency<IComponentFactory>().GetComponentName(missing.FieldType);
+                            clientFields.Add((id, component, key.Value, error.ErrorReason));
+                        }
+                        else
+                            errors.Add($"{id}: {error.ErrorReason}");
+                    }
                 }
             }
         }
@@ -949,6 +963,24 @@ public sealed class ReclamationPerkTest : GameTest
             await Client.WaitAssertion(() => Validate(Client.ResolveDependency<IResourceManager>(), Client.ResolveDependency<ISerializationManager>(), CProtoMan));
         else
             await Server.WaitAssertion(() => Validate(Server.ResolveDependency<IResourceManager>(), Server.ResolveDependency<ISerializationManager>(), SProtoMan));
+        // Some components declare additional fields on the client, such as low-battery light animations.
+        // Accept those keys only if the client actually deserialized them on the same prototype.
+        if (clientFields.Count != 0)
+        {
+            await Client.WaitAssertion(() =>
+            {
+                var serializer = Client.ResolveDependency<ISerializationManager>();
+                foreach (var field in clientFields)
+                {
+                    if (CProtoMan.TryIndex<EntityPrototype>(field.Id, out var proto) &&
+                        proto.Components.TryGetValue(field.Component, out var entry) &&
+                        serializer.WriteValue(entry.Component.GetType(), entry.Component, alwaysWrite: true) is MappingDataNode mapping &&
+                        mapping.ContainsKey(field.Key))
+                        continue;
+                    errors.Add($"{field.Id}: {field.Error}");
+                }
+            });
+        }
         if (errors.Count != 0)
             TestContext.Progress.WriteLine(string.Join("\n", errors));
         Assert.That(errors, Is.Empty, string.Join("\n", errors));

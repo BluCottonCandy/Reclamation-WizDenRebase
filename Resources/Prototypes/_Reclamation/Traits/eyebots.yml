@@ -1,0 +1,642 @@
+- type: localizedDataset
+  id: names_N14pet_robot
+  values:
+    prefix: reclamation-eyebot-name-
+    count: 38
+
+- type: radioChannel
+  id: PBS
+  name: chat-radio-pbs
+  keycode: p
+  frequency: 1667
+  color: '#c44508'
+  longRange: true
+
+- type: job
+  id: BoSEyebot
+  setPreference: false
+  name: job-name-bos-eyebot
+  description: job-description-bos-eyebot
+  playTimeTracker: BoSEyebot
+
+- type: playTimeTracker
+  id: BoSEyebot
+
+- type: job
+  id: EnclaveEyebot
+  setPreference: false
+  name: job-name-enclave-eyebot
+  description: job-description-enclave-eyebot
+  playTimeTracker: EnclaveEyebot
+
+- type: playTimeTracker
+  id: EnclaveEyebot
+
+- type: job
+  id: OSIEyebot
+  setPreference: false
+  name: job-name-osi-eyebot
+  description: job-description-osi-eyebot
+  playTimeTracker: OSIEyebot
+
+- type: playTimeTracker
+  id: OSIEyebot
+
+- type: entity
+  id: ReclamationTribalEyebotSolution
+  parent: Solution
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 10
+
+- type: entity
+  abstract: true
+  id: N14MobFriendlyRobot
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Reactive
+    groups:
+      Acidic:
+      - Touch
+  - type: Damageable
+  - type: HealthExaminable
+    examinableTypes:
+    - Blunt
+    - Slash
+    - Piercing
+    - Heat
+    - Shock
+    locPrefix: silicon
+  - type: StatusEffects
+    allowed:
+    - Stun
+    - SlowedDown
+    - Stutter
+    - Electrocution
+  - type: MovedByPressure
+  - type: NameIdentifier
+    group: GenericNumber
+  - type: Repairable
+    damageValue: -10
+    doAfterDelay: 1
+    fuelCost: 0.5
+    allowSelfRepair: false
+  - type: Pullable
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Critical
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Critical
+      200: Dead
+    allowRevives: true
+  - type: Stamina
+    baseCritThreshold: 150
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: CombatMode
+  - type: StepTriggerImmune
+    whitelist:
+      types:
+      - Shard
+      - Lava
+      - Chasm
+      - SlipTile
+      - Landmine
+      - Mousetrap
+      - SlipEntity
+  - type: RandomMetadata
+    nameSegments:
+    - names_N14pet_robot
+  - type: Grammar
+    attributes:
+      proper: true
+  - type: ZombieImmune
+  - type: LanguageSpeaker
+    currentLanguage: N14Robot
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: ReclamationCompanion
+  parent: BaseMob
+
+- type: entity
+  id: ReclamationCompanionEyebotBase
+  abstract: true
+  parent: N14MobFriendlyRobot
+  components:
+  - type: GhostTakeoverAvailable
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      75: Critical
+      150: Dead
+    allowRevives: true
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: icon
+      Critical:
+        Base: dead
+      Dead:
+        Base: dead
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.4
+        density: 150
+        mask:
+        - FlyingMobMask
+        layer:
+        - FlyingMobLayer
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 6
+  - type: MovementAlwaysTouching
+  - type: RadioSpeaker
+    channels:
+    - PBS
+    enabled: true
+    toggleOnInteract: true
+  - type: IntrinsicRadioReceiver
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - Binary
+  - type: ActiveRadio
+    channels:
+    - Binary
+    - Common
+  - type: HandheldLight
+    toggleOnInteract: false
+    addPrefix: true
+    blinkingBehaviourId: blinking
+    radiatingBehaviourId: radiating
+    wattage: 3
+  - type: ToggleableVisuals
+    spriteLayer: null
+  - type: PointLight
+    enabled: false
+    radius: 4.5
+    energy: 1
+    lightMask: ConeSingle
+    autoRot: true
+    netsync: false
+  - type: LightBehaviour
+    behaviours:
+    - !type:FadeBehaviour
+      id: radiating
+      interpolate: Linear
+      maxDuration: 2.0
+      startValue: 3.0
+      endValue: 2.0
+      isLooped: true
+      reverseWhenFinished: true
+    - !type:PulseBehaviour
+      id: blinking
+      interpolate: Nearest
+      maxDuration: 1.0
+      minValue: 0.1
+      maxValue: 2.0
+      isLooped: true
+  - type: Battery
+    maxCharge: 600
+    startingCharge: 600
+  - type: BatterySelfRecharger
+    autoRechargeRate: 2
+  - type: NoSlip
+  - type: StepTriggerImmune
+    whitelist:
+      types:
+      - Shard
+      - Landmine
+      - Mousetrap
+      - SlipTile
+      - SlipEntity
+      - Chasm
+  - type: Injurable
+    damageContainer: Silicon
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 75
+    damage:
+      types:
+        Blunt: -0.16
+        Slash: -0.17
+        Piercing: -0.17
+        Heat: -0.12
+        Shock: -0.12
+        Cold: -0.13
+        Caustic: -0.13
+  - type: Speech
+    speechSounds: Borg
+  - type: TypingIndicator
+    proto: robot
+  - type: IdleSound
+  - type: SpamEmitSound
+    minInterval: 10
+    maxInterval: 60
+    sound:
+      collection: N14EyebotIdle
+      params:
+        volume: -5
+        maxDistance: 5
+  - type: ItemTogglePointLight
+  - type: ProximityNPC
+
+- type: entity
+  name: Waster Eyebot
+  id: N14MobPetEyebot
+  parent: ReclamationCompanionEyebotBase
+  description: A military Eyebot with a smiling face to look at!
+  components:
+  - type: HTN
+    rootTask:
+      task: SimpleRangedHostileCompound
+  - type: NpcFactionMember
+    factions:
+    - SimpleNeutral
+  - type: GhostRole
+    name: ghost-role-information-n14pet-eyebot-name
+    description: ghost-role-information-n14pet-eyebot-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Pets/eyebot_smile.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: icon
+    - state: shadow_eyebot
+  - type: Gun
+    minAngle: 8
+    maxAngle: 12
+    angleIncrease: 4
+    angleDecay: 4
+    fireRate: 1
+    soundGunshot:
+      collection: N14RechargerRifleGunshot
+    useKey: false
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: BasicEntityAmmoProvider
+    proto: BulletLaser
+    capacity: 9
+    count: 9
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 2
+    rechargeSound:
+      path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+  - type: LanguageKnowledge
+    speaks:
+    - N14BrotherBeep
+    - N14Robot
+    - English
+    - Latin
+    - Chinese
+    understands:
+    - N14BrotherBeep
+    - N14Robot
+    - English
+    - Latin
+    - Chinese
+
+- type: entity
+  name: treyebot
+  id: MisfitsMobPetEyebotTribe
+  parent: ReclamationCompanionEyebotBase
+  description: A military Eyebot that has been adopted and decorated by the local tribe. Its laser burned out, but someone
+    has strapped a knife to it.
+  components:
+  - type: HTN
+    rootTask:
+      task: N14MeleeCombatCompound
+    blackboard:
+      NavSmash: !type:Bool true
+      MeleeRange: !type:Single 1.5
+  - type: NPCRetaliation
+    attackMemoryLength: 30
+  - type: GhostRole
+    name: ghost-role-information-n14pet-eyebot-tribe-name
+    description: ghost-role-information-n14pet-eyebot-tribe-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/eyebot-tribal.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: icon
+    - state: shadow_eyebot
+  - type: NpcFactionMember
+    factions:
+    - SimpleNeutral
+    - Tribal
+  - type: MeleeWeapon
+    hidden: true
+    damage:
+      types:
+        Piercing: 15
+        Slash: 5
+    angle: 0
+    animation: WeaponArcSlash
+    wideAnimation: WeaponArcThrust
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: SolutionManager
+    solutions:
+    - ReclamationTribalEyebotSolution
+  - type: MeleeChemicalInjector
+    solution: melee
+  - type: RefillableSolution
+    solution: melee
+  - type: InjectableSolution
+    solution: melee
+  - type: LanguageKnowledge
+    speaks:
+    - N14Robot
+    - English
+    - Tribal
+    understands:
+    - N14Robot
+    - English
+    - Tribal
+
+- type: entity
+  id: BaseFactionJobEyebot
+  parent: N14MobPetEyebot
+  abstract: true
+  components:
+  - type: AntagImmune
+  - type: Inventory
+    templateId: ReclamationWalletSlot
+  - type: InventorySlots
+  - type: Loadout
+    prototypes:
+    - FactionEyebotWalletGear
+
+- type: entity
+  name: BoS Eyebot
+  id: N14MobPetEyebotMBoS
+  parent: BaseFactionJobEyebot
+  description: A military Eyebot in the colours of the Brotherhood of Steel!
+  components:
+  - type: NpcFactionMember
+    factions:
+    - BrotherhoodOfSteel
+  - type: GhostRole
+    name: ghost-role-information-n14pet-eyebot-mbos-name
+    description: ghost-role-information-n14pet-eyebot-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+    job: BoSEyebot
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Pets/eyebot_mbos.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: icon
+    - state: shadow_eyebot
+  - type: UniversalLanguageSpeaker
+    enabled: false
+  - type: LanguageSpeaker
+    currentLanguage: N14BrotherBeep
+  - type: LanguageKnowledge
+    speaks:
+    - N14BrotherBeep
+    - N14Robot
+    - English
+    - Latin
+    - Chinese
+    understands:
+    - N14BrotherBeep
+    - N14Robot
+    - English
+    - Latin
+    - Chinese
+
+- type: entity
+  name: OSI Eyebot
+  id: MisfitsMobPetEyebotOSI
+  parent: BaseFactionJobEyebot
+  description: A professionally maintained Eyebot assigned to the NCR Office of Science and Industry. Its laser is kept
+    calibrated for field research.
+  components:
+  - type: NpcFactionMember
+    factions:
+    - NCR
+  - type: GhostRole
+    name: ghost-role-information-misfits-pet-eyebot-osi-name
+    description: ghost-role-information-misfits-pet-eyebot-osi-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+    job: OSIEyebot
+
+- type: entity
+  name: Enclave Eyebot
+  id: MisfitsMobPetEyebotEnclave
+  parent: BaseFactionJobEyebot
+  description: A standard pre-war military Eyebot re-chassied in Enclave black, its optical sensor glowing green. A small
+    piece of the old world reclaimed in service to the Enclave.
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Enclave
+  - type: GhostRole
+    name: ghost-role-information-misfits-pet-eyebot-enclave-name
+    description: ghost-role-information-misfits-pet-eyebot-enclave-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+    job: EnclaveEyebot
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/eyebot_enclave.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: icon
+    - state: shadow_eyebot
+
+- type: entity
+  name: Washington BoS Eyebot
+  id: N14MobPetEyebotWBoS
+  parent: N14MobPetEyebot
+  description: A military Eyebot in the colours of the Washington Brotherhood!
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleNeutral
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Pets/eyebot_wbos.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: icon
+    - state: shadow_eyebot
+
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerEyebot
+  name: companion eyebot spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-eyebot-name
+    description: ghost-role-information-n14pet-eyebot-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetEyebot
+
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerEyebotMBoS
+  name: companion eyebot mbos spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-eyebot-mbos-name
+    description: ghost-role-information-n14pet-eyebot-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetEyebotMBoS
+
+- type: entity
+  parent: MisfitsPetSpawnerEyebot
+  id: MisfitsPetSpawnerEyebotTribe
+  name: companion eyebot tribal spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-eyebot-tribe-name
+    description: ghost-role-information-n14pet-eyebot-tribe-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: MisfitsMobPetEyebotTribe
+
+- type: entity
+  parent: MisfitsPetSpawnerEyebot
+  id: MisfitsPetSpawnerEyebotOSI
+  name: OSI eyebot companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-misfits-pet-eyebot-osi-name
+    description: ghost-role-information-misfits-pet-eyebot-osi-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: MisfitsMobPetEyebotOSI
+
+- type: entity
+  parent: MisfitsPetSpawnerEyebot
+  id: MisfitsPetSpawnerEyebotEnclave
+  name: Enclave eyebot companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-misfits-pet-eyebot-enclave-name
+    description: ghost-role-information-misfits-pet-eyebot-enclave-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: MisfitsMobPetEyebotEnclave
+
+- type: trait
+  id: N14PetEyebot
+  name: trait-name-N14PetEyebot
+  description: trait-description-N14PetEyebot
+  category: PetsMedium
+  cost: 6
+  reclamation:
+    requirements:
+    - kind: Department
+      values:
+      - Wastelander
+      - Townsfolk
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerEyebot
+
+- type: trait
+  id: N14PetEyebotMBoS
+  name: trait-name-N14PetEyebotMBoS
+  description: trait-description-N14PetEyebotMBoS
+  category: PetsMedium
+  cost: 6
+  reclamation:
+    requirements:
+    - kind: Department
+      values:
+      - BrotherhoodOfSteel
+      - BrotherhoodOfSteelLancers
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerEyebotMBoS
+
+- type: trait
+  id: MisfitsPetEyebotTribe
+  name: trait-name-MisfitsPetEyebotTribe
+  description: trait-description-MisfitsPetEyebotTribe
+  category: PetsMedium
+  cost: 6
+  reclamation:
+    requirements:
+    - kind: Department
+      values:
+      - Tribe
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerEyebotTribe
+
+- type: trait
+  id: MisfitsPetEyebotOSI
+  name: trait-name-MisfitsPetEyebotOSI
+  description: trait-description-MisfitsPetEyebotOSI
+  category: PetsMedium
+  cost: 6
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - OSIChiefScientist
+      - OSIScientist
+      - OSIAssistant
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerEyebotOSI
+
+- type: trait
+  id: MisfitsPetEyebotEnclave
+  name: trait-name-MisfitsPetEyebotEnclave
+  description: trait-description-MisfitsPetEyebotEnclave
+  category: PetsMedium
+  cost: 6
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - EnclaveJuniorScientist
+      - EnclaveScientist
+      - EnclaveHeadScientist
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerEyebotEnclave

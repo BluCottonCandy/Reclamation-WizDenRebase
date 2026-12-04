@@ -1,0 +1,84 @@
+- type: inventoryTemplate
+  id: ReclamationWalletSlot
+  slots:
+  - name: wallet
+    slotTexture: wallet
+    fullTextureName: template_small
+    slotFlags: WALLET
+    slotGroup: SecondHotbar
+    stripTime: 3
+    uiWindowPos: 2,0
+    strippingWindowPos: 2,0
+    displayName: Wallet
+
+- type: entity
+  name: wallet
+  id: N14Wallet
+  parent: BaseStorageItem
+  description: A wallet for storing lots of money.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/storage.rsi
+    state: wallet
+    offset: 0.0,-0.02
+  - type: Item
+    storedRotation: -90
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - wallet
+  - type: Storage
+    grid:
+    - 0,0,2,1
+    maxItemSize: Normal
+    quickInsert: true
+    areaInsert: true
+    whitelist:
+      tags:
+      - BottleCap
+      - Currency
+      - DoorBumpOpener
+  - type: Dumpable
+  - type: Construction
+    graph: N14Wallet
+    node: wallet
+
+- type: constructionGraph
+  id: N14Wallet
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: wallet
+      steps:
+      - material: Cloth
+        amount: 3
+        doAfter: 3
+  - node: wallet
+    entity: N14Wallet
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 3
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 2
+      - !type:EmptyAllContainers {}
+      - !type:DeleteEntity {}
+
+- type: construction
+  id: N14Wallet
+  graph: N14Wallet
+  startNode: start
+  targetNode: wallet
+  category: construction-category-storage
+  description: reclamation-construction-wallet-description
+  hide: false
+  objectType: Item
+
+- type: startingGear
+  id: FactionEyebotWalletGear
+  equipment:
+    wallet: N14Wallet
