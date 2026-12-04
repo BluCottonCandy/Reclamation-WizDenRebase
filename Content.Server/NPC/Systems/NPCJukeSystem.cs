@@ -3,6 +3,9 @@ using Content.Server.NPC.Components;
 using Content.Server.NPC.Events;
 using Content.Server.Weapons.Melee;
 using Content.Shared.NPC;
+using Content.Shared.DoAfter;
+using Content.Shared.Movement.Components;
+using Robust.Shared.Player;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Random;
@@ -12,6 +15,9 @@ namespace Content.Server.NPC.Systems;
 
 public sealed partial class NPCJukeSystem : EntitySystem
 {
+    private const float RangedRetreatDistance = 2.5f;
+
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -27,10 +33,48 @@ public sealed partial class NPCJukeSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<NPCJukeComponent, NPCSteeringEvent>(OnJukeSteering);
+        SubscribeLocalEvent<NPCRangedCombatComponent, NPCSteeringEvent>(OnRangedSteering);
+    }
+
+    // Some ranged tasks keep steering without installing a juke operator.
+    private void OnRangedSteering(Entity<NPCRangedCombatComponent> ent, ref NPCSteeringEvent args)
+    {
+        if (!HasComp<NPCJukeComponent>(ent))
+            TryRetreat(ent, ent.Comp, ref args);
+    }
+
+    private bool TryRetreat(EntityUid uid, NPCRangedCombatComponent combat, ref NPCSteeringEvent args)
+    {
+        if (combat.Status != CombatStatus.Normal || combat.Target == uid || args.Transform.Anchored ||
+            !TryComp<TransformComponent>(combat.Target, out var target) || target.MapID != args.Transform.MapID)
+            return false;
+
+        var away = args.WorldPosition - _transform.GetWorldPosition(target);
+        var distanceSquared = away.LengthSquared();
+        if (distanceSquared > RangedRetreatDistance * RangedRetreatDistance ||
+            !TryComp<InputMoverComponent>(uid, out var mover) || !mover.CanMove || HasComp<ActorComponent>(uid) ||
+            args.Steering.DoAfterId is { } action && _doAfter.GetStatus(action) == DoAfterStatus.Running)
+            return false;
+
+        var direction = distanceSquared > 0f
+            ? away / MathF.Sqrt(distanceSquared)
+            : -_transform.GetWorldRotation(uid).ToVec();
+        direction = args.OffsetRotation.RotateVec(direction);
+        for (var i = 0; i < SharedNPCSteeringSystem.InterestDirections; i++)
+            args.Steering.Interest[i] = MathF.Max(0f, Vector2.Dot(direction, NPCSteeringSystem.Directions[i]));
+
+        args.Steering.CanSeek = false;
+        return true;
     }
 
     private void OnJukeSteering(EntityUid uid, NPCJukeComponent component, ref NPCSteeringEvent args)
     {
+        if (_npcRangedQuery.TryGetComponent(uid, out var retreating) && TryRetreat(uid, retreating, ref args))
+        {
+            component.TargetTile = null;
+            return;
+        }
+
         if (component.JukeType == JukeType.AdjacentTile)
         {
             if (_npcRangedQuery.TryGetComponent(uid, out var ranged) &&

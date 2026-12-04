@@ -1,0 +1,320 @@
+- type: htnCompound
+  id: N14RangedCombatCompound
+  branches:
+  - preconditions:
+    - !type:GunAmmoPrecondition
+      minPercent: 0.001
+    tasks:
+    - !type:HTNCompoundTask
+      task: N14GunCombatCompound
+
+- type: htnCompound
+  id: N14GunCombatCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:JukeOperator
+        jukeType: Away
+    - !type:HTNPrimitiveTask
+      operator: !type:UtilityOperator
+        proto: NearbyGunTargets
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        shutdownState: PlanFinished
+        pathfindInPlanning: false
+        removeKeyOnFinish: false
+        targetKey: TargetCoordinates
+        pathfindKey: TargetPathfind
+        stopOnLineOfSight: true
+        rangeKey: MeleeRange
+    - !type:HTNPrimitiveTask
+      preconditions:
+      - !type:KeyExistsPrecondition
+        key: Target
+      operator: !type:GunOperator
+        targetKey: Target
+      services:
+      - !type:UtilityService
+        id: RangedService
+        proto: NearbyGunTargets
+        key: Target
+
+- type: htnCompound
+  id: CentaurHostileCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: N14RangedCombatCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: N14MeleeCombatCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: FoodCompound
+
+- type: damageModifierSet
+  id: N14ToughAnimal
+  coefficients:
+    Blunt: 0.8
+    Slash: 0.8
+    Piercing: 0.85
+    Heat: 0.85
+    Poison: 0.75
+  flatReductions:
+    Blunt: 5
+
+- type: entity
+  id: N14BulletCentaurSpit
+  name: centaur spit
+  parent: BaseBullet
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Physics
+    bodyType: Dynamic
+    linearDamping: 0.3
+    angularDamping: 0.5
+  - type: Projectile
+    damage:
+      types:
+        Poison: 12
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/xeno_toxic.rsi
+    layers:
+    - state: xeno_toxic
+      color: '#88FF66'
+  - type: Ammo
+    muzzleFlash: null
+  - type: TimedDespawn
+    lifetime: 2
+
+- type: entity
+  name: Centaur
+  id: N14MobCentaur
+  parent:
+  - SimpleSpaceMobBase
+  - BaseSlicingRefinableButchering
+  description: The result of FEV infection gone horribly wrong. A bloated, multi-headed abomination covered in writhing
+    tentacles. Despite their gruesome appearance they frequently travel with super mutant bands.
+  components:
+  - type: Damageable
+    damageModifierSet: N14ToughAnimal
+  - type: NpcFactionMember
+    factions:
+    - SuperMutant
+  - type: HTN
+    rootTask:
+      task: CentaurHostileCompound
+    blackboard:
+      NavSmash: !type:Bool true
+      MeleeRange: !type:Single 1.5
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      80: Dead
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+      Dead:
+        Base: dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.0
+    baseSprintSpeed: 3.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.4
+        density: 50
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MeleeWeapon
+    hidden: true
+    soundHit:
+      collection: N14CentaurAttack
+    angle: 60
+    animation: WeaponArcFist
+    damage:
+      types:
+        Slash: 10
+    range: 1.5
+    attackRate: 2
+  - type: Gun
+    minAngle: 10
+    maxAngle: 30
+    angleIncrease: 5
+    angleDecay: 8
+    fireRate: 0.5
+    soundGunshot:
+      path: /Audio/_Misfits/Mobs/Centaur/spit.ogg
+    useKey: false
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: BasicEntityAmmoProvider
+    proto: N14BulletCentaurSpit
+    capacity: 20
+    count: 20
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 2
+  - type: IdleSound
+  - type: SpamEmitSound
+    minInterval: 15
+    maxInterval: 60
+    sound:
+      collection: N14CentaurIdle
+      params:
+        volume: -6
+        maxDistance: 7
+  - type: AggroSound
+    sound:
+      path: /Audio/_Misfits/Mobs/Centaur/aggro1.ogg
+      params:
+        volume: -3
+        maxDistance: 10
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: alive
+      sprite: _Nuclear14/Mobs/Animals/centaur.rsi
+  - type: Butcherable
+    spawned:
+    - id: N14FoodMeatRadRaw
+      amount: 3
+  - type: LanguageKnowledge
+    speaks:
+    - N14Insect
+    understands:
+    - N14Insect
+    - English
+    - Chinese
+    - Latin
+    - Tribal
+    - N14Robot
+    - N14BrotherBeep
+    - Sign
+  - type: Hands
+    startingHands:
+      hand_right:
+        location: Right
+  - type: MisfitsPetNoPickup
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    damage:
+      types:
+        Blunt: -0.16
+        Slash: -0.17
+        Piercing: -0.17
+        Heat: -0.12
+        Shock: -0.12
+        Cold: -0.13
+        Caustic: -0.13
+        Poison: -0.25
+        Radiation: -0.25
+        Asphyxiation: -1.5
+        Bloodloss: -1.5
+  - type: ToolRefinable
+    refineResult:
+    - id: N14FoodMeatRadRaw
+      amount: 3
+  - type: ProximityNPC
+  - type: NPCRetaliation
+    attackMemoryLength: 30
+  - type: Injurable
+    damageContainer: Biological
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: WastelandBlood
+        Quantity: 50
+  - type: MovementAlwaysTouching
+  - type: LanguageSpeaker
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+  - type: ReplacementAccent
+    accent: genericAggressive
+
+- type: entity
+  name: centaur
+  id: N14MobPetCentaur
+  parent: N14MobCentaur
+  categories:
+  - HideSpawnMenu
+  description: A horrific FEV abomination, somehow your companion.
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleNeutral
+  - type: GhostRole
+    name: ghost-role-information-n14pet-centaur-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: GhostTakeoverAvailable
+  - type: MobThresholds
+    allowRevives: true
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    damage:
+      types:
+        Blunt: -0.16
+        Slash: -0.17
+        Piercing: -0.17
+        Heat: -0.12
+        Shock: -0.12
+        Cold: -0.13
+        Caustic: -0.13
+        Poison: -0.25
+        Radiation: -0.25
+        Asphyxiation: -1.5
+        Bloodloss: -1.5
+  - type: ReclamationCompanion
+  - type: Satiation
+    satiations:
+      Hunger:
+        prototype: ReclamationPetHunger
+      Thirst:
+        prototype: ReclamationPetThirst
+
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCentaur
+  name: companion centaur spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-centaur-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCentaur
+
+- type: trait
+  id: N14PetCentaur
+  name: trait-name-N14PetCentaur
+  description: trait-description-N14PetCentaur
+  category: PetsLarge
+  cost: 8
+  reclamation:
+    requirements:
+    - kind: Species
+      values:
+      - SuperMutant
+      - Nightkin
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerCentaur
