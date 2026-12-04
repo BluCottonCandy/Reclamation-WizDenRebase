@@ -1,9 +1,13 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Database;
 using Content.Server.Preferences.Managers;
+using Content.Shared._Misfits.Special;
 using Content.Shared.Body;
+using Content.Shared.Station.Systems;
+using Robust.Shared.GameObjects;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -122,6 +126,49 @@ namespace Content.IntegrationTests.Tests.Preferences
             var prefs = await db.GetPlayerPreferencesAsync(username);
             var profile = preferences.ConvertProfiles(prefs!.Profiles.Find(p => p.Slot == slot));
             Assert.That(profile.MemberwiseEquals(originalProfile));
+        }
+
+        [Test]
+        public async Task SpecialPersistsPerSlotAndAppliesOnSpawn()
+        {
+            var server = Pair.Server;
+            var db = GetDb(server);
+            var user = NewUserId();
+            var preferences = (ServerPreferencesManager) server.ResolveDependency<IServerPreferencesManager>();
+            var allocation = new SpecialProfile
+            {
+                Strength = 10, Perception = 9, Endurance = 7, Charisma = 6,
+                Intelligence = 4, Agility = 3, Luck = 1,
+            };
+
+            await db.InitPrefsAsync(user, CharlieCharlieson());
+            await db.SaveCharacterSlotAsync(user, CharlieCharlieson().WithSpecial(allocation), 1);
+            var saved = await db.GetPlayerPreferencesAsync(user);
+            var first = preferences.ConvertProfiles(saved!.Profiles.Single(p => p.Slot == 0));
+            var second = preferences.ConvertProfiles(saved.Profiles.Single(p => p.Slot == 1));
+            Assert.That(first.Special, Is.EqualTo(SpecialProfile.Default()));
+            Assert.That(second.Special, Is.EqualTo(allocation));
+
+            var map = await Pair.CreateTestMap();
+            await server.WaitAssertion(() =>
+            {
+                var entities = server.ResolveDependency<IEntityManager>();
+                var mob = entities.System<StationSpawningSystem>().SpawnPlayerMob(map.GridCoords, null, second, null);
+                var special = entities.System<SharedSpecialSystem>();
+                try
+                {
+                    Assert.That(special.ToProfile(mob), Is.EqualTo(allocation));
+                    Assert.That(special.TryModifyTemporary(mob, SpecialStat.Luck, 2, source: "test"), Is.True);
+                    Assert.That(special.GetEffective(mob, SpecialStat.Luck), Is.EqualTo(3));
+                    Assert.That(second.Special.Luck, Is.EqualTo(1));
+                    special.ClearTemporaryModifiers(mob, "test");
+                    Assert.That(special.GetEffective(mob, SpecialStat.Luck), Is.EqualTo(1));
+                }
+                finally
+                {
+                    entities.DeleteEntity(mob);
+                }
+            });
         }
 
         [Test]

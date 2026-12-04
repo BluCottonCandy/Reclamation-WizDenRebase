@@ -5,6 +5,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.EntityEffects.Effects;
 using Content.Shared.GameTicking;
+using Content.Shared._Misfits.Special;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences.Loadouts;
@@ -130,6 +131,9 @@ namespace Content.Shared.Preferences
         public PreferenceUnavailableMode PreferenceUnavailable { get; private set; } =
             PreferenceUnavailableMode.SpawnAsOverflow;
 
+        [DataField]
+        public SpecialProfile Special { get; private set; } = SpecialProfile.Default();
+
         public HumanoidCharacterProfile(
             string name,
             string flavortext,
@@ -193,6 +197,7 @@ namespace Content.Shared.Preferences
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
                 new Dictionary<string, RoleLoadout>(other.Loadouts))
         {
+            Special = SpecialProfile.EnsureValid(other.Special);
         }
 
         /// <summary>
@@ -388,6 +393,9 @@ namespace Content.Shared.Preferences
                 new HumanoidCharacterProfile().WithSpecies(species)
             );
         }
+
+        public HumanoidCharacterProfile WithSpecial(SpecialProfile special) =>
+            new(this) { Special = SpecialProfile.EnsureValid(special) };
 
         public HumanoidCharacterProfile WithName(string name)
         {
@@ -616,6 +624,7 @@ namespace Content.Shared.Preferences
             if (Name != other.Name) return false;
             if (Age != other.Age) return false;
             if (Sex != other.Sex) return false;
+            if (!Special.Equals(other.Special)) return false;
             if (Voice != other.Voice) return false;
             if (Gender != other.Gender) return false;
             if (Species != other.Species) return false;
@@ -631,6 +640,7 @@ namespace Content.Shared.Preferences
 
         public void EnsureValid(ICommonSession session, IDependencyCollection collection)
         {
+            Special = SpecialProfile.EnsureValid(Special);
             var configManager = collection.Resolve<IConfigurationManager>();
             var prototypeManager = collection.Resolve<IPrototypeManager>();
 
@@ -883,6 +893,7 @@ namespace Content.Shared.Preferences
             hashCode.Add(Age);
             hashCode.Add((int)Sex);
             hashCode.Add(Voice);
+            hashCode.Add(Special);
             hashCode.Add((int)Gender);
             hashCode.Add(Appearance);
             hashCode.Add((int)SpawnPriority);

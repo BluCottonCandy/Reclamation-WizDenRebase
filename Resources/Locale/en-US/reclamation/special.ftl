@@ -1,0 +1,13 @@
+reclamation-special-tab = SPECIAL
+reclamation-special-allocation-rules = Spend up to 40 points. Each stat ranges from 1 to 10. One stat can reach 10.
+reclamation-special-available = Available points: { $points }
+reclamation-special-lower = Lower { $stat }
+reclamation-special-raise = Raise { $stat }
+reclamation-special-strength = Strength
+reclamation-special-perception = Perception
+reclamation-special-endurance = Endurance
+reclamation-special-charisma = Charisma
+reclamation-special-intelligence = Intelligence
+reclamation-special-agility = Agility
+reclamation-special-luck = Luck
+reclamation-special-modified = { $effective } (base { $base })

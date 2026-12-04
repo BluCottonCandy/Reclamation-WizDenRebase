@@ -1,5 +1,6 @@
 #nullable enable
 using Content.Client.Lobby;
+using Content.Shared._Misfits.Special;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Preferences.Managers;
@@ -40,7 +41,7 @@ public sealed class CharacterCreationTest : GameTest
         HumanoidCharacterProfile profile = null!;
         await Client.WaitPost(() =>
         {
-            profile = HumanoidCharacterProfile.Random();
+            profile = HumanoidCharacterProfile.Random().WithSpecial(new SpecialProfile { Luck = 10 });
             _cPrefManager.CreateCharacter(profile);
         });
         await RunTicksSync(5);
