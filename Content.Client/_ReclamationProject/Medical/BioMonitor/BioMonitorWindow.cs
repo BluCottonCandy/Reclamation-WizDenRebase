@@ -273,6 +273,8 @@ public sealed class BioMonitorWindow : DefaultWindow
                 suffocating ? BioMonitorColors.Danger : BioMonitorColors.Text)));
         if (state.SyntheticPatient)
             _condition.AddChild(Text(Loc.GetString("bio-monitor-synthetic"), 14, BioMonitorColors.Dim));
+        if (state.MetabolismPaused)
+            _condition.AddChild(Text(Loc.GetString("bio-monitor-filter-failure"), 15, BioMonitorColors.Danger));
         if (state.InternalBleeding)
         {
             _condition.AddChild(Text(Loc.GetString("bio-monitor-internal-bleeding"), 15, BioMonitorColors.Danger));
@@ -332,11 +334,16 @@ public sealed class BioMonitorWindow : DefaultWindow
         _limbBar.Value = limb.Health;
         _limbBar.Color = BioMonitorColors.ForHealth(limb.Health);
 
-        if (limb.Damage.Count == 0)
+        if (limb.Damage.Count == 0 && limb.OrganInjuries.Count == 0 && !limb.Fracture)
             _limbDamage.AddChild(Text(Loc.GetString("bio-monitor-no-damage"), 15, BioMonitorColors.Dim));
         foreach (var (type, amount) in limb.Damage.OrderByDescending(d => d.Value))
             _limbDamage.AddChild(Row(Text(type, 15), Text($"{amount:0.#}", 15)));
 
+        foreach (var organ in limb.OrganInjuries)
+        {
+            _limbDamage.AddChild(Text(Loc.GetString("bio-monitor-organ-health",
+                ("organ", organ.Name), ("health", MathF.Round(organ.Health)), ("maximum", MathF.Round(organ.Maximum))), 14, BioMonitorColors.Warn));
+        }
         if (limb.Fracture)
         {
             _limbDamage.AddChild(Text(Loc.GetString(limb.Splinted ? "bio-monitor-fracture-splinted" : "bio-monitor-fracture",

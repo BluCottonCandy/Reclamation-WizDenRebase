@@ -27,6 +27,7 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
+using Content.Shared.Metabolism;
 using Content.Shared.DoAfter;
 using Content.Shared.Explosion;
 using Content.Shared.FixedPoint;
@@ -461,6 +462,8 @@ public sealed partial class BioMonitorSystem : EntitySystem
             TargetName = Name(target),
             Source = source,
             Self = viewer == target,
+            InternalBleeding = HasComp<InternalBleedingComponent>(target),
+            MetabolismPaused = HasComp<FailedMetabolicFiltersComponent>(target),
             Dead = _mobState.IsDead(target),
             Critical = _mobState.IsCritical(target),
             Unconscious = EntityManager.System<StatusEffectsSystem>().HasEffectComp<HallucinationCollapseComponent>(target),
@@ -551,11 +554,29 @@ public sealed partial class BioMonitorSystem : EntitySystem
                 continue;
             state.Missing = false;
             state.Health = 100f;
+            if (TryComp<FractureComponent>(organ.Owner, out var fracture))
+            {
+                state.Fracture = true;
+                state.Splinted = fracture.Splinted;
+                state.FractureHealing = fracture.HealingProgress;
+                state.FractureMinutesLeft = (int) MathF.Ceiling((100 - fracture.HealingProgress) /
+                    EntityManager.System<TraumaRecoverySystem>().RecoveryPerMinute(target));
+            }
+            if (TryComp<ParentOrganComponent>(organ.Owner, out var parent))
+            {
+                foreach (var child in parent.Children)
+                {
+                    if (TryComp<TraumaOrganComponent>(child, out var trauma) && Comp<OrganComponent>(child).Body == target)
+                        state.OrganInjuries.Add(new(Name(child), trauma.MaximumHealth - trauma.Damage, trauma.MaximumHealth));
+                }
+            }
             if (!TryComp<DamageableComponent>(organ.Owner, out var injury))
                 continue;
             var criticalLimbDamage = TryComp<LimbIntegrityComponent>(organ.Owner, out var integrity) && integrity.CriticalDamage > 0
                 ? integrity.CriticalDamage : 100f;
             state.Health = Math.Clamp(100f * (1f - _damage.GetTotalDamage((organ.Owner, injury)).Float() / criticalLimbDamage), 0f, 100f);
+            if (TryComp<ScarredLimbComponent>(organ.Owner, out var scar))
+                state.Health *= scar.MaximumHealth / 100f;
             foreach (var (kind, amount) in _damage.GetAllDamage((organ.Owner, injury)).DamageDict)
             {
                 if (amount > 0)

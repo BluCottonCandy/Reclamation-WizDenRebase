@@ -57,7 +57,7 @@ public sealed partial class DamageableSystem
         return result;
     }
 
-    public void DamageLimb(EntityUid organ, DamageSpecifier applied, EntityUid? origin = null)
+    public Entity<DamageableComponent> EnsureLimbDamageable(EntityUid organ)
     {
         if (!TryComp<InjurableComponent>(organ, out var injurable))
         {
@@ -65,9 +65,14 @@ public sealed partial class DamageableSystem
             injurable.DamageContainer = "OrganicPart";
             Dirty(organ, injurable);
         }
-        var injury = EnsureComp<DamageableComponent>(organ);
+        return (organ, EnsureComp<DamageableComponent>(organ));
+    }
+
+    public void DamageLimb(EntityUid organ, DamageSpecifier applied, EntityUid? origin = null)
+    {
+        var injury = EnsureLimbDamageable(organ);
         var damage = DamageSpecifier.ApplyModifierSet(applied, ProtoMan.Index(PartDamage));
-        var dealt = ChangeDamage((organ, injury), damage, ignoreResistances: true, interruptsDoAfters: false,
+        var dealt = ChangeDamage(injury.AsNullable(), damage, ignoreResistances: true, interruptsDoAfters: false,
             origin: origin, ignoreGlobalModifiers: true, reportApplied: true);
         if (!dealt.AnyPositive() ||
             !TryComp<LimbIntegrityComponent>(organ, out var integrity) ||
@@ -80,7 +85,7 @@ public sealed partial class DamageableSystem
             return;
 
         var threshold = integrity.SeverDamage * (modifier?.SeverThresholdMultiplier ?? 1f);
-        if (GetTotalDamage((organ, injury)).Float() < threshold)
+        if (GetTotalDamage(injury.AsNullable()).Float() < threshold)
             return;
 
         foreach (var (type, amount) in dealt.DamageDict)

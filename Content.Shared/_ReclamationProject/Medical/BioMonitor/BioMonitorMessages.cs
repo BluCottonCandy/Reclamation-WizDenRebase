@@ -45,6 +45,9 @@ public sealed class BioMonitorChem
 }
 
 [Serializable, NetSerializable]
+public sealed record BioMonitorOrganInjury(string Name, float Health, float Maximum);
+
+[Serializable, NetSerializable]
 public sealed class BioMonitorPartState
 {
     /// <summary>A Shitmed TargetBodyPart value (sent as a number).</summary>
@@ -60,6 +63,7 @@ public sealed class BioMonitorPartState
     public int FractureMinutesLeft;
     public Dictionary<string, float> Damage = new();
     public List<BioMonitorEmbedState> Embedded = new();
+    public List<BioMonitorOrganInjury> OrganInjuries = [];
 }
 
 /// <summary>Server to client: open or refresh the bio-monitor window.</summary>
@@ -79,6 +83,7 @@ public sealed class BioMonitorStateMessage : EntityEventArgs
     public float Blood = 100f;
     public float BleedRate;
     public bool InternalBleeding;
+    public bool MetabolismPaused;
     public float? TemperatureC;
     public string Hunger = string.Empty;
     public string Thirst = string.Empty;

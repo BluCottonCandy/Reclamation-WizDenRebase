@@ -1,0 +1,43 @@
+- type: trait
+  id: N14UnnaturalReg
+  name: trait-name-N14UnnaturalReg
+  description: trait-description-N14UnnaturalReg
+  category: Physical
+  cost: 7
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14Poisoned
+      inverted: true
+    - kind: Species
+      values:
+      - Human
+      - Courser
+      - Gen3Synth
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: TraumaRegeneration
+  - !type:AddComponentSpecial
+    removeExisting: true
+    components:
+    - type: PassiveDamage
+      allowedStates:
+      - Alive
+      - Critical
+      damageCap: 300
+      damage:
+        types:
+          Blunt: -0.2
+          Slash: -0.2
+          Piercing: -0.2
+          Heat: -0.2
+          Cold: -0.2
+          Shock: -0.2
+          Caustic: -0.2
+          Asphyxiation: -0.35
+          Bloodloss: -0.1
+          Poison: -0.1
+          Radiation: -0.1
