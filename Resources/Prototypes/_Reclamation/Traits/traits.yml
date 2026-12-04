@@ -1917,6 +1917,23 @@
     components:
     - type: SensitiveHearing
 - type: trait
+  id: TraitEducated
+  name: trait-name-TraitEducated
+  description: trait-description-TraitEducated
+  category: Mental
+  cost: 4
+  reclamation:
+    tier: 3
+    requirements:
+    - kind: Trait
+      values:
+      - TraitScrounger
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: TraitEducated
+- type: trait
   id: TraitFortunesFavor
   name: trait-name-TraitFortunesFavor
   description: trait-description-TraitFortunesFavor

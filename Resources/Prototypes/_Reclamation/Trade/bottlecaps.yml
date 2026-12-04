@@ -1,0 +1,91 @@
+- type: Tag
+  id: BottleCap
+- type: entity
+  parent: BaseItem
+  id: N14CurrencyCap
+  name: bottlecap
+  description: A bottlecap from a bottle of Nuka-Cola.
+  components:
+  - type: Cash
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      Credit: 1
+  - type: StaticPrice
+    price: 0
+  - type: Tag
+    tags:
+    - BottleCap
+  - type: Stack
+    stackType: Caps
+    count: 1
+    baseLayer: base
+    layerStates:
+    - caps
+    - caps2
+    - caps3
+    - moneypouch
+    - moneybag
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/currency.rsi
+    state: caps
+    scale: 0.6, 0.6
+    layers:
+    - state: caps3
+      map:
+      - base
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        density: 30
+        shape: !type:PhysShapeAabb
+          bounds: -0.35,-0.2,0.25,0.1
+        mask:
+        - ItemMask
+  - type: Appearance
+  - type: Item
+    size: Tiny
+- type: stack
+  id: Caps
+  name: stack-bottlecaps
+  icon:
+    sprite: _Nuclear14/Objects/Misc/currency.rsi
+    state: caps3
+  spawn: N14CurrencyCap
+- type: entity
+  parent: N14CurrencyCap
+  id: N14CurrencyCap4
+  suffix: 4
+  components:
+  - type: Stack
+    count: 4
+- type: entity
+  parent: N14CurrencyCap
+  id: N14CurrencyCap10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+- type: entity
+  parent: N14CurrencyCap
+  id: N14CurrencyCap50
+  suffix: 50
+  components:
+  - type: Stack
+    count: 50
+- type: entity
+  parent: N14CurrencyCap
+  id: N14CurrencyCap100
+  suffix: 100
+  components:
+  - type: Stack
+    count: 100
+- type: entity
+  parent: N14CurrencyCap
+  id: N14CurrencyCap500
+  suffix: 500
+  components:
+  - type: Stack
+    count: 500

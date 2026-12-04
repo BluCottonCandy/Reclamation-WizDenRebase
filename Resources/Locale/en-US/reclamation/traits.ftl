@@ -670,6 +670,8 @@ trait-description-ReclamationSensitiveHearing =
     A yell ending in !! within 7 tiles or a scream within 3 tiles, including your own, breaks your focus.
     Your awareness returns on its own over the usual focus time.
 
+trait-description-TraitEducated = You buy for 10% less and sell for 10% more.
+
 trait-description-TraitFortunesFavor = All your luck-driven chances are boosted 25%, and kills sometimes trigger a bonus strike.
 
 trait-description-TraitJunkerFinder = Once per pile per refresh, you can search a depleted junk pile for one extra find.
@@ -883,6 +885,8 @@ trait-name-ReclamationAmputatedRightLeg = Amputated right leg
 trait-name-ReclamationOutspoken = Outspoken
 
 trait-name-ReclamationSensitiveHearing = Sensitive Hearing
+
+trait-name-TraitEducated = Educated
 
 trait-name-TraitFortunesFavor = Fortune's Favor
 

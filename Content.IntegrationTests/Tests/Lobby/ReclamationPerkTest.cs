@@ -1,5 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
+using Content.Client.UserInterface.ControlExtensions;
 using System.Linq;
 using Content.Shared._Misfits.Talents;
 using Content.Shared._Misfits.Talents.Components;
@@ -40,6 +41,164 @@ public sealed class ReclamationPerkTest : GameTest
     {
         foreach (var special in SProtoMan.Index<TraitPrototype>(id).Specials)
             special.AfterEquip(mob);
+    }
+
+    [Test]
+    public async Task OpeningCaravanShowsItsCatalogAndContractBoard()
+    {
+        await CreateTestMap();
+        var session = ServerSession!;
+        var original = session.AttachedEntity;
+        EntityUid store = default, shopper = default;
+        var key = Content.Shared._NC.Trade.NcStoreUiKey.Key;
+        try
+        {
+            await Server.WaitPost(() =>
+            {
+                store = SSpawnAtPosition("TrademachineWasterCity", TestMap.GridCoords);
+                SEntMan.RemoveComponent<Content.Shared.Access.Components.AccessReaderComponent>(store);
+                shopper = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+                Server.PlayerMan.SetAttachedEntity(session, shopper);
+            });
+            var second = Server.ResolveDependency<IGameTiming>().TickRate;
+            await RunTicksSync(second);
+            await Server.WaitPost(() => SEntMan.System<Robust.Server.GameObjects.UserInterfaceSystem>().OpenUi(store, key, shopper));
+            await RunTicksSync(second * 2);
+            await Client.WaitAssertion(() =>
+            {
+                var window = Client.ResolveDependency<Robust.Client.UserInterface.IUserInterfaceManager>()
+                    .WindowRoot.GetControlOfType<Content.Client._NC.Trade.NcStoreMenu>().Single();
+                Assert.That(window.Visible, Is.True);
+                foreach (var listings in window.GetControlOfType<Content.Client._NC.Trade.Controls.NcStoreListingsView>())
+                    listings.SetSearch("ore");
+                Assert.That(window.GetControlOfType<Content.Client._NC.Trade.Controls.NcStoreListingControl>(), Is.Not.Empty);
+                Assert.That(window.GetControlOfType<Content.Client._NC.Trade.Controls.NcContractCard>(), Is.Not.Empty);
+            });
+        }
+        finally
+        {
+            await Server.WaitPost(() =>
+            {
+                SEntMan.System<Robust.Server.GameObjects.UserInterfaceSystem>().CloseUi(store, key, shopper);
+                Server.PlayerMan.SetAttachedEntity(session, original);
+            });
+        }
+    }
+
+    [Test]
+    public async Task OnlyFirstShopperCanClaimTheSharedDelivery()
+    {
+        await CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var store = SSpawnAtPosition("TrademachineWasterCity", TestMap.GridCoords);
+            var board = SComp<Content.Shared._NC.Trade.NcStoreComponent>(store);
+            SEntMan.RemoveComponent<Content.Shared.Access.Components.AccessReaderComponent>(store);
+            var ui = SEntMan.System<Robust.Server.GameObjects.UserInterfaceSystem>();
+            var hands = SEntMan.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
+            var inventory = SEntMan.System<Content.Server._NC.Trade.NcStoreInventorySystem>();
+            var key = Content.Shared._NC.Trade.NcStoreUiKey.Key;
+            var first = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            var second = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            var firstTool = SSpawnAtPosition("Crowbar", TestMap.GridCoords);
+            var secondTool = SSpawnAtPosition("Crowbar", TestMap.GridCoords);
+            Assert.That(hands.TryPickupAnyHand(first, firstTool) && hands.TryPickupAnyHand(second, secondTool), Is.True);
+            ui.OpenUi(store, key, first);
+            ui.OpenUi(store, key, second);
+            Assert.That(board.Contracts, Is.Not.Empty);
+
+            Content.Shared._NC.Trade.ContractServerData Delivery() => new()
+            {
+                Id = "TestSharedCaravanDelivery",
+                Difficulty = "Road Kill",
+                TargetItem = "Crowbar",
+                Required = 1,
+                Targets = { new() { TargetItem = "Crowbar", Required = 1 } },
+                Rewards = { new(Content.Shared._NC.Trade.StoreRewardType.Currency, "Caps", 20) },
+            };
+            var offer = Delivery();
+            board.Contracts[offer.Id] = offer;
+            void Claim(EntityUid actor) => SEntMan.EventBus.RaiseLocalEvent(store,
+                new Content.Shared._NC.Trade.ClaimContractBoundMessage(offer.OfferId) { Actor = actor, UiKey = key });
+            Claim(first);
+            Assert.That(board.Contracts.ContainsKey(offer.Id), Is.False);
+            Assert.That(SEntMan.EntityExists(firstTool), Is.False);
+            Assert.That(inventory.BuildInventorySnapshot(first).StackTypeCounts.GetValueOrDefault("Caps"), Is.GreaterThan(0));
+
+            // Even a new posting of the same template must reject the second customer's old offer.
+            var replacement = Delivery();
+            board.Contracts[replacement.Id] = replacement;
+            Claim(second);
+            Assert.That(board.Contracts[replacement.Id], Is.SameAs(replacement));
+            Assert.That(hands.IsHolding(second, secondTool), Is.True);
+            Assert.That(inventory.BuildInventorySnapshot(second).StackTypeCounts.GetValueOrDefault("Caps"), Is.Zero);
+            ui.CloseUi(store, key, first);
+            ui.CloseUi(store, key, second);
+        });
+    }
+
+    [Test]
+    public async Task CaravanChargesEachShopperTheirQuoteAndSharesStock()
+    {
+        await CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var store = SSpawnAtPosition("TrademachineWasterCity", TestMap.GridCoords);
+            var educated = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            var other = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
+            var economy = SEntMan.System<Content.Server._NC.Trade.NcStoreLogicSystem>();
+            var hands = SEntMan.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
+            var stacks = SEntMan.System<Content.Shared.Stacks.SharedStackSystem>();
+            var ui = SEntMan.System<Robust.Server.GameObjects.UserInterfaceSystem>();
+            var inventory = SEntMan.System<Content.Server._NC.Trade.NcStoreInventorySystem>();
+            var storeComp = SComp<Content.Shared._NC.Trade.NcStoreComponent>(store);
+            var key = Content.Shared._NC.Trade.NcStoreUiKey.Key;
+            Assert.That(SEntMan.System<Content.Server._NC.Trade.NcStoreSystem>().CanUseStore(store, storeComp, other), Is.False);
+            SEntMan.RemoveComponent<Content.Shared.Access.Components.AccessReaderComponent>(store);
+            SEntMan.EnsureComponent<Content.Shared._Misfits.Special.Components.SpecialComponent>(educated);
+            SEntMan.EnsureComponent<Content.Shared._Misfits.Special.Components.SpecialComponent>(other);
+            Apply(educated, "TraitEducated");
+
+            var firstPrice = economy.ApplyCharismaBuyPrice(educated, 50);
+            var secondPrice = economy.ApplyCharismaBuyPrice(other, 50);
+            Assert.That(firstPrice, Is.LessThan(secondPrice));
+            Assert.That(economy.ApplyCharismaSellReward(educated, 100), Is.GreaterThan(economy.ApplyCharismaSellReward(other, 100)));
+            void GiveCaps(EntityUid user, int count)
+            {
+                var caps = SSpawnAtPosition("N14CurrencyCap100", TestMap.GridCoords);
+                stacks.SetCount(caps, count);
+                Assert.That(hands.TryPickupAnyHand(user, caps), Is.True);
+            }
+            int Balance(EntityUid user)
+            {
+                inventory.InvalidateInventoryCache(user);
+                return inventory.BuildInventorySnapshot(user).StackTypeCounts.GetValueOrDefault("Caps");
+            }
+            GiveCaps(educated, firstPrice);
+            GiveCaps(other, secondPrice);
+            ui.OpenUi(store, key, educated);
+            ui.OpenUi(store, key, other);
+            Assert.That(ui.IsUiOpen(store, key, educated) && ui.IsUiOpen(store, key, other), Is.True);
+            var row = storeComp.Listings.Single(l => l.Mode == Content.Shared._NC.Trade.StoreMode.Buy && l.ProductEntity == "OreBag");
+            row.RemainingCount = 1;
+            void Buy(EntityUid user) => SEntMan.EventBus.RaiseLocalEvent(store,
+                new Content.Shared._NC.Trade.StoreBuyListingBoundUiMessage(row.Id, 1) { Actor = user, UiKey = key });
+            Buy(educated);
+            Assert.That(row.RemainingCount, Is.Zero);
+            Assert.That(Balance(educated), Is.Zero);
+            Assert.That(Balance(other), Is.EqualTo(secondPrice));
+            Buy(other);
+            Assert.That(Balance(other), Is.EqualTo(secondPrice));
+            ui.CloseUi(store, key, educated);
+            Assert.That(ui.IsUiOpen(store, key, other), Is.True);
+            row.RemainingCount = 1;
+            Buy(educated);
+            Assert.That(row.RemainingCount, Is.EqualTo(1));
+            Buy(other);
+            Assert.That(row.RemainingCount, Is.Zero);
+            Assert.That(Balance(other), Is.Zero);
+            ui.CloseUi(store, key, other);
+        });
     }
 
     [Test]
@@ -752,7 +911,9 @@ public sealed class ReclamationPerkTest : GameTest
         var errors = new List<string>();
         void Validate(IResourceManager resources, ISerializationManager serializer, IPrototypeManager prototypes)
         {
-            foreach (var file in resources.ContentFindFiles(new ResPath("/Prototypes/_Reclamation/Traits")))
+            foreach (var file in resources.ContentFindFiles(new ResPath("/Prototypes/_Reclamation/Traits"))
+                         .Concat(resources.ContentFindFiles(new ResPath("/Prototypes/_Reclamation/Trade")))
+                         .Concat(resources.ContentFindFiles(new ResPath("/Prototypes/_Misfits/Trade"))))
             {
                 if (file.Extension != "yml")
                     continue;
