@@ -568,6 +568,10 @@ namespace Content.Shared.Preferences
 
             var list = new HashSet<ProtoId<TraitPrototype>>(_traitPreferences) { traitId };
 
+            if (traitProto.Reclamation != null &&
+                !ReclamationPerk.Valid(this, list, protoManager, ReclamationPerk.PreferredJob(this), null))
+                return new(this);
+
             if (traitCategory == null || traitCategory.MaxTraitPoints < 0)
             {
                 return new(this)
@@ -604,6 +608,21 @@ namespace Content.Shared.Preferences
         {
             var list = new HashSet<ProtoId<TraitPrototype>>(_traitPreferences);
             list.Remove(traitId);
+            if (protoManager.TryIndex(traitId, out var trait) && trait.Reclamation != null)
+            {
+                // A purchased upgrade may depend on a perk we just refunded.
+                var selectedJob = ReclamationPerk.PreferredJob(this);
+                int removed;
+                do
+                {
+                    var ids = list.Select(id => id.Id).ToHashSet();
+                    removed = list.RemoveWhere(id => protoManager.TryIndex(id, out var other) &&
+                        other.Reclamation is { } perk &&
+                        !perk.Requirements.All(r => r.Matches(this, ids, selectedJob, null, protoManager)));
+                } while (removed > 0);
+                if (!ReclamationPerk.Valid(this, list, protoManager, selectedJob, null))
+                    return new(this);
+            }
 
             return new(this)
             {
@@ -843,12 +862,15 @@ namespace Content.Shared.Preferences
                 existing += traitProto.Cost;
 
                 // Too expensive.
-                if (existing > category.MaxTraitPoints)
+                if (category.MaxTraitPoints >= 0 && existing > category.MaxTraitPoints)
                     continue;
 
                 groups[category.ID] = existing;
                 result.Add(trait);
             }
+
+            if (!ReclamationPerk.Valid(this, result, protoManager, ReclamationPerk.PreferredJob(this), null))
+                result.RemoveAll(id => protoManager.Index(id).Reclamation != null);
 
             return result;
         }

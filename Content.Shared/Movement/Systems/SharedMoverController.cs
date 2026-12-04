@@ -349,6 +349,9 @@ public abstract partial class SharedMoverController : VirtualController
             {
                 var soundModifier = mover.Sprinting ? InputMoverComponent.SprintingSoundModifier : InputMoverComponent.WalkingSoundModifier;
 
+                if (TryComp<Content.Shared.Traits.Assorted.Components.FootstepVolumeModifierComponent>(uid, out var footsteps))
+                    soundModifier += mover.Sprinting ? footsteps.SprintVolumeModifier : footsteps.WalkVolumeModifier;
+
                 var audioParams = sound.Params
                     .AddVolume(sound.Params.Volume + soundModifier)
                     .WithVariation(sound.Params.Variation ?? mobMover.FootstepVariation);

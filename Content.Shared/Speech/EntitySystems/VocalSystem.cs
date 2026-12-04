@@ -53,6 +53,9 @@ public sealed partial class VocalSystem : EntitySystem
         if (args.Emote == ent.Comp.ScreamId)
         {
             args.Handled = TryPlayScreamSound(ent, GetEntity(args.Source));
+            if (args.Handled)
+                RaiseLocalEvent(new Content.Shared._ReclamationProject.Blindness.LoudVoiceEvent(ent,
+                    Content.Shared._ReclamationProject.Blindness.LoudVoiceEvent.ScreamRange));
             return;
         }
 

@@ -40,6 +40,11 @@ public sealed partial class MiscTab : Control
         // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
         ShowOocPatronColor.Visible = _playerManager.LocalSession?.Channel?.UserData.PatronTier is { };
 
+        var palettes = _prototypeManager.EnumeratePrototypes<Content.Shared._Misfits.UI.UiThemePrototype>()
+            .OrderBy(theme => theme.Order)
+            .Select(theme => new OptionDropDownCVar<string>.ValueOption(theme.ID, Loc.GetString(theme.Name)))
+            .ToList();
+        Control.AddOptionDropDown(CCVars.UiThemePalette, DropDownPalette, palettes);
         Control.AddOptionDropDown(CVars.InterfaceTheme, DropDownHudTheme, themeEntries);
         Control.AddOptionDropDown(CCVars.UILayout, DropDownHudLayout, layoutEntries);
 

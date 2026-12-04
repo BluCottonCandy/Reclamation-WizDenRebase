@@ -1,5 +1,11 @@
 # Canes
-# The white cane is intentionally not included here. That's for the blind.
+- type: loadout
+  id: ReclamationLoadoutWhiteCane
+  storage:
+    back:
+    - WhiteCane
+  groupBy: "canes"
+
 - type: loadout
   id: OffsetCane
   storage:

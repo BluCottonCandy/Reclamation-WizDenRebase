@@ -23,6 +23,10 @@ public sealed partial class PassiveDamageComponent : Component
     [DataField, AutoNetworkedField]
     public DamageSpecifier Damage = new();
 
+    /// <summary>Pause further applications once total damage reaches this amount. Zero disables the cap.</summary>
+    [DataField, AutoNetworkedField]
+    public FixedPoint2 DamageCap;
+
     /// <summary>
     /// Delay between damage events in seconds
     /// </summary>

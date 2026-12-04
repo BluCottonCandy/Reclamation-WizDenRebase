@@ -57,6 +57,7 @@
   maxLimit: 1 # Increase this limit in the future once there's more assistive items than just canes!
   loadouts:
   - OffsetCane
+  - ReclamationLoadoutWhiteCane
   - OffsetCaneWood
   - OffsetCaneClown
   - OffsetCaneMime

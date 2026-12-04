@@ -19,6 +19,9 @@ public sealed partial class CCVars
     /// <summary>
     /// The layout style of the UI
     /// </summary>
+    public static readonly CVarDef<string> UiThemePalette =
+        CVarDef.Create("ui.theme_palette", "pipboy_green", CVar.CLIENTONLY | CVar.ARCHIVE);
+
     public static readonly CVarDef<string> UILayout =
         CVarDef.Create("ui.layout", "Default", CVar.CLIENTONLY | CVar.ARCHIVE);
 

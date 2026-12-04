@@ -258,6 +258,11 @@ public abstract partial class EyeBlinkingSystem : EntitySystem
         if (ent.Comp.Status == prevStatus)
             return;
 
+        if (flag == BlinkStatus.EyesClosed)
+        {
+            var changed = new Content.Shared._ReclamationProject.Blindness.FocusEyesChangedEvent(set);
+            RaiseLocalEvent(GetActiveEntity(ent), ref changed);
+        }
         StatusChanged(ent, prevStatus);
         Dirty(ent);
     }

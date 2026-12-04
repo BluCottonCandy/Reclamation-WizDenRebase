@@ -2,6 +2,9 @@
 using System.Linq;
 using Content.Client.Lobby;
 using Content.Client.Lobby.UI;
+using Content.Client.Stylesheets;
+using Content.Shared._Misfits.UI;
+using Content.Shared.CCVar;
 using Content.Client.UserInterface.ControlExtensions;
 using Content.Shared._Misfits.Special;
 using Content.IntegrationTests.Fixtures;
@@ -12,6 +15,7 @@ using Content.Shared.Preferences;
 using Robust.Client.State;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Configuration;
 using Robust.Shared.Input;
 using Robust.Shared.Localization;
 using Robust.Shared.Map;
@@ -89,6 +93,31 @@ public sealed class CharacterCreationTest : GameTest
         serverCharacters = _sPrefManager.GetPreferences(user).Characters;
         Assert.That(serverCharacters, Has.Count.EqualTo(2));
         AssertEqual(serverCharacters[1], profile);
+    }
+
+    [Test]
+    public async Task ReclamationPalettesSwitchInLobby()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var cfg = Client.ResolveDependency<IConfigurationManager>();
+            var styles = Client.ResolveDependency<IStylesheetManager>();
+            var original = cfg.GetCVar(CCVars.UiThemePalette);
+            try
+            {
+                foreach (var id in new[] { "dark", "amber", "vault_blue", "classic", "pipboy_green" })
+                {
+                    Assert.That(CProtoMan.HasIndex<UiThemePrototype>(id), Is.True);
+                    var previous = styles.SheetNanotrasen;
+                    cfg.SetCVar(CCVars.UiThemePalette, id);
+                    Assert.That(styles.SheetNanotrasen, Is.Not.SameAs(previous));
+                }
+            }
+            finally
+            {
+                cfg.SetCVar(CCVars.UiThemePalette, original);
+            }
+        });
     }
 
     [Test]

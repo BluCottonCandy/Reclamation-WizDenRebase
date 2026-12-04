@@ -1,124 +1,77 @@
 using System.Linq;
-using Content.Client.Lobby.UI.Roles;
-using Content.Client.Stylesheets;
+using Content.Shared.CCVar;
+using Content.Shared.Preferences;
 using Content.Shared.Traits;
-using Robust.Client.UserInterface.Controls;
-using Robust.Shared.Utility;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.Lobby.UI;
 
 public sealed partial class HumanoidProfileEditor
 {
+    private readonly TalentTreeView _perkTree = new() { HorizontalExpand = true };
 
-    /// <summary>
-    /// Refreshes traits selector
-    /// </summary>
+    private void OnPerkPressed(string id, bool select)
+    {
+        if (Profile == null)
+            return;
+        Profile = select ? Profile.WithTraitPreference(id, _prototypeManager) : Profile.WithoutTraitPreference(id, _prototypeManager);
+        SetDirty();
+        RefreshTraits();
+    }
+
     public void RefreshTraits()
     {
-        TraitsList.RemoveAllChildren();
-
-        var traits = _prototypeManager.EnumeratePrototypes<TraitPrototype>().OrderBy(t => Loc.GetString(t.Name)).ToList();
         TabContainer.SetTabTitle(3, Loc.GetString("humanoid-profile-editor-traits-tab"));
-
-        if (traits.Count < 1)
+        if (Profile == null)
         {
-            TraitsList.AddChild(new Label
-            {
-                Text = Loc.GetString("humanoid-profile-editor-no-traits"),
-                FontColorOverride = Color.Gray,
-            });
+            ReclamationPerkPoints.Text = string.Empty;
+            _perkTree.SetTrees([]);
             return;
         }
 
-        // Setup model
-        Dictionary<string, List<string>> traitGroups = new();
-        List<string> defaultTraits = new();
-        traitGroups.Add(TraitCategoryPrototype.Default, defaultTraits);
-
-        foreach (var trait in traits)
+        var owned = Profile.TraitPreferences.Select(id => id.Id).ToHashSet();
+        var usable = new HashSet<string>();
+        var branches = new Dictionary<string, List<TreePerk>>();
+        var points = _cfgManager.GetCVar(CCVars.GameTraitsDefaultPoints);
+        var pets = _cfgManager.GetCVar(CCVars.GamePetsDefaultPoints);
+        var preferredJob = ReclamationPerk.PreferredJob(Profile);
+        var played = _requirements.FetchOverallPlaytime();
+        foreach (var trait in _prototypeManager.EnumeratePrototypes<TraitPrototype>())
         {
-            if (trait.Category == null)
+            var category = trait.Category is {} categoryId ? _prototypeManager.Index(categoryId).ID : TraitCategoryPrototype.Default;
+            if (!branches.TryGetValue(category, out var list))
+                branches.Add(category, list = []);
+            var picked = owned.Contains(trait.ID);
+            var description = trait.Description is {} desc ? Loc.GetString(desc) : null;
+            if (trait.Reclamation is not {} perk)
             {
-                defaultTraits.Add(trait.ID);
+                if (picked || Profile.WithTraitPreference(trait.ID, _prototypeManager).TraitPreferences.Contains(trait.ID))
+                    usable.Add(trait.ID);
+                list.Add(new TreePerk(trait.ID, Loc.GetString(trait.Name), -trait.Cost, -1, null, description));
                 continue;
             }
-
-            if (!_prototypeManager.HasIndex(trait.Category))
-                continue;
-
-            var group = traitGroups.GetOrNew(trait.Category);
-            group.Add(trait.ID);
+            if (picked)
+            {
+                if (category is "PetsSmall" or "PetsMedium" or "PetsLarge")
+                    pets -= trait.Cost;
+                else
+                    points -= trait.Cost;
+            }
+            if (picked || ReclamationPerk.Valid(Profile, Profile.TraitPreferences.Append((ProtoId<TraitPrototype>)trait.ID),
+                    _prototypeManager, preferredJob, played))
+                usable.Add(trait.ID);
+            var parent = perk.Requirements.FirstOrDefault(r => r.Kind == ReclamationRequirementKind.Trait && !r.Inverted);
+            list.Add(new TreePerk(trait.ID, Loc.GetString(trait.Name), -trait.Cost, perk.Tier,
+                parent?.Values.Length == 1 ? parent.Values[0] : null,
+                description));
         }
 
-        // Create UI view from model
-        foreach (var (categoryId, categoryTraits) in traitGroups)
-        {
-            TraitCategoryPrototype? category = null;
-
-            if (categoryId != TraitCategoryPrototype.Default)
-            {
-                category = _prototypeManager.Index<TraitCategoryPrototype>(categoryId);
-                // Label
-                TraitsList.AddChild(new Label
-                {
-                    Text = Loc.GetString(category.Name),
-                    Margin = new Thickness(0, 10, 0, 0),
-                    StyleClasses = { StyleClass.LabelHeading },
-                });
-            }
-
-            List<TraitPreferenceSelector?> selectors = new();
-            var selectionCount = 0;
-
-            foreach (var traitProto in categoryTraits)
-            {
-                var trait = _prototypeManager.Index<TraitPrototype>(traitProto);
-                var selector = new TraitPreferenceSelector(trait);
-
-                selector.Preference = Profile?.TraitPreferences.Contains(trait.ID) == true;
-                if (selector.Preference)
-                    selectionCount += trait.Cost;
-
-                selector.PreferenceChanged += preference =>
-                {
-                    if (preference)
-                    {
-                        Profile = Profile?.WithTraitPreference(trait.ID, _prototypeManager);
-                    }
-                    else
-                    {
-                        Profile = Profile?.WithoutTraitPreference(trait.ID, _prototypeManager);
-                    }
-
-                    SetDirty();
-                    RefreshTraits(); // If too many traits are selected, they will be reset to the real value.
-                };
-                selectors.Add(selector);
-            }
-
-            // Selection counter
-            if (category is { MaxTraitPoints: >= 0 })
-            {
-                TraitsList.AddChild(new Label
-                {
-                    Text = Loc.GetString("humanoid-profile-editor-trait-count-hint", ("current", selectionCount), ("max", category.MaxTraitPoints)),
-                    FontColorOverride = Color.Gray
-                });
-            }
-
-            foreach (var selector in selectors)
-            {
-                if (selector == null)
-                    continue;
-
-                if (category is { MaxTraitPoints: >= 0 } &&
-                    selector.Cost + selectionCount > category.MaxTraitPoints)
-                {
-                    selector.Checkbox.Label.FontColorOverride = Color.Red;
-                }
-
-                TraitsList.AddChild(selector);
-            }
-        }
+        ReclamationPerkPoints.Text = Loc.GetString("reclamation-perk-points", ("points", points), ("pets", pets));
+        var trees = branches.OrderBy(group => group.Key, StringComparer.Ordinal).Select(group => new TreeBranch(
+            group.Key == TraitCategoryPrototype.Default ? Loc.GetString("reclamation-perk-general") :
+                Loc.GetString(_prototypeManager.Index<TraitCategoryPrototype>(group.Key).Name),
+            group.Value.OrderBy(perk => perk.Tier).ThenBy(perk => perk.Name, StringComparer.Ordinal).ToList())).ToList();
+        _perkTree.SetTrees(trees);
+        _perkTree.RefreshStates(owned, usable);
     }
 }

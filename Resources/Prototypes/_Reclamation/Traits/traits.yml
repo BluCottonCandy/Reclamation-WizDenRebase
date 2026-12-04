@@ -1,0 +1,1054 @@
+# Ported from BluCottonCandy/Reclamation-Project.
+- type: traitCategory
+  id: Auditory
+  name: trait-category-Auditory
+- type: traitCategory
+  id: Mental
+  name: trait-category-Mental
+- type: traitCategory
+  id: Physical
+  name: trait-category-Physical
+- type: traitCategory
+  id: Speech
+  name: trait-category-Speech
+- type: traitCategory
+  id: Visual
+  name: trait-category-Visual
+- type: traitCategory
+  id: PetsSmall
+  name: trait-category-PetsSmall
+- type: traitCategory
+  id: PetsMedium
+  name: trait-category-PetsMedium
+- type: traitCategory
+  id: PetsLarge
+  name: trait-category-PetsLarge
+- type: trait
+  id: N14BadReflexes
+  name: trait-name-N14BadReflexes
+  description: trait-description-N14BadReflexes
+  category: Physical
+  cost: -1
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14LightningHands
+      inverted: true
+    - kind: Species
+      values:
+      - Human
+      - Courser
+      - Gen3Synth
+      - Ghoul
+      - GhoulGlowing
+      - SuperMutant
+  specials:
+  - !type:ModifyUnarmedSpecial
+    attackRateModifier: 1.1
+- type: trait
+  id: N14Blindness
+  name: trait-name-N14Blindness
+  description: trait-description-N14Blindness
+  category: Visual
+  cost: -10
+  reclamation:
+    requirements:
+    - kind: All
+      children:
+      - kind: Department
+        values:
+        - BrotherhoodOfSteel
+        - BrotherhoodOfSteelLancers
+      - kind: Job
+        values:
+        - BoSScribe
+        - BoSMidScribe
+        - BoSWestScribe
+        inverted: true
+      inverted: true
+    - kind: Job
+      values:
+      - WastelandReporter
+      - TribalElder
+      - TownMayor
+      - TownSheriff
+      - NCRCommander
+      - NCRExecutiveOfficer
+      - NCRPlatoonLeader
+      - NCRVertibirdPilot
+      - NCRDoctor
+      - NCRVeteranRanger
+      - NCRFieldRanger
+      - NCRPatrolRanger
+      - NCRRangerRecruit
+      - NCRFirstSergeant
+      - NCRStaffSergeant
+      - NCRNCO
+      - NCRRO
+      - NCRWS
+      - NCRHeavyTrooper
+      - NCREngineer
+      - NCRMedic
+      - NCRPrivateFirstClass
+      - NCRSoldier
+      - NCRCadet
+      - BoSMidPaladinCommander
+      - BoSMidPaladin
+      - BoSMidKnight
+      - BoSLancerKnight
+      - BoSMidSquire
+      - CaesarLegionCenturion
+      - CaesarLegionLegate
+      - CaesarLegionVeteranDecanus
+      - CaesarLegionFrumentarii
+      - CaesarLegionPrimeDecanus
+      - CaesarLegionVexillarius
+      - CaesarLegionExplorer
+      - CaesarLegionOptio
+      - CaesarLegionDean
+      - CaesarLegionForgemaster
+      - CaesarLegionLegionnaireVeteran
+      - CaesarLegionLegionnaireWarrior
+      - CaesarLegionLegionnaireRecruit
+      - CaesarLegionHoundmaster
+      - CaesarLegionAuxilia
+      - CaesarLegionTempleGuard
+      - Overseer
+      - VaultSecurity
+      inverted: true
+    - kind: Trait
+      values:
+      - N14Photophobia
+      - N14Nearsighted
+      - N14GooglyEyes
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: PermanentBlindness
+    - type: BlindConcentration
+- type: trait
+  id: N14Blitz
+  name: trait-name-N14Blitz
+  description: trait-description-N14Blitz
+  category: Physical
+  cost: 2
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - FollowerHead
+      - FollowerDoctor
+      - FollowerGuard
+      - FollowerVolunteer
+      inverted: true
+    - kind: Trait
+      values:
+      - N14ShortArms
+      inverted: true
+  specials:
+  - !type:ModifyUnarmedSpecial
+    rangeModifier: 1.15
+- type: trait
+  id: N14CowboyAccent
+  name: trait-name-N14CowboyAccent
+  description: trait-description-N14CowboyAccent
+  category: Speech
+  cost: -1
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: ReplacementAccent
+      accent: cowboy
+- type: trait
+  id: N14DermalArmor
+  name: trait-name-N14DermalArmor
+  description: trait-description-N14DermalArmor
+  category: Physical
+  cost: 6
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - BoSMidPaladinCommander
+      - BoSMidPaladin
+      - BoSMidKnight
+      - BoSHeadKnight
+      - BoSWestElderCommander
+    - kind: Trait
+      values:
+      - N14DermalArmorWaster
+      - N14PhoenixArmor
+      inverted: true
+    - kind: Species
+      values:
+      - Human
+      - Courser
+      - Gen3Synth
+  specials:
+  - !type:AddPerkArmorSpecial
+    damageModifierSets:
+    - N14DermalArmor
+- type: trait
+  id: N14DermalArmorWaster
+  name: trait-name-N14DermalArmorWaster
+  description: trait-description-N14DermalArmorWaster
+  category: Physical
+  cost: 8
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - BoSMidPaladinCommander
+      - BoSMidPaladin
+      - BoSMidKnight
+      - BoSLancerKnight
+      - VaultDoctor
+      - VaultDweller
+      - VaultEngineer
+      - TribalElder
+      - Tribal
+      - TribalFarmer
+      - TribalShaman
+      - BoSWestElderCommander
+      - FollowerHead
+      - FollowerDoctor
+      - FollowerGuard
+      - FollowerVolunteer
+      inverted: true
+    - kind: Trait
+      values:
+      - N14DermalArmor
+      - N14PhoenixArmor
+      inverted: true
+    - kind: Species
+      values:
+      - Human
+      - Courser
+      - Gen3Synth
+  specials:
+  - !type:AddPerkArmorSpecial
+    damageModifierSets:
+    - N14DermalArmor
+- type: trait
+  id: N14FrontalLisp
+  name: trait-name-N14FrontalLisp
+  description: trait-description-N14FrontalLisp
+  category: Speech
+  cost: 0
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: FrontalLisp
+- type: trait
+  id: N14GammaShield
+  name: trait-name-N14GammaShield
+  description: trait-description-N14GammaShield
+  category: Physical
+  cost: 4
+  reclamation:
+    requirements:
+    - kind: Species
+      values:
+      - Ghoul
+  specials:
+  - !type:AddPerkArmorSpecial
+    damageModifierSets:
+    - N14GammaShield
+- type: trait
+  id: N14GermanAccent
+  name: trait-name-N14GermanAccent
+  description: trait-description-N14GermanAccent
+  category: Speech
+  cost: -1
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: GermanAccent
+- type: trait
+  id: N14GhoulRaspAccent
+  name: trait-name-N14GhoulRaspAccent
+  description: trait-description-N14GhoulRaspAccent
+  category: Speech
+  cost: -1
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+    requirements:
+    - kind: Species
+      values:
+      - Ghoul
+      - GhoulGlowing
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: ReplacementAccent
+      accent: n14GhoulRasp
+- type: trait
+  id: N14GooglyEyes
+  name: trait-name-N14GooglyEyes
+  description: trait-description-N14GooglyEyes
+  category: Visual
+  cost: 2
+  reclamation: {}
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: FlashImmunity
+    - type: EyeProtection
+- type: trait
+  id: N14HandyTools
+  name: trait-name-N14HandyTools
+  description: trait-description-N14HandyTools
+  category: Physical
+  cost: 5
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - CaesarLegionSlave
+      - NCRPrisoner
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: Prying
+      speedModifier: 0.75
+- type: trait
+  id: N14IronFist
+  name: trait-name-N14IronFist
+  description: trait-description-N14IronFist
+  category: Physical
+  cost: 6
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - PackCub
+      - PackYoungling
+      - PackHunter
+      - PackBeastTamer
+      - PackShaman
+      - PackBeastmaster
+      - PackBeta
+      - PackAlpha
+      inverted: true
+    - kind: Job
+      values:
+      - FollowerHead
+      - FollowerDoctor
+      - FollowerGuard
+      - FollowerVolunteer
+      inverted: true
+    - kind: Trait
+      values:
+      - N14PillowKnuckles
+      inverted: true
+    - kind: Species
+      values:
+      - Human
+      - Courser
+      - Gen3Synth
+  specials:
+  - !type:ModifyUnarmedSpecial
+    damage:
+      types:
+        Blunt: 18
+- type: trait
+  id: N14ItalianAccent
+  name: trait-name-N14ItalianAccent
+  description: trait-description-N14ItalianAccent
+  category: Speech
+  cost: -1
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: ReplacementAccent
+      accent: italian
+- type: trait
+  id: N14Liar
+  name: trait-name-N14Liar
+  description: trait-description-N14Liar
+  category: Mental
+  cost: -1
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: ReplacementAccent
+      accent: reclamationLiar
+- type: trait
+  id: N14LifeGiver
+  name: trait-name-N14LifeGiver
+  description: trait-description-N14LifeGiver
+  category: Physical
+  cost: 3
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14ScriptedDeath
+      - N14LifeTaker
+      inverted: true
+  specials:
+  - !type:ModifyThresholdSpecial
+    critical: 5
+  - !type:ModifyThresholdSpecial
+    dead: 10
+- type: trait
+  id: N14LifeTaker
+  name: trait-name-N14LifeTaker
+  description: trait-description-N14LifeTaker
+  category: Physical
+  cost: -2
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14ScriptedDeath
+      - N14LifeGiver
+      inverted: true
+  specials:
+  - !type:ModifyThresholdSpecial
+    critical: -10
+  - !type:ModifyThresholdSpecial
+    dead: -20
+- type: trait
+  id: N14LightningHands
+  name: trait-name-N14LightningHands
+  description: trait-description-N14LightningHands
+  category: Physical
+  cost: 2
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - FollowerHead
+      - FollowerDoctor
+      - FollowerGuard
+      - FollowerVolunteer
+      inverted: true
+    - kind: Trait
+      values:
+      - N14BadReflexes
+      inverted: true
+    - kind: Species
+      values:
+      - Human
+      - Courser
+      - Gen3Synth
+      - Ghoul
+      - GhoulGlowing
+      - SuperMutant
+  specials:
+  - !type:ModifyUnarmedSpecial
+    attackRateModifier: 0.9
+- type: trait
+  id: N14MisterHandyAccent
+  name: trait-name-N14MisterHandyAccent
+  description: trait-description-N14MisterHandyAccent
+  category: Speech
+  cost: -1
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+    requirements:
+    - kind: Department
+      values:
+      - Robots
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: ReplacementAccent
+      accent: n14MisterHandy
+- type: trait
+  id: N14Muted
+  name: trait-name-N14Muted
+  description: trait-description-N14Muted
+  category: Speech
+  cost: -10
+  reclamation:
+    requirements:
+    - kind: Department
+      values:
+      - BrotherhoodOfSteel
+      - BrotherhoodOfSteelLancers
+      inverted: true
+    - kind: Job
+      values:
+      - WastelandReporter
+      - TribalElder
+      - TownMayor
+      - TownSheriff
+      - NCRCommander
+      - NCRExecutiveOfficer
+      - NCRPlatoonLeader
+      - NCRVertibirdPilot
+      - NCRVeteranRanger
+      - NCRFieldRanger
+      - NCRPatrolRanger
+      - NCRRangerRecruit
+      - NCRDoctor
+      - NCRFirstSergeant
+      - NCRStaffSergeant
+      - NCRNCO
+      - NCRRO
+      - BoSMidPaladinCommander
+      - BoSMidPaladin
+      - NCRWS
+      - NCRHeavyTrooper
+      - NCREngineer
+      - NCRMedic
+      - NCRPrivateFirstClass
+      - NCRSoldier
+      - NCRCadet
+      - BoSMidScribe
+      - BoSMidKnight
+      - BoSLancerKnight
+      - BoSMidSquire
+      - CaesarLegionCenturion
+      - CaesarLegionLegate
+      - CaesarLegionVeteranDecanus
+      - CaesarLegionFrumentarii
+      - CaesarLegionPrimeDecanus
+      - CaesarLegionVexillarius
+      - CaesarLegionExplorer
+      - CaesarLegionOptio
+      - CaesarLegionDean
+      - CaesarLegionForgemaster
+      - CaesarLegionLegionnaireVeteran
+      - CaesarLegionLegionnaireWarrior
+      - CaesarLegionLegionnaireRecruit
+      - CaesarLegionHoundmaster
+      - CaesarLegionAuxilia
+      - Overseer
+      - VaultSecurity
+      inverted: true
+    - kind: Trait
+      values:
+      - N14Singer
+      inverted: true
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - TraitStatusEffectMuted
+- type: trait
+  id: N14Narcolepsy
+  name: trait-name-N14Narcolepsy
+  description: trait-description-N14Narcolepsy
+  category: Mental
+  cost: -4
+  reclamation: {}
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: Narcolepsy
+      minTimeBetweenIncidents: 300
+      maxTimeBetweenIncidents: 600
+      minDurationOfIncident: 10
+      maxDurationOfIncident: 30
+- type: trait
+  id: N14Nearsighted
+  name: trait-name-N14Nearsighted
+  description: trait-description-N14Nearsighted
+  category: Visual
+  cost: -2
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14Blindness
+      - N14GooglyEyes
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: PermanentBlindness
+      blindness: 4
+- type: trait
+  id: N14OldTimerAccent
+  name: trait-name-N14OldTimerAccent
+  description: trait-description-N14OldTimerAccent
+  category: Speech
+  cost: -1
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: ReplacementAccent
+      accent: n14OldTimer
+- type: trait
+  id: N14Pacifist
+  name: trait-name-N14Pacifist
+  description: trait-description-N14Pacifist
+  category: Mental
+  cost: -8
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - TownSheriff
+      - TownDeputy
+      - NCRCommander
+      - NCRExecutiveOfficer
+      - NCRPlatoonLeader
+      - NCRVertibirdPilot
+      - NCRVeteranRanger
+      - NCRFieldRanger
+      - NCRPatrolRanger
+      - NCRFirstSergeant
+      - NCRStaffSergeant
+      - NCRNCO
+      - NCRWS
+      - NCRRO
+      - NCREngineer
+      - NCRMedic
+      - NCRPrivateFirstClass
+      - NCRSoldier
+      - NCRCadet
+      - BoSMidPaladinCommander
+      - BoSHonorGuard
+      - BoSMidPaladin
+      - BoSMidKnight
+      - BoSLancerKnight
+      - BoSMidSquire
+      - BoSWestElderCommander
+      - CaesarLegionCenturion
+      - CaesarLegionLegate
+      - CaesarLegionVeteranDecanus
+      - CaesarLegionFrumentarii
+      - CaesarLegionPrimeDecanus
+      - CaesarLegionVexillarius
+      - CaesarLegionExplorer
+      - CaesarLegionOptio
+      - CaesarLegionDean
+      - CaesarLegionForgemaster
+      - CaesarLegionLegionnaireVeteran
+      - CaesarLegionLegionnaireWarrior
+      - CaesarLegionLegionnaireRecruit
+      - CaesarLegionHoundmaster
+      - CaesarLegionAuxilia
+      - CaesarLegionTempleGuard
+      - VaultSecurity
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: Pacified
+- type: trait
+  id: N14PartyAnimal
+  name: trait-name-N14PartyAnimal
+  description: trait-description-N14PartyAnimal
+  category: Physical
+  cost: 1
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14WeakLiquor
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: true
+    components:
+    - type: LightweightDrunk
+      boozeStrengthMultiplier: 0.5
+- type: trait
+  id: N14PhoenixArmor
+  name: trait-name-N14PhoenixArmor
+  description: trait-description-N14PhoenixArmor
+  category: Physical
+  cost: 6
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - BoSMidPaladinCommander
+      - BoSMidPaladin
+      - BoSMidKnight
+      - BoSHeadKnight
+      - BoSLancerKnight
+    - kind: Trait
+      values:
+      - N14DermalArmorWaster
+      - N14DermalArmor
+      inverted: true
+    - kind: Species
+      values:
+      - Human
+      - Courser
+      - Gen3Synth
+  specials:
+  - !type:AddPerkArmorSpecial
+    damageModifierSets:
+    - N14PhoenixArmor
+- type: trait
+  id: N14PillowKnuckles
+  name: trait-name-N14PillowKnuckles
+  description: trait-description-N14PillowKnuckles
+  category: Physical
+  cost: -1
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - PackCub
+      - PackYoungling
+      - PackHunter
+      - PackBeastTamer
+      - PackShaman
+      - PackBeastmaster
+      - PackBeta
+      - PackAlpha
+      inverted: true
+    - kind: Trait
+      values:
+      - N14IronFist
+      - N14RadClaws
+      inverted: true
+  specials:
+  - !type:ModifyUnarmedSpecial
+    damage:
+      types:
+        Blunt: 0
+- type: trait
+  id: N14Poisoned
+  name: trait-name-N14Poisoned
+  description: trait-description-N14Poisoned
+  category: Physical
+  cost: -3
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14UnnaturalReg
+      inverted: true
+    - kind: Species
+      values:
+      - Human
+      - Courser
+      - Gen3Synth
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: true
+    components:
+    - type: PassiveDamage
+      allowedStates:
+      - Alive
+      - Critical
+      damageCap: 200
+      damage:
+        types:
+          Poison: 0.07
+- type: trait
+  id: N14RadClaws
+  name: trait-name-N14RadClaws
+  description: trait-description-N14RadClaws
+  category: Physical
+  cost: 6
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - PackCub
+      - PackYoungling
+      - PackHunter
+      - PackBeastTamer
+      - PackShaman
+      - PackBeastmaster
+      - PackBeta
+      - PackAlpha
+      inverted: true
+    - kind: Trait
+      values:
+      - N14PillowKnuckles
+      inverted: true
+    - kind: Species
+      values:
+      - Ghoul
+      - GhoulGlowing
+  specials:
+  - !type:ModifyUnarmedSpecial
+    damage:
+      types:
+        Radiation: 18
+- type: trait
+  id: N14RadioAnnouncerAccent
+  name: trait-name-N14RadioAnnouncerAccent
+  description: trait-description-N14RadioAnnouncerAccent
+  category: Speech
+  cost: -1
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: ReplacementAccent
+      accent: n14RadioAnnouncer
+- type: trait
+  id: N14ScriptedDeath
+  name: trait-name-N14ScriptedDeath
+  description: trait-description-N14ScriptedDeath
+  category: Physical
+  cost: -6
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14LifeTaker
+      - N14LifeGiver
+      inverted: true
+  specials:
+  - !type:ModifyThresholdSpecial
+    dead: -100
+- type: trait
+  id: N14ShortArms
+  name: trait-name-N14ShortArms
+  description: trait-description-N14ShortArms
+  category: Physical
+  cost: -1
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14Blitz
+      inverted: true
+  specials:
+  - !type:ModifyUnarmedSpecial
+    rangeModifier: 0.9
+- type: trait
+  id: N14SilentTakedown
+  name: trait-name-N14SilentTakedown
+  description: trait-description-N14SilentTakedown
+  category: Physical
+  cost: 3
+  reclamation:
+    requirements:
+    - kind: Job
+      values:
+      - FollowerHead
+      - FollowerDoctor
+      - FollowerGuard
+      - FollowerVolunteer
+      - CaesarLegionSlave
+      - NCRPrisoner
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: StaminaDamageOnHit
+      damage: 8
+- type: trait
+  id: N14Sneak
+  name: trait-name-N14Sneak
+  description: trait-description-N14Sneak
+  category: Auditory
+  cost: 2
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14Stomper
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: QuietAwareness
+  - !type:AddComponentSpecial
+    removeExisting: true
+    components:
+    - type: FootstepVolumeModifier
+      sprintVolumeModifier: -10
+      walkVolumeModifier: -10
+- type: trait
+  id: N14Snoring
+  name: trait-name-N14Snoring
+  description: trait-description-N14Snoring
+  category: Auditory
+  cost: 0
+  reclamation: {}
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: Snoring
+- type: trait
+  id: N14SouthernAccent
+  name: trait-name-N14SouthernAccent
+  description: trait-description-N14SouthernAccent
+  category: Speech
+  cost: -1
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: SouthernAccent
+- type: trait
+  id: N14Stomper
+  name: trait-name-N14Stomper
+  description: trait-description-N14Stomper
+  category: Auditory
+  cost: 0
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14Sneak
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: true
+    components:
+    - type: FootstepVolumeModifier
+      sprintVolumeModifier: 15
+      walkVolumeModifier: 15
+- type: trait
+  id: N14Stutter
+  name: trait-name-N14Stutter
+  description: trait-description-N14Stutter
+  category: Speech
+  cost: 0
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: StutteringAccent
+      matchRandomProb: 0.1
+      fourRandomProb: 0
+      threeRandomProb: 0
+      cutRandomProb: 0
+- type: trait
+  id: N14VaultDwellerAccent
+  name: trait-name-N14VaultDwellerAccent
+  description: trait-description-N14VaultDwellerAccent
+  category: Speech
+  cost: -1
+  reclamation:
+    exclusiveGroup: N14SpeechAccents
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: ReplacementAccent
+      accent: n14VaultDweller
+- type: trait
+  id: N14WeakLiquor
+  name: trait-name-N14WeakLiquor
+  description: trait-description-N14WeakLiquor
+  category: Physical
+  cost: 0
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14PartyAnimal
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: LightweightDrunk
+      boozeStrengthMultiplier: 2
+- type: trait
+  id: ReclamationAmputatedLeftArm
+  name: trait-name-ReclamationAmputatedLeftArm
+  description: trait-description-ReclamationAmputatedLeftArm
+  category: Physical
+  cost: -5
+  reclamation: {}
+  specials:
+  - !type:AmputateLimbSpecial
+    limb: ArmLeft
+- type: trait
+  id: ReclamationAmputatedLeftLeg
+  name: trait-name-ReclamationAmputatedLeftLeg
+  description: trait-description-ReclamationAmputatedLeftLeg
+  category: Physical
+  cost: -5
+  reclamation: {}
+  specials:
+  - !type:AmputateLimbSpecial
+    limb: LegLeft
+- type: trait
+  id: ReclamationAmputatedRightArm
+  name: trait-name-ReclamationAmputatedRightArm
+  description: trait-description-ReclamationAmputatedRightArm
+  category: Physical
+  cost: -5
+  reclamation: {}
+  specials:
+  - !type:AmputateLimbSpecial
+    limb: ArmRight
+- type: trait
+  id: ReclamationAmputatedRightLeg
+  name: trait-name-ReclamationAmputatedRightLeg
+  description: trait-description-ReclamationAmputatedRightLeg
+  category: Physical
+  cost: -5
+  reclamation: {}
+  specials:
+  - !type:AmputateLimbSpecial
+    limb: LegRight
+- type: trait
+  id: ReclamationSensitiveHearing
+  name: trait-name-ReclamationSensitiveHearing
+  description: trait-description-ReclamationSensitiveHearing
+  category: Auditory
+  cost: 7
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - N14Blindness
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: SensitiveHearing
+- type: trait
+  id: TraitParacusiaAuditory
+  name: trait-name-TraitParacusiaAuditory
+  description: trait-description-TraitParacusiaAuditory
+  category: Auditory
+  cost: -2
+  reclamation: {}
+  specials:
+  - !type:AddComponentSpecial
+    removeExisting: false
+    components:
+    - type: Paracusia
+      minTimeBetweenIncidents: 30
+      maxTimeBetweenIncidents: 60
+      maxSoundDistance: 7
+      sounds:
+        collection: Paracusia

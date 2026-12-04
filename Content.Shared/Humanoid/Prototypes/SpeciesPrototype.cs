@@ -35,6 +35,10 @@ public sealed partial class SpeciesPrototype : IPrototype
     [DataField(required: true)]
     public bool RoundStart { get; private set; } = false;
 
+    /// <summary>Species whose character requirements this species may also satisfy.</summary>
+    [DataField]
+    public ProtoId<SpeciesPrototype>? CountsAs { get; private set; }
+
     /// <summary>
     ///     Default skin tone for this species. This applies for non-human skin tones.
     /// </summary>
