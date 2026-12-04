@@ -1,0 +1,246 @@
+- type: entity
+  id: PackHuntingBow
+  parent: BowImprovised
+  name: Pack hunting bow
+  description: A weathered hunting bow bound in leather and teeth. The Pack marks every successful hunt in its limbs.
+    Automatically draws arrows from a worn arrow quiver.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Pack/bow.rsi
+  - type: Item
+    sprite: _ReclamationProject/Objects/Weapons/Pack/bow.rsi
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Pack/bow.rsi
+    clothingVisuals:
+      back:
+      - sprite: _ReclamationProject/Objects/Weapons/Pack/bow.rsi
+        state: equipped-BACKPACK
+      suitstorage:
+      - sprite: _ReclamationProject/Objects/Weapons/Pack/bow.rsi
+        state: equipped-BACKPACK
+  - type: QuiverFedBow
+
+- type: entity
+  id: PackArrowQuiver
+  parent: ClothingBeltQuiver
+  name: Pack hunting quiver
+  description: A battered leather quiver bound with teeth and scrap. Its toggleable magnet gathers nearby loose arrows
+    while worn on your belt. Activate it to show the green magnet indicator; deactivate it to switch the indicator off.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Pack/quiver.rsi
+    layers:
+    - state: icon
+    - map:
+      - enum.StorageContainerVisualLayers.Fill
+      visible: false
+    - state: magnet-on
+      map:
+      - magnet
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Pack/quiver.rsi
+
+- type: entity
+  id: PackCompoundBow
+  parent: BaseItem
+  name: Pack compound bow
+  description: A heavy compound hunting bow with reinforced limbs and three arrow positions. Fires one arrow at a time.
+    Automatically draws arrows from a worn arrow quiver.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Pack/compound_bow.rsi
+    layers:
+    - state: unwielded
+      map:
+      - base
+    - state: unwielded-arrow
+      map:
+      - arrow
+      visible: false
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Pack/compound_bow.rsi
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Pack/compound_bow.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+    clothingVisuals:
+      back:
+      - sprite: _ReclamationProject/Objects/Weapons/Pack/compound_bow.rsi
+        state: equipped-BACKPACK
+      suitstorage:
+      - sprite: _ReclamationProject/Objects/Weapons/Pack/compound_bow.rsi
+        state: equipped-BACKPACK
+  - type: Wieldable
+    wieldSound:
+      path: /Audio/Items/bow_pull.ogg
+  - type: GunRequiresWield
+  - type: GunAgilityRequirement
+    minimum: 7
+  - type: Gun
+    minAngle: 0
+    maxAngle: 5
+    fireRate: 1
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      collection: BulletMiss
+    soundEmpty: null
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: BallisticAmmoProvider
+    capacity: 3
+    whitelist:
+      tags:
+      - Arrow
+    soundInsert:
+      path: /Audio/Weapons/Guns/Misc/arrow_nock.ogg
+    soundRack: null
+  - type: Appearance
+  - type: AmmoCounter
+  - type: GenericVisualizer
+    visuals:
+      enum.WieldableVisuals.Wielded:
+        base:
+          'True':
+            state: wielded
+          'False':
+            state: unwielded
+        arrow:
+          'True':
+            state: wielded-arrow
+          'False':
+            state: unwielded-arrow
+  - type: QuiverFedBow
+  - type: ItemMapper
+    spriteLayers:
+    - arrow
+    mapLayers:
+      arrow:
+        whitelist:
+          tags:
+          - Arrow
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.9
+    sprintModifier: 0.9
+
+- type: entity
+  parent: ArrowRegular
+  id: PackHuntingArrow
+  name: Pack hunting arrow
+  description: A poison-tipped hunting arrow with a dark shaft and brightly marked fletching.
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 35
+        Poison: 5
+
+- type: entity
+  parent: BowImprovised
+  id: N14BaseBow
+  name: tribal bow BASE LOL
+  description: shluldnt see dis
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Weapons/Guns/Bow/temp_bow.rsi
+  - type: UseDelay
+    delay: 1
+  - type: GunRequiresWield
+  - type: Gun
+    minAngle: 0
+    maxAngle: 3
+
+- type: entity
+  parent: N14BaseBow
+  id: N14TribalBow
+  name: tribal bow
+  description: A bone-and-sinew bow crafted using pre-war tribal techniques. Crude by Wasteland standards but surprisingly
+    effective at close range — and completely silent.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Bow/bow.rsi
+
+- type: entity
+  parent: N14BaseBow
+  id: N14TribalWarBow
+  name: war bow
+  description: A heavy-draw tribal war bow reinforced with braided sinew and bone laminates. Slower to fire but the arrows
+    fly with devastating force.
+  components:
+  - type: Gun
+    fireRate: 0.8
+    projectileSpeed: 45.5
+  - type: Wieldable
+  - type: Construction
+    graph: TribalWarBow
+    node: TribalWarBow
+  - type: Sprite
+    color: '#e03d3d'
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.8
+    sprintModifier: 0.8
+
+- type: entity
+  parent: N14BaseBow
+  id: N14TribalRecurveBow
+  name: recurve bow
+  description: A compact recurve bow with reflexed limb tips, designed for rapid shooting at the cost of raw stopping
+    power. Popular among tribal hunters who value speed over force.
+  components:
+  - type: Gun
+    fireRate: 1.2
+    maxAngle: 5
+  - type: UseDelay
+    delay: 0.5
+  - type: Wieldable
+  - type: Construction
+    graph: TribalRecurveBow
+    node: TribalRecurveBow
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.95
+    sprintModifier: 0.95
+
+- type: constructionGraph
+  id: TribalWarBow
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: TribalWarBow
+      steps:
+      - material: WoodPlank
+        amount: 15
+        doAfter: 6
+      - material: Cloth
+        amount: 8
+        doAfter: 4
+      - material: Bones
+        amount: 4
+        doAfter: 4
+  - node: TribalWarBow
+    entity: N14TribalWarBow
+
+- type: constructionGraph
+  id: TribalRecurveBow
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: TribalRecurveBow
+      steps:
+      - material: WoodPlank
+        amount: 8
+        doAfter: 3
+      - material: Cloth
+        amount: 4
+        doAfter: 3
+      - material: Bones
+        amount: 2
+        doAfter: 2
+  - node: TribalRecurveBow
+    entity: N14TribalRecurveBow

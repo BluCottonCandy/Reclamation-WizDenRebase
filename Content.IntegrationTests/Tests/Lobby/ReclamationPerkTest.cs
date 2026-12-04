@@ -912,6 +912,7 @@ public sealed class ReclamationPerkTest : GameTest
         void Validate(IResourceManager resources, ISerializationManager serializer, IPrototypeManager prototypes)
         {
             foreach (var file in resources.ContentFindFiles(new ResPath("/Prototypes/_Reclamation/Traits"))
+                         .Concat(resources.ContentFindFiles(new ResPath("/Prototypes/_Reclamation/Medieval")))
                          .Concat(resources.ContentFindFiles(new ResPath("/Prototypes/_Reclamation/Trade")))
                          .Concat(resources.ContentFindFiles(new ResPath("/Prototypes/_Misfits/Trade"))))
             {

@@ -8,6 +8,7 @@ using Content.Shared.Hands.EntitySystems;
 using Robust.Shared.Prototypes;
 using Content.Server.Lathe;
 using Content.Shared.Lathe;
+using Content.Shared.Lathe.Prototypes;
 using Content.Shared.Materials;
 using Content.Shared.Research.Prototypes;
 using Content.Shared.Traits;
@@ -42,6 +43,33 @@ public sealed class ReclamationBlacksmithTest : GameTest
             Assert.That(damage.GetAllDamage(shield).DamageDict["Blunt"].Float(), Is.EqualTo(20f));
             Assert.That(damage.GetAllDamage(holder).DamageDict["Blunt"].Float(), Is.EqualTo(expected.DamageDict["Blunt"].Float()));
         });
+    }
+
+    [Test]
+    public async Task EveryBlacksmithRecipeHasASpawnableResult()
+    {
+        try
+        {
+            await CreateTestMap();
+            await Server.WaitAssertion(() =>
+            {
+                var recipes = SProtoMan.Index<LatheRecipePackPrototype>("ReclamationBlacksmithWeapons").Recipes;
+                Assert.That(recipes, Has.Count.EqualTo(160));
+                foreach (var id in recipes)
+                {
+                    var recipe = SProtoMan.Index(id);
+                    Assert.That(recipe.Result, Is.Not.Null, id.Id);
+                    var item = SSpawnAtPosition(recipe.Result!.Value.Id, TestMap.GridCoords);
+                    Assert.That(SComp<MetaDataComponent>(item).EntityPrototype!.ID, Is.EqualTo(recipe.Result.Value.Id));
+                    SEntMan.DeleteEntity(item);
+                }
+            });
+        }
+        catch (System.Exception error)
+        {
+            TestContext.Progress.WriteLine(error);
+            throw;
+        }
     }
 
     [Test]

@@ -18,14 +18,14 @@
 
 - type: stack
   id: N14SilverOre
-  name: silver ore
+  name: stack-n14-silver-ore
   icon: { sprite: "_Nuclear14/Objects/Misc/materials.rsi", state: silver }
   spawn: N14SilverOre1
   maxCount: 30
 
 - type: stack
   id: N14Silver
-  name: silver
+  name: materials-N14silver
   icon: { sprite: "_Nuclear14/Objects/Misc/materials.rsi", state: ingot_silver }
   spawn: N14IngotSilver1
   maxCount: 30

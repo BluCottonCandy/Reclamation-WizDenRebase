@@ -41,7 +41,7 @@
   parent: ClothingBeltStorageBase
   id: ClothingBeltQuiver
   name: quiver
-  description: A belt quiver that holds up to 16 arrows. A bow draws its next arrow from the quiver while you wear it.
+  description: A belt quiver that supplies arrows to bows automatically. Its toggleable magnet gathers nearby arrows.
   components:
   - type: BowQuiver
   - type: Sprite
@@ -50,6 +50,22 @@
     - state: icon
     - map: [ "enum.StorageContainerVisualLayers.Fill" ]
       visible: false
+    - sprite: _ReclamationProject/Objects/Weapons/Pack/quiver.rsi
+      state: magnet-on
+      map: [magnet]
+  - type: ItemToggle
+    onActivate: false
+    verbToggleOn: quiver-magnet-on
+    verbToggleOff: quiver-magnet-off
+    predictable: false
+    activated: true
+  - type: ComponentToggler
+    components:
+    - type: MagnetPickup
+      range: 1.5
+      slotFlags: BELT
+      whitelist:
+        tags: [Arrow]
   - type: Clothing
   - type: Storage
     grid:
@@ -67,6 +83,12 @@
   - type: StorageContainerVisuals
     maxFillLevels: 3
     fillBaseName: fill-
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        magnet:
+          True: {state: magnet-on}
+          False: {state: magnet-off}
   - type: Construction
     graph: Quiver
     node: Quiver

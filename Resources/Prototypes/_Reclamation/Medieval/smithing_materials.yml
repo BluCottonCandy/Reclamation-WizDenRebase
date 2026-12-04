@@ -43,7 +43,7 @@
 
 - type: stack
   id: Leather
-  name: leather
+  name: materials-leather
   icon:
     sprite: _Nuclear14/Objects/Misc/materials.rsi
     state: leather_3
@@ -52,7 +52,7 @@
 
 - type: stack
   id: Thread
-  name: thread
+  name: materials-thread
   icon:
     sprite: _Nuclear14/Objects/Misc/materials.rsi
     state: thread
@@ -61,7 +61,7 @@
 
 - type: stack
   id: N14IronOre
-  name: iron ore
+  name: stack-n14-iron-ore
   icon:
     sprite: _Nuclear14/Objects/Misc/materials.rsi
     state: iron
@@ -70,7 +70,7 @@
 
 - type: stack
   id: N14Iron
-  name: iron
+  name: materials-N14iron
   icon:
     sprite: _Nuclear14/Objects/Misc/materials.rsi
     state: ingot_iron

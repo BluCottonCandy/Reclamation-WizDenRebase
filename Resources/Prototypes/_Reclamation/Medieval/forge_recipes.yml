@@ -1629,6 +1629,86 @@
   categories:
   - RPBlacksmithWeapons
 
+- type: latheRecipe
+  id: RPSmithCrossbow
+  result: RPMedievalCrossbow
+  completetime: 6
+  materials:
+    Steel: 600
+    Wood: 600
+  categories:
+  - RPBlacksmithWeapons
+
+- type: latheRecipe
+  id: RPSmithFustibalus
+  result: RPMedievalFustibalus
+  completetime: 4
+  materials:
+    Wood: 400
+    Leather: 300
+    Steel: 100
+  categories:
+  - RPBlacksmithWeapons
+
+- type: latheRecipe
+  id: RPSmithArquebus
+  result: RPMedievalArquebus
+  completetime: 10
+  materials:
+    Steel: 1500
+    Wood: 600
+  categories:
+  - RPBlacksmithWeapons
+
+- type: latheRecipe
+  id: RPSmithArquebusBayonet
+  result: RPMedievalArquebusBayonet
+  completetime: 11
+  materials:
+    Steel: 1600
+    Wood: 600
+  categories:
+  - RPBlacksmithWeapons
+
+- type: latheRecipe
+  id: RPSmithTanegashima
+  result: RPMedievalTanegashima
+  completetime: 10
+  materials:
+    Steel: 2250
+    Wood: 600
+  categories:
+  - RPBlacksmithWeapons
+
+- type: latheRecipe
+  id: RPSmithLuggedSpear
+  result: RPMedievalLuggedSpear
+  completetime: 9
+  materials:
+    Steel: 1800
+    Wood: 100
+  categories:
+  - RPBlacksmithWeapons
+
+- type: latheRecipe
+  id: RPSmithMusketBall
+  result: RPMedievalMusketBall
+  completetime: 1
+  materials:
+    Lead: 50
+    N14Gunpowder: 50
+  categories:
+  - RPBlacksmithWeapons
+
+- type: latheRecipe
+  id: N14IngotLead
+  result: N14IngotLead1
+  applyMaterialDiscount: false
+  completetime: 2
+  materials:
+    RawLead: 100
+    Coal: 50
+
 - type: latheRecipePack
   id: ReclamationBlacksmithWeapons
   recipes:
@@ -1785,9 +1865,17 @@
   - RPSmithMedievalCrossedBaldricCrimson
   - RPSmithLongbow
   - RPSmithRecurveBow
+  - RPSmithCrossbow
+  - RPSmithFustibalus
+  - RPSmithArquebus
+  - RPSmithArquebusBayonet
+  - RPSmithTanegashima
+  - RPSmithLuggedSpear
+  - RPSmithMusketBall
 
 - type: latheRecipePack
   id: ReclamationForgeSmelting
   recipes:
   - N14IngotIron
   - N14IngotSilver
+  - N14IngotLead

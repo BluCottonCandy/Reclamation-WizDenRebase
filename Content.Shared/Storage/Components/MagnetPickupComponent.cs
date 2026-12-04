@@ -1,4 +1,5 @@
 using Content.Shared.Inventory;
+using Content.Shared.Whitelist;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.Storage.Components;
@@ -24,6 +25,10 @@ public sealed partial class MagnetPickupComponent : Component
 
     [DataField]
     public bool RequireActiveHand = false;
+
+    /// <summary>Optional extra filter for automatic pickup. Manual storage keeps its usual rules.</summary>
+    [DataField]
+    public EntityWhitelist? Whitelist;
 
     [DataField]
     public float Range = 1f;
