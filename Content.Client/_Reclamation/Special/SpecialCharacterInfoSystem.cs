@@ -22,7 +22,7 @@ public sealed partial class SpecialCharacterInfoSystem : EntitySystem
         {
             var allocated = _special.GetBase(ent, stat, ent.Comp);
             var effective = _special.GetEffective(ent, stat, ent.Comp);
-            grid.AddChild(new Label { Text = Loc.GetString($"reclamation-special-{stat.ToString().ToLowerInvariant()}") });
+            grid.AddChild(new Label { Text = Loc.GetString($"special-character-creation-{stat.ToString().ToLowerInvariant()}") });
             grid.AddChild(new Label
             {
                 Text = effective == allocated ? allocated.ToString() :
@@ -30,7 +30,7 @@ public sealed partial class SpecialCharacterInfoSystem : EntitySystem
             });
         }
 
-        args.Controls.Add(new Label { Text = Loc.GetString("reclamation-special-tab") });
+        args.Controls.Add(new Label { Text = Loc.GetString("humanoid-profile-editor-specials-tab") });
         args.Controls.Add(grid);
     }
 }

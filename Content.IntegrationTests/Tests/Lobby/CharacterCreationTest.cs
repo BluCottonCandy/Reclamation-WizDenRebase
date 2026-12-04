@@ -1,5 +1,8 @@
 #nullable enable
+using System.Linq;
 using Content.Client.Lobby;
+using Content.Client.Lobby.UI;
+using Content.Client.UserInterface.ControlExtensions;
 using Content.Shared._Misfits.Special;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
@@ -7,6 +10,11 @@ using Content.Server.Preferences.Managers;
 using Content.Shared.Humanoid;
 using Content.Shared.Preferences;
 using Robust.Client.State;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Input;
+using Robust.Shared.Localization;
+using Robust.Shared.Map;
 
 namespace Content.IntegrationTests.Tests.Lobby;
 
@@ -81,6 +89,72 @@ public sealed class CharacterCreationTest : GameTest
         serverCharacters = _sPrefManager.GetPreferences(user).Characters;
         Assert.That(serverCharacters, Has.Count.EqualTo(2));
         AssertEqual(serverCharacters[1], profile);
+    }
+
+    [Test]
+    public async Task SpecialCardsShowEffectsAtSelectedLevel()
+    {
+        var rows = default(BoxContainer)!;
+        await Client.WaitAssertion(() =>
+        {
+            var lobby = ((LobbyState)_cStateManager.CurrentState!).Lobby!;
+            lobby.SwitchState(LobbyGui.LobbyGuiState.CharacterSetup);
+            var editor = lobby.CharacterSetupState.GetControlOfType<HumanoidProfileEditor>().Single();
+            editor.SetProfile(_cPrefManager.Preferences!.SelectedCharacter.WithSpecial(
+                new SpecialProfile { Strength = 6 }), 0);
+
+            var tab = editor.FindControl<BoxContainer>("SpecialTab");
+            var tabs = (TabContainer)tab.Parent!;
+            tabs.CurrentTab = tab.GetPositionInParent();
+            rows = editor.FindControl<BoxContainer>("SpecialRows");
+            Assert.That(rows.ChildCount, Is.EqualTo(SpecialStats.All.Length));
+            foreach (var (card, stat) in rows.Children.Zip(SpecialStats.All))
+            {
+                var id = stat.ToString().ToLowerInvariant();
+                var description = card.GetControlOfType<RichTextLabel>().First();
+                Assert.That(description.Text, Is.EqualTo(Loc.GetString($"special-character-creation-description-{id}")));
+                Assert.That(description.Parent!.Visible, Is.False);
+                Assert.That(card.GetControlOfType<RichTextLabel>().Count, Is.GreaterThan(1));
+                Assert.That(card.GetControlOfType<TextureButton>().Single().ToolTip,
+                    Is.EqualTo(Loc.GetString("humanoid-profile-editor-special-info-tooltip")));
+                var popup = (SpecialStatTooltip)card.TooltipSupplier!(card)!;
+                Assert.That(popup.FindControl<Label>("StatName").Text, Is.EqualTo(Loc.GetString($"special-character-creation-{id}")));
+                Assert.That(popup.FindControl<RichTextLabel>("Description").Text, Is.EqualTo(description.Text));
+                Assert.That(popup.FindControl<TextureRect>("Illustration").Texture, Is.Not.Null);
+                Assert.That(popup.FindControl<Label>("Score").Text, Is.EqualTo(Loc.GetString("reclamation-special-card-score",
+                    ("value", editor.Profile!.Special.Get(stat)), ("max", SpecialProfile.Maximum))));
+            }
+        });
+
+        var card = rows.GetChild(0);
+        await Click(card.GetControlOfType<TextureButton>().Single());
+        Assert.That(card.GetControlOfType<RichTextLabel>().First().Parent!.Visible, Is.True);
+        await Click(card.GetControlOfType<Button>().Single(button => button.Text == "+"));
+
+        card = rows.GetChild(0);
+        var details = card.GetControlOfType<RichTextLabel>();
+        Assert.That(details.First().Parent!.Visible, Is.True);
+        Assert.That(details.Select(label => label.Text), Does.Contain("ignores duffel bag slowdown"));
+        await Client.WaitAssertion(() =>
+        {
+            var info = card.GetControlOfType<TextureButton>().Single();
+            var popup = (SpecialStatTooltip)info.TooltipSupplier!(info)!;
+            Assert.That(popup.FindControl<Label>("Score").Text, Is.EqualTo(Loc.GetString("reclamation-special-card-score",
+                ("value", 7), ("max", 10))));
+        });
+        await Click(card.GetControlOfType<TextureButton>().Single());
+        Assert.That(details.First().Parent!.Visible, Is.False);
+
+        async Task Click(BaseButton button)
+        {
+            var center = button.PixelSize / 2;
+            var point = new ScreenCoordinates(button.GlobalPixelPosition + center, button.Window?.Id ?? default);
+            foreach (var state in new[] { BoundKeyState.Down, BoundKeyState.Up })
+            {
+                await Client.DoGuiEvent(button, new GUIBoundKeyEventArgs(EngineKeyFunctions.UIClick, state,
+                    point, default, center / button.UIScale, center));
+            }
+        }
     }
 
     private static void AssertEqual(HumanoidCharacterProfile a, HumanoidCharacterProfile b)

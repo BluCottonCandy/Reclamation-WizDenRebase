@@ -150,13 +150,15 @@
                     <!-- Markings -->
                     <humanoid:MarkingPicker Name="Markings" HorizontalExpand="True" VerticalExpand="True" />
                 </BoxContainer>
-                <ScrollContainer Name="SpecialTab" Margin="10" HScrollEnabled="False">
-                    <BoxContainer Orientation="Vertical" SeparationOverride="8">
-                        <Label Name="SpecialPoints" StyleClasses="LabelHeading" />
-                        <Label Text="{Loc 'reclamation-special-allocation-rules'}" />
-                        <GridContainer Name="SpecialRows" Columns="4" HSeparationOverride="10" VSeparationOverride="4" />
-                    </BoxContainer>
-                </ScrollContainer>
+                <BoxContainer Name="SpecialTab" Orientation="Vertical" Margin="10">
+                    <Label Text="S.P.E.C.I.A.L." StyleClasses="SpecialHeading" HorizontalAlignment="Center" />
+                    <PanelContainer StyleClasses="SpecialDivider" MinHeight="2" Margin="0 4 0 6" />
+                    <Label Name="SpecialPoints" HorizontalAlignment="Center" FontColorOverride="#33FF66" />
+                    <RichTextLabel Name="SpecialCapstone" HorizontalAlignment="Center" Margin="0 0 0 8" />
+                    <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="SpecialRows" Orientation="Vertical" HorizontalExpand="True" />
+                    </ScrollContainer>
+                </BoxContainer>
             </TabContainer>
         </BoxContainer>
         <!-- Right side -->
