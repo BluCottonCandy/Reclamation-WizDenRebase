@@ -3,6 +3,7 @@ using System;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
+using Content.Shared.Mining.Components;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -36,6 +37,12 @@ public sealed class WendoverTerrainTest : GameTest
                 var wall = maps.GetAnchoredEntities(grid, new Vector2i(wallX, wallY))
                     .Single(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == wallPrototype);
                 Assert.That(SComp<PhysicsComponent>(wall).CanCollide, Is.True);
+                if (level == "vault")
+                {
+                    var deposit = maps.GetAnchoredEntities(grid, new Vector2i(-14, 57))
+                        .Single(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == "N14RockGreyMiningRich");
+                    Assert.That(SComp<OreVeinComponent>(deposit).CurrentOre?.Id, Is.EqualTo("N14OreCopper"));
+                }
                 if (level == "surface")
                 {
                     var uid = map!.Value.Owner;

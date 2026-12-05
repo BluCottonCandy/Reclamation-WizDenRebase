@@ -1,0 +1,71 @@
+- type: weightedRandomOre
+  id: WendoverOreDistributionStandard
+  weights:
+    N14OreCopper: 3
+    N14OreGold: 2
+    N14OreSilver: 2
+    N14OreIron: 3
+    OreCoal: 6
+    OreSpaceQuartz: 3
+    OreUranium: 1
+    OreLead: 2
+    OreSulfur: 2
+    OreFertilizer: 3
+
+- type: weightedRandomOre
+  id: N14RandomOreDistributionHigh
+  weights:
+    N14OreIron: 1
+    OreSpaceQuartz: 2
+    N14OreGold: 10
+    N14OreSilver: 4
+    OreUranium: 6
+    WendoverOreArtifactFragment: 0.5
+
+- type: ore
+  id: N14OreCopper
+  oreEntity: N14CopperOre1
+  minOreYield: 1
+  maxOreYield: 5
+
+- type: ore
+  id: N14OreGold
+  oreEntity: N14GoldOre1
+  minOreYield: 1
+  maxOreYield: 3
+
+- type: ore
+  id: N14OreIron
+  oreEntity: N14IronOre1
+  minOreYield: 1
+  maxOreYield: 5
+
+- type: ore
+  id: N14OreSilver
+  oreEntity: N14SilverOre1
+  minOreYield: 1
+  maxOreYield: 3
+
+- type: ore
+  id: OreFertilizer
+  oreEntity: FertilizerOre1
+  minOreYield: 1
+  maxOreYield: 3
+
+- type: ore
+  id: OreLead
+  oreEntity: N14LeadOre1
+  minOreYield: 1
+  maxOreYield: 3
+
+- type: ore
+  id: OreSulfur
+  oreEntity: SulfurOre1
+  minOreYield: 1
+  maxOreYield: 3
+
+- type: ore
+  id: WendoverOreArtifactFragment
+  oreEntity: ArtifactFragment1
+  minOreYield: 2
+  maxOreYield: 4

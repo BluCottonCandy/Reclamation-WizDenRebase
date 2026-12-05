@@ -1,0 +1,242 @@
+- type: entity
+  parent: OreBase
+  id: N14CopperOre
+  name: copper ore
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: N14CopperOre
+    count: 30
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: copper
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      N14RawCopper: 500
+  - type: Extractable
+    grindableSolutionName: copperore
+  - type: Solution
+    id: copperore
+    solution:
+      reagents:
+      - ReagentId: Copper
+        Quantity: 10
+      maxVol: 10
+
+- type: entity
+  id: N14CopperOre1
+  parent: N14CopperOre
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: N14CopperOre
+  name: stack-wendover-n14copperore
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: copper
+  spawn: N14CopperOre1
+  maxCount: 30
+
+- type: material
+  id: N14RawCopper
+  stackEntity: N14CopperOre
+  name: materials-raw-N14copper
+  unit: materials-unit-chunk
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: copper
+  color: '#9A6E3A'
+  price: 0.05
+
+- type: entity
+  parent: OreBase
+  id: N14GoldOre
+  name: gold ore
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: N14GoldOre
+    count: 30
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: gold
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      N14RawGold: 500
+  - type: Extractable
+    grindableSolutionName: goldore
+  - type: Solution
+    id: goldore
+    solution:
+      reagents:
+      - ReagentId: Gold
+        Quantity: 10
+      maxVol: 10
+
+- type: entity
+  parent: N14GoldOre
+  id: N14GoldOre1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: N14GoldOre
+  name: stack-wendover-n14goldore
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: gold
+  spawn: N14GoldOre1
+  maxCount: 30
+
+- type: material
+  id: N14RawGold
+  stackEntity: N14GoldOre
+  name: materials-raw-N14gold
+  unit: materials-unit-chunk
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: gold
+  color: '#D4AF37'
+  price: 0.1
+
+- type: entity
+  parent: OreBase
+  id: FertilizerOre
+  name: fertilizer
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: FertilizerOre
+    count: 10
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/crafting_material.rsi
+    state: ore_fertilizer
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      Fertilizer: 50
+  - type: Extractable
+    grindableSolutionName: fertilizer
+  - type: Solution
+    id: fertilizer
+    solution:
+      reagents:
+      - ReagentId: Fertilizer
+        Quantity: 50
+      maxVol: 50
+
+- type: entity
+  id: FertilizerOre1
+  parent: FertilizerOre
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: FertilizerOre
+  name: stack-wendover-fertilizerore
+  icon:
+    sprite: _Nuclear14/Objects/Misc/crafting_material.rsi
+    state: ore_fertilizer
+  spawn: FertilizerOre1
+  maxCount: 10
+
+- type: material
+  id: Fertilizer
+  stackEntity: FertilizerOre1
+  name: materials-fertilizer
+  unit: materials-unit-piece
+  icon:
+    sprite: _Nuclear14/Objects/Misc/Sacks/daesack2.rsi
+    state: icon
+  color: '#1D3B3E'
+  price: 0.05
+
+- type: entity
+  parent: OreBase
+  id: SulfurOre
+  name: sulfur ore
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: SulfurOre
+    count: 10
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: sulfur
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      RawSulfur: 500
+  - type: Extractable
+    grindableSolutionName: sulfurore
+  - type: Solution
+    id: sulfurore
+    solution:
+      reagents:
+      - ReagentId: Sulfur
+        Quantity: 10
+      maxVol: 10
+
+- type: entity
+  id: SulfurOre1
+  parent: SulfurOre
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: SulfurOre
+  name: stack-wendover-sulfurore
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: sulfur
+  spawn: SulfurOre1
+  maxCount: 10
+
+- type: material
+  id: RawSulfur
+  stackEntity: SulfurOre1
+  name: materials-raw-sulfur
+  unit: materials-unit-chunk
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: sulfur
+  price: 0.05
+
+- type: reagent
+  id: Fertilizer
+  name: reagent-name-fertilizer
+  group: Botanical
+  desc: reagent-desc-fertilizer
+  flavor: bitter
+  color: '#664330'
+  physicalDesc: reagent-physical-desc-thick
+  plantMetabolism:
+  - !type:PlantAdjustNutrition
+    amount: 5
+  - !type:PlantAdjustPests
+    amount: -1
+  - !type:PlantAdjustHealth
+    amount: 0.1
+  - !type:PlantAffectGrowth
+    amount: 1
+  - !type:PlantDiethylamine {}
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.25
+      - !type:Vomit
+        probability: 0.45

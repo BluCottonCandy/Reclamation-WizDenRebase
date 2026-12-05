@@ -1622,7 +1622,7 @@
 
 - type: entity
   id: N14WallWoodFrame
-  parent: Barricade
+  parent: BaseBarricade
   name: wooden wall Frame
   description: A frame for building into a wall.
   components:
@@ -1632,6 +1632,21 @@
   - type: Sprite
     sprite: _Nuclear14/Structures/Walls/nc14/woodlog.rsi
     state: girder
+  - type: Tag
+    tags: [Wooden]
+  - type: Flammable
+    fireSpread: true
+    damage:
+      types:
+        Heat: 3
+  - type: Appearance
+  - type: FireVisuals
+    sprite: Effects/fire.rsi
+    normalState: 1
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger
