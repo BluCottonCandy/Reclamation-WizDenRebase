@@ -7,16 +7,18 @@ using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests.Tiles;
 
 public sealed class WendoverTerrainTest : GameTest
 {
-    [TestCase("surface", -168, -248, "WendoverFloorAsphalt", 9)]
-    [TestCase("vault", -96, 7, "WendoverFloorDirt", 1)]
-    [TestCase("enclave", 0, 44, "FloorWoodOak", 3)]
-    public async Task LoadOriginalTerrain(string level, int x, int y, string floor, byte variant)
+    [TestCase("surface", -168, -248, "WendoverFloorAsphalt", 9, 454, -151, "N14WallRuins")]
+    [TestCase("vault", -96, 7, "WendoverFloorDirt", 1, 4, 15, "N14WallVaultSlanted")]
+    [TestCase("enclave", 0, 44, "FloorWoodOak", 3, -6, -30, "N14WallVaultSlantedIndestructible")]
+    public async Task LoadOriginalTerrain(string level, int x, int y, string floor, byte variant,
+        int wallX, int wallY, string wallPrototype)
     {
         await Server.WaitAssertion(() =>
         {
@@ -31,6 +33,9 @@ public sealed class WendoverTerrainTest : GameTest
                 var tile = maps.GetTileRef(grid.Owner, grid.Comp, new Vector2i(x, y)).Tile;
                 Assert.That(tiles[tile.TypeId].ID, Is.EqualTo(floor));
                 Assert.That(tile.Variant, Is.EqualTo(variant));
+                var wall = maps.GetAnchoredEntities(grid, new Vector2i(wallX, wallY))
+                    .Single(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == wallPrototype);
+                Assert.That(SComp<PhysicsComponent>(wall).CanCollide, Is.True);
                 if (level == "surface")
                 {
                     var uid = map!.Value.Owner;

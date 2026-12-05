@@ -1,0 +1,124 @@
+- type: entity
+  parent: N14MaterialBase
+  id: N14MaterialBrick
+  name: adobe brick
+  description: Clay brick for construction.
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Stack
+    stackType: N14Brick
+  - type: PhysicalComposition
+    materialComposition:
+      Brick: 100
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: adobe_brick
+    color: '#8b4513'
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - Brick
+
+- type: entity
+  parent: N14MaterialBrick
+  id: N14MaterialBrick1
+  suffix: 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: material
+  id: Brick
+  stackEntity: N14MaterialBrick1
+  name: materials-brick
+  unit: materials-unit-piece
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: adobe_brick
+  color: '#8b4513'
+  price: 0.01
+
+- type: stack
+  id: N14Brick
+  name: materials-brick
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: adobe_brick
+  spawn: N14MaterialBrick1
+  maxCount: 30
+
+- type: Tag
+  id: Brick
+
+- type: Tag
+  id: Scrap
+
+- type: entity
+  id: N14ScrapBase
+  abstract: true
+  parent: BaseItem
+  description: A collection of damaged components and materials that are no longer suitable for their original purpose, but may still have some value.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - Scrap
+
+- type: entity
+  id: N14Scrap
+  parent: N14ScrapBase
+  name: scrap
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      Scrap: 100
+  - type: Stack
+    count: 30
+    stackType: N14Scrap
+    baseLayer: base
+    layerStates: [scrap, scrap_2]
+  - type: Sprite
+    state: scrap
+    layers:
+    - state: scrap_2
+      map: [base]
+  - type: Item
+    heldPrefix: scrap
+  - type: Appearance
+  - type: StaticPrice
+    price: 1
+
+- type: entity
+  id: N14Scrap1
+  parent: N14Scrap
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: N14Scrap
+  name: materials-scrap
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: scrap_3
+  spawn: N14Scrap1
+  maxCount: 30
+
+- type: material
+  id: Scrap
+  stackEntity: N14Scrap1
+  name: materials-scrap
+  unit: materials-unit-bunch
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: scrap_2
+  color: '#4A4A4A'
+  price: 0.003

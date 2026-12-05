@@ -285,7 +285,9 @@
               doAfter: 2
 
     - node: reinforcedWall
-      entity: WallReinforced
+      entity: !type:WendoverWallNodeEntity
+        station: WallReinforced
+        wendover: WendoverWallReinforced
       edges:
         - to: reinforcedGirder
           completed:
