@@ -1,6 +1,7 @@
 using System.Linq;
 using System;
 using Content.IntegrationTests.Fixtures;
+using Content.Server.Cargo.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Tiles;
@@ -57,6 +58,16 @@ public sealed class WendoverTerrainTest : GameTest
                 }
                 Assert.That(fullPools, Is.EqualTo(level switch { "surface" => 30495, "vault" => 2000, _ => 84 }));
                 Assert.That(refilling, Is.Zero);
+                var (sheetId, sheetX, sheetY) = level switch
+                {
+                    "surface" => ("WendoverBedsheetBrigmedic", -150.5f, -208.5f),
+                    "vault" => ("WendoverBedsheetTattered", -215.5f, -25.5f),
+                    _ => ("WendoverBedsheetMedical", -4.5f, -2.5f),
+                };
+                var sheet = SEntMan.System<EntityLookupSystem>()
+                    .GetEntitiesInRange(new EntityCoordinates(grid.Owner, sheetX, sheetY), 0.2f)
+                    .Single(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == sheetId);
+                Assert.That(SEntMan.System<PricingSystem>().GetPrice(sheet), Is.EqualTo(100));
                 var (bowlTile, bowlId, liquid) = level switch
                 {
                     "surface" => (new Vector2i(352, -190), "N14ToiletDirty", "WaterDirty"),

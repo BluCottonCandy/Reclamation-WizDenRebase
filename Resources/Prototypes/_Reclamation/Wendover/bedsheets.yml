@@ -1,0 +1,115 @@
+- type: entity
+  abstract: true
+  id: WendoverBedsheetValue
+  components:
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetBlack ]
+  id: WendoverBedsheetBlack
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetBlue ]
+  id: WendoverBedsheetBlue
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetBrigmedic ]
+  id: WendoverBedsheetBrigmedic
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetBrown ]
+  id: WendoverBedsheetBrown
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetCosmos ]
+  id: WendoverBedsheetCosmos
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetGreen ]
+  id: WendoverBedsheetGreen
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetGrey ]
+  id: WendoverBedsheetGrey
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetHOS ]
+  id: WendoverBedsheetHOS
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetIan ]
+  id: WendoverBedsheetIan
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetMedical ]
+  id: WendoverBedsheetMedical
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetNT ]
+  id: WendoverBedsheetNT
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetOrange ]
+  id: WendoverBedsheetOrange
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetPurple ]
+  id: WendoverBedsheetPurple
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetRainbow ]
+  id: WendoverBedsheetRainbow
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetRed ]
+  id: WendoverBedsheetRed
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetUSA ]
+  id: WendoverBedsheetUSA
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetWhite ]
+  id: WendoverBedsheetWhite
+
+- type: entity
+  parent: [ WendoverBedsheetValue, BedsheetYellow ]
+  id: WendoverBedsheetYellow
+
+- type: entity
+  parent: WendoverBedsheetBlack
+  id: WendoverBedsheetTattered
+  name: tattered bedsheet
+  description: A worn black bedsheet, frayed at the edges.
+
+- type: entity
+  parent: BedsheetSpawner
+  id: WendoverBedsheetSpawner
+  components:
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - !type:GroupSelector
+        weight: 97
+        prob: 0.97
+        children:
+        - id: WendoverBedsheetBlue
+        - id: WendoverBedsheetYellow
+        - id: WendoverBedsheetOrange
+        - id: WendoverBedsheetGreen
+        - id: WendoverBedsheetNT
+        - id: WendoverBedsheetRed
+        - id: WendoverBedsheetUSA
+        - id: WendoverBedsheetBrown
+        - id: WendoverBedsheetBlack
+        - id: WendoverBedsheetPurple
+        - id: WendoverBedsheetGrey
+        - id: WendoverBedsheetWhite
+        - id: WendoverBedsheetRainbow
+      - !type:GroupSelector
+        weight: 3
+        children:
+        - id: WendoverBedsheetIan
+        - id: WendoverBedsheetCosmos
+    offset: 0

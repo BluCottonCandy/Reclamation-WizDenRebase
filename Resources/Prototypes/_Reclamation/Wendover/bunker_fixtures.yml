@@ -31,23 +31,6 @@
     damageContainer: Inorganic
 
 - type: entity
-  parent: N14ChairMetalGreen
-  id: N14ChairMetalBlue
-  suffix: blue
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
-    state: metal_chair_blue
-
-- type: entity
-  parent: N14ChairMetalGreen
-  id: N14ChairMetalBlueBroken
-  suffix: blue, broken
-  components:
-  - type: Sprite
-    state: metal_chair_blue_broken
-
-- type: entity
   parent: N14ClosetBase
   id: N14ClosetCabinetWood
   name: cabinet
@@ -302,15 +285,6 @@
     bodyType: Static
   - type: Anchorable
     delay: 3600
-
-- type: entity
-  parent: Chair
-  id: N14ChairMetalGreen
-  description: A metal chair for sitting on.
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
-    state: metal_chair
 
 - type: entity
   parent: ClosetBase
