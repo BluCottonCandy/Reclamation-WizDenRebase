@@ -1,3 +1,4 @@
+using Content.Shared.Maps;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.Light.Components;
@@ -8,7 +9,7 @@ namespace Content.Shared.Light.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class RoofComponent : Component
 {
-    public const int ChunkSize = 8;
+    public const int ChunkSize = GridTileMask.ChunkSize;
 
     [DataField, AutoNetworkedField]
     public Color Color = Color.Black;

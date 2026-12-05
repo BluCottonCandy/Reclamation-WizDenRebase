@@ -22,6 +22,7 @@ public abstract partial class SharedWeatherSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     [Dependency] private EntityQuery<BlockWeatherComponent> _blockQuery = default!;
+    [Dependency] private EntityQuery<WeatherShelterComponent> _shelterQuery = default!;
     [Dependency] private EntityQuery<WeatherStatusEffectComponent> _weatherQuery = default!;
 
     public static readonly TimeSpan StartupTime = TimeSpan.FromSeconds(15);
@@ -35,12 +36,14 @@ public abstract partial class SharedWeatherSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp1))
             return false;
 
-        if (Resolve(ent, ref ent.Comp2, false) && _roof.IsRooved((ent, ent.Comp1, ent.Comp2), tileRef.GridIndices))
+        var tileDef = (ContentTileDefinition)_tileDefManager[tileRef.Tile.TypeId];
+        if (!tileDef.Weather)
             return false;
 
-        var tileDef = (ContentTileDefinition)_tileDefManager[tileRef.Tile.TypeId];
+        if (_shelterQuery.TryComp(ent.Owner, out var shelter) && GridTileMask.Contains(shelter.Data, tileRef.GridIndices))
+            return false;
 
-        if (!tileDef.Weather)
+        if (Resolve(ent, ref ent.Comp2, false) && _roof.IsRooved((ent, ent.Comp1, ent.Comp2), tileRef.GridIndices))
             return false;
 
         var anchoredEntities = _mapSystem.GetAnchoredEntities(ent, ent.Comp1, tileRef.GridIndices);
@@ -52,6 +55,19 @@ public abstract partial class SharedWeatherSystem : EntitySystem
         }
 
         return true;
+    }
+
+    public void SetWeatherShelter(EntityUid grid, Vector2i tile, bool enabled)
+    {
+        if (!_shelterQuery.TryComp(grid, out var shelter))
+        {
+            if (!enabled)
+                return;
+            shelter = EnsureComp<WeatherShelterComponent>(grid);
+        }
+
+        if (GridTileMask.Set(shelter.Data, tile, enabled))
+            Dirty(grid, shelter);
     }
 
     /// <summary>

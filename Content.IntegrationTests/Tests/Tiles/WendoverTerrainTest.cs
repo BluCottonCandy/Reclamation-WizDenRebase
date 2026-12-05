@@ -4,6 +4,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Mining.Components;
+using Content.Shared.Weather;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -45,6 +46,14 @@ public sealed class WendoverTerrainTest : GameTest
                 }
                 if (level == "surface")
                 {
+                    var roof = SComp<RoofComponent>(grid);
+                    var shelter = SComp<WeatherShelterComponent>(grid);
+                    Assert.That(roof.Data.Values.Sum(bits => System.Numerics.BitOperations.PopCount(bits)), Is.EqualTo(86401));
+                    Assert.That(shelter.Data.Values.Sum(bits => System.Numerics.BitOperations.PopCount(bits)), Is.EqualTo(15375));
+                    Assert.That(roof.Color, Is.EqualTo(Color.FromHex("#1C1207")));
+                    var roofSystem = SEntMan.System<SharedRoofSystem>();
+                    Assert.That(roofSystem.GetColor((grid, grid.Comp, roof), new Vector2i(-24, 0)), Is.EqualTo(roof.Color));
+                    Assert.That(roofSystem.GetColor((grid, grid.Comp, roof), Vector2i.Zero), Is.Null);
                     var uid = map!.Value.Owner;
                     var cycle = SComp<LightCycleComponent>(uid);
                     Assert.That(cycle.Duration, Is.EqualTo(TimeSpan.FromHours(4)));
