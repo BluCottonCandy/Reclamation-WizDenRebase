@@ -58,6 +58,16 @@ public sealed class WendoverTerrainTest : GameTest
                 }
                 Assert.That(fullPools, Is.EqualTo(level switch { "surface" => 30495, "vault" => 2000, _ => 84 }));
                 Assert.That(refilling, Is.Zero);
+                var (counterX, counterY, stationId, stationX, stationY) = level switch
+                {
+                    "surface" => (-125, -198, "TableReinforced", 101, 232),
+                    "vault" => (4, 7, "TableReinforcedGlass", 95, 44),
+                    _ => (-5, -8, "TableReinforcedGlass", -8, -3),
+                };
+                Assert.That(maps.GetAnchoredEntities(grid, new Vector2i(counterX, counterY))
+                    .Any(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == "N14TableCounterMetal"));
+                Assert.That(maps.GetAnchoredEntities(grid, new Vector2i(stationX, stationY))
+                    .Any(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == stationId));
                 var (sheetId, sheetX, sheetY) = level switch
                 {
                     "surface" => ("WendoverBedsheetBrigmedic", -150.5f, -208.5f),
