@@ -2,9 +2,13 @@ using System.Linq;
 using System;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Tiles;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Mining.Components;
+using Content.Shared.Foldable;
+using Content.Shared.Storage;
 using Content.Shared.Weather;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
@@ -44,7 +48,7 @@ public sealed class WendoverTerrainTest : GameTest
                 var refilling = 0;
                 while (pools.MoveNext(out var pool, out var regeneration, out var transform))
                 {
-                    if (!regeneration.RefillOnDrain || transform.GridUid != grid.Owner)
+                    if (!regeneration.RefillOnDrain || transform.GridUid != grid.Owner || !SEntMan.HasComponent<CoverableWaterComponent>(pool))
                         continue;
 
                     fullPools++;
@@ -53,14 +57,38 @@ public sealed class WendoverTerrainTest : GameTest
                 }
                 Assert.That(fullPools, Is.EqualTo(level switch { "surface" => 30495, "vault" => 2000, _ => 84 }));
                 Assert.That(refilling, Is.Zero);
+                var (bowlTile, bowlId, liquid) = level switch
+                {
+                    "surface" => (new Vector2i(352, -190), "N14ToiletDirty", "WaterDirty"),
+                    "vault" => (new Vector2i(38, -49), "N14ToiletDirty", "WaterDirty"),
+                    _ => (new Vector2i(10, 16), "N14ToiletWater", "Water"),
+                };
+                var bowl = maps.GetAnchoredEntities(grid, bowlTile).Single(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == bowlId);
+                Assert.That(SComp<SolutionComponent>(bowl).Solution.GetTotalPrototypeQuantity(liquid).Int(), Is.EqualTo(liquid == "Water" ? 200 : 180));
                 if (level == "vault")
                 {
+                    var chemistry = SEntMan.System<SharedSolutionContainerSystem>();
+                    Assert.That(chemistry.TryGetSolution(bowl, "drainBuffer", out _, out var waste));
+                    Assert.That(waste!.MaxVolume.Int(), Is.EqualTo(500));
+                    var sink = SEntMan.System<EntityLookupSystem>()
+                        .GetEntitiesInRange(new EntityCoordinates(grid.Owner, 8.5f, 66.5f), 0.2f)
+                        .Single(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == "SinkWide");
+                    Assert.That(SComp<SolutionComponent>(sink).Solution.Volume.Int(), Is.EqualTo(480));
+                    Assert.That(chemistry.TryGetSolution(sink, "drainBuffer", out _, out var sinkDrain));
+                    Assert.That(sinkDrain!.MaxVolume.Int(), Is.EqualTo(120));
                     var deposit = maps.GetAnchoredEntities(grid, new Vector2i(-14, 57))
                         .Single(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == "N14RockGreyMiningRich");
                     Assert.That(SComp<OreVeinComponent>(deposit).CurrentOre?.Id, Is.EqualTo("N14OreCopper"));
                 }
                 if (level == "surface")
                 {
+                    var shelf = maps.GetAnchoredEntities(grid, new Vector2i(-159, -194))
+                        .Single(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == "N14ShelfWood1");
+                    var stock = SComp<StorageComponent>(shelf).StoredItems.Keys;
+                    Assert.That(stock.Count, Is.EqualTo(5));
+                    Assert.That(stock.Count(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == "MedkitCombat"), Is.EqualTo(2));
+                    Assert.That(stock.Count(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == "RollerBedSpawnFolded"
+                        && SComp<FoldableComponent>(e).IsFolded), Is.EqualTo(3));
                     var roof = SComp<RoofComponent>(grid);
                     var shelter = SComp<WeatherShelterComponent>(grid);
                     Assert.That(roof.Data.Values.Sum(bits => System.Numerics.BitOperations.PopCount(bits)), Is.EqualTo(86401));

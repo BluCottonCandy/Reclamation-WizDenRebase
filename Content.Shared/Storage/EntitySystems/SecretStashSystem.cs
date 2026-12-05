@@ -72,7 +72,7 @@ public sealed partial class SecretStashSystem : EntitySystem
 
     private void OnInteractUsing(Entity<SecretStashComponent> entity, ref InteractUsingEvent args)
     {
-        if (args.Handled || !IsStashOpen(entity))
+        if (args.Handled || !IsStashOpen(entity) || _whitelistSystem.IsWhitelistPass(entity.Comp.Blacklist, args.Used))
             return;
 
         args.Handled = TryStashItem(entity, args.User, args.Used);

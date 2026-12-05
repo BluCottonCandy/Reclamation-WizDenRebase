@@ -2,7 +2,7 @@
 meta:
   format: 7
   category: Map
-  entityCount: 17722
+  entityCount: 17906
 maps:
 - 1
 grids:
@@ -119342,4 +119342,1742 @@ entities:
     - type: Transform
       parent: 2
       pos: 90.5,51.5
+- proto: N14JunkShower
+  entities:
+  - uid: 25553
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -209.5,-5.5
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+- proto: N14JunkSink
+  entities:
+  - uid: 25554
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 65.5,-29.5
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+  - uid: 25555
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -150.5,-45.5
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+- proto: WendoverSinkDrain100
+  entities:
+  - uid: 27088
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27087
+    - type: ContainedSolution
+      container: 27087
+- proto: N14Sink
+  entities:
+  - uid: 27087
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -81.5,70.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27088
+- proto: WendoverSinkDrain200
+  entities:
+  - uid: 27091
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27090
+    - type: ContainedSolution
+      container: 27090
+  - uid: 27094
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27093
+    - type: ContainedSolution
+      container: 27093
+  - uid: 27097
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27096
+    - type: ContainedSolution
+      container: 27096
+  - uid: 27100
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27099
+    - type: ContainedSolution
+      container: 27099
+  - uid: 27103
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27102
+    - type: ContainedSolution
+      container: 27102
+  - uid: 27106
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27105
+    - type: ContainedSolution
+      container: 27105
+  - uid: 27109
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27108
+    - type: ContainedSolution
+      container: 27108
+  - uid: 27112
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27111
+    - type: ContainedSolution
+      container: 27111
+  - uid: 27115
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27114
+    - type: ContainedSolution
+      container: 27114
+  - uid: 27118
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27117
+    - type: ContainedSolution
+      container: 27117
+  - uid: 27121
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27120
+    - type: ContainedSolution
+      container: 27120
+  - uid: 27124
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27123
+    - type: ContainedSolution
+      container: 27123
+  - uid: 27127
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27126
+    - type: ContainedSolution
+      container: 27126
+  - uid: 27130
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27129
+    - type: ContainedSolution
+      container: 27129
+  - uid: 27133
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27132
+    - type: ContainedSolution
+      container: 27132
+  - uid: 27136
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27135
+    - type: ContainedSolution
+      container: 27135
+  - uid: 27139
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27138
+    - type: ContainedSolution
+      container: 27138
+  - uid: 27142
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27141
+    - type: ContainedSolution
+      container: 27141
+  - uid: 27145
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27144
+    - type: ContainedSolution
+      container: 27144
+  - uid: 27148
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27147
+    - type: ContainedSolution
+      container: 27147
+  - uid: 27151
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27150
+    - type: ContainedSolution
+      container: 27150
+  - uid: 27154
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27153
+    - type: ContainedSolution
+      container: 27153
+- proto: N14SinkFilledWater
+  entities:
+  - uid: 27090
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -4.5,7.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27091
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27093
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -4.5,11.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27094
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27096
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -0.5,7.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27097
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27099
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -4.5,13.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27100
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27102
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -4.5,9.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27103
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27105
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -33.5,10.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27106
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27108
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -110.5,-14.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27109
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27111
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 70.5,5.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27112
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27114
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 29.5,30.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27115
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27117
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -123.5,-36.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27118
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27120
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -165.5,-93.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27121
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27123
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -165.5,-91.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27124
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27126
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -165.5,-81.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27127
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27129
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -165.5,-83.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27130
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27132
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -154.5,-83.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27133
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27135
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -138.5,-74.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27136
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27138
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -128.5,-74.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27139
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27141
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -127.5,-70.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27142
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27144
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -154.5,-67.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27145
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27147
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -114.5,-13.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27148
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: N14SinkFilledWaterDirty
+  entities:
+  - uid: 27150
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -118.5,-27.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27151
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27153
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -116.5,-38.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27154
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: SolutionDrainNormal
+  entities:
+  - uid: 46914
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46913
+    - type: ContainedSolution
+      container: 46913
+  - uid: 46917
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46916
+    - type: ContainedSolution
+      container: 46916
+  - uid: 46920
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46919
+    - type: ContainedSolution
+      container: 46919
+  - uid: 46923
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46922
+    - type: ContainedSolution
+      container: 46922
+  - uid: 46926
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46925
+    - type: ContainedSolution
+      container: 46925
+  - uid: 46929
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46928
+    - type: ContainedSolution
+      container: 46928
+  - uid: 46932
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46931
+    - type: ContainedSolution
+      container: 46931
+  - uid: 46935
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46934
+    - type: ContainedSolution
+      container: 46934
+  - uid: 46938
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46937
+    - type: ContainedSolution
+      container: 46937
+  - uid: 46941
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46940
+    - type: ContainedSolution
+      container: 46940
+  - uid: 46944
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46943
+    - type: ContainedSolution
+      container: 46943
+  - uid: 46947
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46946
+    - type: ContainedSolution
+      container: 46946
+  - uid: 46950
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46949
+    - type: ContainedSolution
+      container: 46949
+  - uid: 46953
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46952
+    - type: ContainedSolution
+      container: 46952
+- proto: Sink
+  entities:
+  - uid: 46913
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 93.5,32.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46914
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: SinkEmpty
+  entities:
+  - uid: 46916
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 95.5,3.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46917
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: Water
+          Quantity: 480
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46919
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 95.5,1.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46920
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: Water
+          Quantity: 480
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: SinkStemlessWater
+  entities:
+  - uid: 46922
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 90.754135,17.44147
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46923
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46925
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -36.5,24.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46926
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46928
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 82.5,25.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46929
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46931
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 91.5,24.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46932
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46934
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 90.5,24.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46935
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: SinkWide
+  entities:
+  - uid: 46937
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 8.5,66.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46938
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46940
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -114.5,-11.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46941
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46943
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 33.5,32.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46944
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46946
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 36.5,7.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46947
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46949
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 93.5,39.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46950
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46952
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 92.5,39.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46953
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: WendoverToiletDrain
+  entities:
+  - uid: 27818
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27817
+    - type: ContainedSolution
+      container: 27817
+  - uid: 27821
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27820
+    - type: ContainedSolution
+      container: 27820
+  - uid: 27823
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27822
+    - type: ContainedSolution
+      container: 27822
+  - uid: 27825
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27824
+    - type: ContainedSolution
+      container: 27824
+  - uid: 27827
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27826
+    - type: ContainedSolution
+      container: 27826
+  - uid: 27829
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27828
+    - type: ContainedSolution
+      container: 27828
+  - uid: 27831
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27830
+    - type: ContainedSolution
+      container: 27830
+  - uid: 27833
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27832
+    - type: ContainedSolution
+      container: 27832
+  - uid: 27835
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27834
+    - type: ContainedSolution
+      container: 27834
+  - uid: 27837
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27836
+    - type: ContainedSolution
+      container: 27836
+  - uid: 27839
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27838
+    - type: ContainedSolution
+      container: 27838
+  - uid: 27841
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27840
+    - type: ContainedSolution
+      container: 27840
+  - uid: 27843
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27842
+    - type: ContainedSolution
+      container: 27842
+  - uid: 27845
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27844
+    - type: ContainedSolution
+      container: 27844
+- proto: N14Toilet
+  entities:
+  - uid: 27817
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -118.5,-25.5
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27818
+- proto: N14ToiletDirty
+  entities:
+  - uid: 27820
+    mapInit: true
+    components:
+    - type: MetaData
+      desc: ♪ I'm gonna have to go ♪ ♪ I'm gonna get you a pop-dop ♪
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 38.5,-48.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27821
+- proto: N14ToiletIrradiated
+  entities:
+  - uid: 27822
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -80.5,4.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27823
+  - uid: 27824
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -90.5,4.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27825
+- proto: N14ToiletWater
+  entities:
+  - uid: 27826
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,-4.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27827
+  - uid: 27828
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 68.5,4.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27829
+  - uid: 27830
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 15.5,-4.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27831
+  - uid: 27832
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -82.5,70.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27833
+  - uid: 27834
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 93.5,21.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27835
+  - uid: 27836
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 95.5,21.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27837
+  - uid: 27838
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -162.5,-93.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27839
+  - uid: 27840
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -162.5,-81.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27841
+  - uid: 27842
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -162.5,-91.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27843
+  - uid: 27844
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -162.5,-83.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27845
+- proto: Bed
+  entities:
+  - uid: 783
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 21.5,-7.5
+  - uid: 784
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 46.5,11.5
+  - uid: 785
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 44.5,24.5
+  - uid: 786
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 52.5,20.5
+  - uid: 787
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 54.5,12.5
+  - uid: 788
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 60.5,24.5
+  - uid: 789
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,12.5
+  - uid: 790
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 29.5,37.5
+  - uid: 791
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 17.5,-7.5
+- proto: MedicalBed
+  entities:
+  - uid: 15375
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 95.5,29.5
+  - uid: 15376
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 95.5,27.5
+  - uid: 15377
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 93.5,17.5
+  - uid: 15378
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -125.5,-72.5
+- proto: N14Bed
+  entities:
+  - uid: 16839
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -209.5,-10.5
+  - uid: 16840
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -215.5,-19.5
+  - uid: 16841
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -209.5,-22.5
+  - uid: 16842
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -111.5,-11.5
+  - uid: 16843
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -90.5,10.5
+  - uid: 16844
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -219.5,-5.5
+  - uid: 16845
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -102.5,9.5
+- proto: N14BedBunk
+  entities:
+  - uid: 16846
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -102.5,9.5
+- proto: N14BedDirty
+  entities:
+  - uid: 16847
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -215.5,-25.5
+  - uid: 16848
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -73.5,-49.5
+  - uid: 16849
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -95.5,-47.5
+  - uid: 16850
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -73.5,-51.5
+- proto: N14BedMattressDirty1
+  entities:
+  - uid: 16851
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -215.5,-28.5
+  - uid: 16852
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -90.5,0.5
+  - uid: 16853
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -89.5,-7.5
+  - uid: 16854
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -153.5,-62.5
+- proto: N14BedMattressDirty2
+  entities:
+  - uid: 16855
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -88.5,0.5
+  - uid: 16856
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -80.5,0.5
+  - uid: 16857
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -97.5,-51.5
+  - uid: 16858
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -99.5,-16.5
+  - uid: 16859
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -68.5,-35.5
+  - uid: 16860
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -78.5,-5.5
+  - uid: 16861
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -75.5,-13.5
+  - uid: 16862
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -38.514668,-44.39386
+  - uid: 16863
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -179.24075,-56.70436
+  - uid: 16864
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -141.04126,-62.193615
+  - uid: 16865
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -153.47876,-64.13246
+- proto: N14BedMattressDirty3
+  entities:
+  - uid: 16866
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -82.5,0.5
+  - uid: 16867
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -79.25287,-27.837639
+  - uid: 16868
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -49.52037,-32.377346
+  - uid: 16869
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -147.2494,-63.039234
+- proto: N14BedMattressDirty4
+  entities:
+  - uid: 16870
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -49.5053,-30.975796
+  - uid: 16871
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -196.49245,-14.455017
+  - uid: 16872
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -176.45122,-57.38253
+  - uid: 16873
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -122.46814,-44.315865
+  - uid: 16874
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -147.3119,-64.35264
+  - uid: 16875
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -141.2479,-64.14037
+- proto: N14BedMattressDirty5
+  entities:
+  - uid: 16876
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -77.417206,-25.298733
+  - uid: 16877
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -147.36768,-65.65183
+- proto: N14Bedroll
+  entities:
+  - uid: 16878
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.8497887,3.6374538
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: N14BedWood
+  entities:
+  - uid: 16879
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -97.5,-43.5
+  - uid: 16880
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -73.5,-43.5
+  - uid: 16881
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -52.5,-22.5
+  - uid: 16882
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -103.5,5.5
+  - uid: 16883
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -93.5,49.5
+  - uid: 16884
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -86.5,-42.5
+  - uid: 16885
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -110.5,-29.5
+  - uid: 16886
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -140.5,-96.5
+  - uid: 16887
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -158.5,-92.5
+  - uid: 16888
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -154.5,-92.5
+  - uid: 16889
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -150.5,-92.5
+  - uid: 16890
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -146.5,-92.5
+  - uid: 16891
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -137.5,-77.5
+  - uid: 16892
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -134.5,-77.5
+  - uid: 16893
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -137.5,-75.5
+  - uid: 16894
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -134.5,-75.5
+  - uid: 16895
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -131.5,-75.5
+  - uid: 16896
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -131.5,-77.5
+- proto: N14BedWoodBunk
+  entities:
+  - uid: 16897
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -103.5,5.5
+  - uid: 16898
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -158.5,-92.5
+  - uid: 16899
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -154.5,-92.5
+  - uid: 16900
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -150.5,-92.5
+  - uid: 16901
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -146.5,-92.5
+- proto: N14JunkBed1
+  entities:
+  - uid: 25393
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 67.5,-38.5
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+- proto: N14JunkBed2
+  entities:
+  - uid: 25394
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -211.5,-10.5
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+- proto: RollerBed
+  entities:
+  - uid: 46726
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -153.49548,-65.58864
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
 ...

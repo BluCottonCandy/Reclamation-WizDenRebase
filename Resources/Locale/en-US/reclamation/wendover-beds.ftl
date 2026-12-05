@@ -1,0 +1,12 @@
+reclamation-construction-n14bed-name = metal bed
+reclamation-construction-n14bed-description = This is used to lie in, sleep in or strap on. Resting here provides extremely slow healing.
+reclamation-construction-n14bedwood-name = wooden bed
+reclamation-construction-n14bedwood-description = This is used to lie in, sleep in or strap on. Resting here provides extremely slow healing.
+reclamation-construction-n14bedwoodbunk-name = wooden bunk bed
+reclamation-construction-n14bedwoodbunk-description = This is used to lie in, sleep in or strap on. The top bunk is a little less comfortable, but you get a better view of the world.
+reclamation-construction-n14bedroll-name = bedroll
+reclamation-construction-n14bedroll-description = A bedroll for sleeping on the road. Not very comfy.
+reclamation-construction-n14bedmattress0-name = mattress
+reclamation-construction-n14bedmattress0-description = A basic cloth mattress for bedding down.
+reclamation-construction-n14shelfwood1-name = basic wooden shelf
+reclamation-construction-n14shelfwood1-description = A dusty old shelf.
