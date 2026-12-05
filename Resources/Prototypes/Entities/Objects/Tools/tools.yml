@@ -498,6 +498,12 @@
   - type: StaticPrice
     price: 25
   - type: Shovel
+  - type: Tool
+    qualities: [Digging]
+    useSound:
+      path: /Audio/Items/shovel_dig.ogg
+  - type: ToolTileCompatible
+    delay: 2
 
 - type: entity
   parent: BaseItem

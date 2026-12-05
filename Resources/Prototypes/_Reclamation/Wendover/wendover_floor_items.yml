@@ -1,0 +1,389 @@
+- type: entity
+  name: bedrock tile
+  parent: FloorTileItemBase
+  id: FloorTileItemBedrock
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Tiles/tiles.rsi
+    state: bedrock
+  - type: Item
+    heldPrefix: bedrock
+    sprite: Nyanotrasen/Objects/Tiles/tiles.rsi
+  - type: FloorTile
+    outputs:
+    - FloorBedrock
+  - type: Stack
+    stackType: FloorTileBedrock
+
+- type: entity
+  name: metal floor blue
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalBlue
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalBlue
+  - type: Stack
+    stackType: FloorTileMetalBlue
+  - type: Construction
+    graph: N14FloorTileMetalBlue
+    node: metaltileblue
+
+- type: entity
+  name: metal floor blue solid
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalBlueSolid
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalBlueSolid
+  - type: Stack
+    stackType: FloorTileMetalBlueSolid
+
+- type: entity
+  name: metal floor freezer
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalFreezer
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalFreezer
+  - type: Stack
+    stackType: FloorTileMetalFreezer
+
+- type: entity
+  name: metal floor grey
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalGrey
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalGrey
+  - type: Stack
+    stackType: FloorTileMetalGrey
+
+- type: entity
+  name: metal floor grey dark
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalGreyDark
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalGreyDark
+  - type: Stack
+    stackType: FloorTileMetalGreyDark
+
+- type: entity
+  name: metal floor grey dark solid
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalGreyDarkSolid
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalGreyDarkSolid
+  - type: Stack
+    stackType: FloorTileMetalGreyDarkSolid
+
+- type: entity
+  name: metal floor grey solid
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalGreySolid
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalGreySolid
+  - type: Stack
+    stackType: FloorTileMetalGreySolid
+
+- type: entity
+  name: metal floor purple solid
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalPurpleSolid
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalPurpleSolid
+  - type: Stack
+    stackType: FloorTileMetalPurpleSolid
+
+- type: entity
+  name: metal floor red
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalRed
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalRed
+  - type: Stack
+    stackType: FloorTileMetalRed
+  - type: Construction
+    graph: N14FloorTileMetalRed
+    node: metaltilered
+
+- type: entity
+  name: metal floor red solid
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalRedSolid
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalRedSolid
+  - type: Stack
+    stackType: FloorTileMetalRedSolid
+
+- type: entity
+  name: metal solid floor
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalSolid
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - FloorWasteland
+    - FloorMS13MetalSolid
+  - type: Stack
+    stackType: FloorTileMetalSolid
+
+- type: entity
+  name: metal floor teal solid
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalTealSolid
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalTealSolid
+  - type: Stack
+    stackType: FloorTileMetalTealSolid
+
+- type: entity
+  name: metal floor white
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalWhite
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalWhite
+  - type: Stack
+    stackType: FloorTileMetalWhite
+
+- type: entity
+  name: metal floor white solid
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalWhiteSolid
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalWhiteSolid
+  - type: Stack
+    stackType: FloorTileMetalWhiteSolid
+
+- type: entity
+  name: metal floor yellow
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalYellow
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalYellow
+  - type: Stack
+    stackType: FloorTileMetalYellow
+
+- type: entity
+  name: metal floor yellow solid
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalYellowSolid
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorMetalYellowSolid
+  - type: Stack
+    stackType: FloorTileMetalYellowSolid
+
+- type: entity
+  name: house wood floor
+  parent: FloorTileItemBase
+  id: FloorTileItemWoodHouse
+  components:
+  - type: Sprite
+    state: wood
+  - type: Item
+    heldPrefix: wood
+  - type: FloorTile
+    outputs:
+    - FloorWasteland
+    - FloorWoodHouse
+  - type: Stack
+    stackType: FloorTileWoodHouse
+  - type: Construction
+    graph: N14FloorTileWoodHouse
+    node: woodtilehouse
+
+- type: entity
+  name: maple floor
+  parent: FloorTileItemBase
+  id: FloorTileItemWoodMaple
+  components:
+  - type: Sprite
+    state: wood
+  - type: Item
+    heldPrefix: wood
+  - type: FloorTile
+    outputs:
+    - FloorWasteland
+    - FloorWoodMaple
+  - type: Stack
+    stackType: FloorTileWoodMaple
+  - type: Construction
+    graph: N14FloorTileWoodMaple
+    node: woodtilemaple
+
+- type: entity
+  name: oak wood floor
+  parent: FloorTileItemBase
+  id: FloorTileItemWoodOak
+  components:
+  - type: Sprite
+    state: wood
+  - type: Item
+    heldPrefix: wood
+  - type: FloorTile
+    outputs:
+    - FloorWasteland
+    - FloorWoodOak
+  - type: Stack
+    stackType: FloorTileWoodOak
+  - type: Construction
+    graph: N14FloorTileWoodOak
+    node: woodtileoak
+
+- type: entity
+  name: wood common
+  parent: FloorTileItemBase
+  id: FloorTilesItemMS13WoodCommon
+  components:
+  - type: Sprite
+    state: wood
+  - type: Item
+    heldPrefix: wood
+  - type: FloorTile
+    outputs:
+    - FloorMS13WoodCommon
+  - type: Stack
+    stackType: FloorTilesItemMS13WoodCommon
+  - type: Construction
+    graph: N14TilesWood
+    node: WoodCommon
+
+- type: entity
+  name: wood fancy
+  parent: FloorTileItemBase
+  id: FloorTilesItemMS13WoodFancy
+  components:
+  - type: Sprite
+    state: wood
+  - type: Item
+    heldPrefix: wood
+  - type: FloorTile
+    outputs:
+    - FloorMS13WoodFancy
+  - type: Stack
+    stackType: FloorTilesItemMS13WoodFancy
+  - type: Construction
+    graph: N14TilesWood
+    node: WoodFancy
+
+- type: entity
+  name: wood mosaic
+  parent: FloorTileItemBase
+  id: FloorTilesItemMS13WoodMosaic
+  components:
+  - type: Sprite
+    state: wood
+  - type: Item
+    heldPrefix: wood
+  - type: FloorTile
+    outputs:
+    - FloorMS13WoodMosaic
+  - type: Stack
+    stackType: FloorTilesItemMS13WoodMosaic
+  - type: Construction
+    graph: N14TilesWood
+    node: WoodMosaic

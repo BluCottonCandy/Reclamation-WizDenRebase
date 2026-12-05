@@ -1,0 +1,1191 @@
+- type: tile
+  id: WendoverFloorAsphalt
+  parent: WendoverTerrain
+  name: tiles-asphalt
+  sprite: /Textures/Tiles/Planet/Concrete/asphalt.png
+  variants: 10
+  placementVariants: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverFloorDirt
+  isSubfloor: false
+  acceptsFlooring: true
+  footstepSounds:
+    collection: FootstepTile
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorAsteroidIronsand
+  parent: WendoverTerrain
+  name: tiles-asteroid-ironsand
+  sprite: /Textures/Tiles/Asteroid/ironsand.png
+  variants: 15
+  placementVariants: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorAsteroidIronsandUnvariantized
+  parent: WendoverTerrain
+  name: tiles-asteroid-ironsand
+  sprite: /Textures/Tiles/Asteroid/ironsand0.png
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorAsteroidSand
+  parent: WendoverTerrain
+  name: tiles-asteroid-sand
+  sprite: /Textures/_Reclamation/Wendover/Tiles/Asteroid/asteroid.png
+  variants: 13
+  placementVariants: [0.8, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0116,
+    0.0116]
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorAsteroidSandUnvariantized
+  parent: WendoverTerrain
+  name: tiles-asteroid-sand
+  sprite: /Textures/Tiles/Asteroid/asteroid0.png
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorAstroGrass
+  parent: WendoverTerrain
+  name: tiles-astro-grass
+  sprite: /Textures/Tiles/Planet/Grass/grass.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  edgeSpritePriority: 1
+  edgeSprites:
+    SouthEast: /Textures/Tiles/Planet/Grass/single_edge.png
+    NorthEast: /Textures/Tiles/Planet/Grass/single_edge.png
+    NorthWest: /Textures/Tiles/Planet/Grass/single_edge.png
+    SouthWest: /Textures/Tiles/Planet/Grass/single_edge.png
+    South: /Textures/Tiles/Planet/Grass/double_edge.png
+    East: /Textures/Tiles/Planet/Grass/double_edge.png
+    North: /Textures/Tiles/Planet/Grass/double_edge.png
+    West: /Textures/Tiles/Planet/Grass/double_edge.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Cutting
+  footstepSounds:
+    collection: FootstepGrass
+  itemDrop: WendoverFloorTileItemAstroGrass
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorBasalt
+  parent: WendoverTerrain
+  name: tiles-basalt-floor
+  sprite: /Textures/Tiles/Planet/basalt.png
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorBlue
+  parent: WendoverTerrain
+  name: tiles-blue-tile
+  sprite: /Textures/_Reclamation/Wendover/Tiles/blue.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemBlue
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorBlueCircuit
+  parent: WendoverTerrain
+  name: tiles-blue-circuit-floor
+  sprite: /Textures/Tiles/blue_circuit.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: WendoverFloorTileItemBCircuit
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorCave
+  parent: WendoverTerrain
+  name: tiles-cave
+  sprite: /Textures/Tiles/cave.png
+  variants: 7
+  placementVariants: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  weather: true
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorCaveDrought
+  parent: WendoverTerrain
+  name: tiles-cave-drought
+  sprite: /Textures/Tiles/cavedrought.png
+  variants: 8
+  placementVariants: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorConcreteSmooth
+  parent: WendoverTerrain
+  name: tiles-concrete-smooth
+  sprite: /Textures/Tiles/Planet/Concrete/concrete_smooth.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemConcrete
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorDark
+  parent: WendoverTerrain
+  name: tiles-dark-floor
+  sprite: /Textures/Tiles/dark.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemDark
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorDarkDiagonal
+  parent: WendoverTerrain
+  name: tiles-dark-floor-diagonal
+  sprite: /Textures/Tiles/dark_diagonal.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemDark
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorDarkHerringbone
+  parent: WendoverTerrain
+  name: tiles-dark-floor-herringbone
+  sprite: /Textures/Tiles/dark_herringbone.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemDark
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorDarkMono
+  parent: WendoverTerrain
+  name: tiles-dark-floor-mono
+  sprite: /Textures/Tiles/dark_mono.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemDark
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorDarkOffset
+  parent: WendoverTerrain
+  name: tiles-dark-floor-offset
+  sprite: /Textures/Tiles/dark_offset.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemDark
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorDarkPavement
+  parent: WendoverTerrain
+  name: tiles-dark-floor-pavement
+  sprite: /Textures/Tiles/dark_pavement.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemDark
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorDarkPavementVertical
+  parent: WendoverTerrain
+  name: tiles-dark-floor-pavement-vertical
+  sprite: /Textures/Tiles/dark_pavement_vertical.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemDark
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorDarkPlastic
+  parent: WendoverTerrain
+  name: tiles-plastic-dark-floor
+  sprite: /Textures/Tiles/dark_plastic.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemDark
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorDesert
+  parent: WendoverTerrain
+  name: tiles-desert-floor
+  sprite: /Textures/Tiles/Planet/Desert/desert.png
+  variants: 6
+  placementVariants: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorDirt
+  parent: WendoverTerrain
+  name: tiles-dirt-floor
+  sprite: /Textures/Tiles/dirt.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  itemDrop: FloorTileItemDirt
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+  deconstructTools:
+  - Digging
+
+- type: tile
+  id: WendoverFloorElevatorShaft
+  parent: WendoverTerrain
+  name: tiles-elevator-shaft
+  sprite: /Textures/Tiles/elevator_shaft.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: FloorTileItemElevatorShaft
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorFreezer
+  parent: WendoverTerrain
+  name: tiles-freezer
+  sprite: /Textures/_Reclamation/Wendover/Tiles/freezer.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: WendoverFloorTileItemFreezer
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorGold
+  parent: WendoverTerrain
+  name: tiles-gold-tile
+  sprite: /Textures/_Reclamation/Wendover/Tiles/gold.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemGold
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorGrass
+  parent: WendoverTerrain
+  name: tiles-planet-grass-floor
+  sprite: /Textures/Tiles/grass.png
+  baseTurf: WendoverFloorDirt
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepGrass
+  itemDrop: WendoverFloorTileItemGrass
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+  deconstructTools:
+  - Digging
+
+- type: tile
+  id: WendoverFloorGrassJungle
+  parent: WendoverTerrain
+  name: tiles-jungle-grass-floor
+  sprite: /Textures/Tiles/grassjungle.png
+  baseTurf: WendoverFloorDirt
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepGrass
+  itemDrop: WendoverFloorTileItemGrassJungle
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+  deconstructTools:
+  - Digging
+
+- type: tile
+  id: WendoverFloorGrayConcrete
+  parent: WendoverTerrain
+  name: tiles-gray-concrete-tile
+  sprite: /Textures/Tiles/Planet/Concrete/grayconcrete.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemGrayConcrete
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorGrayConcreteMono
+  parent: WendoverTerrain
+  name: tiles-gray-concrete-slab
+  sprite: /Textures/Tiles/Planet/Concrete/grayconcrete_mono.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemGrayConcrete
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorGrayConcreteSmooth
+  parent: WendoverTerrain
+  name: tiles-gray-concrete-smooth
+  sprite: /Textures/Tiles/Planet/Concrete/grayconcrete_smooth.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemGrayConcrete
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorGreenCircuit
+  parent: WendoverTerrain
+  name: tiles-green-circuit-floor
+  sprite: /Textures/Tiles/green_circuit.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: WendoverFloorTileItemGCircuit
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorGym
+  parent: WendoverTerrain
+  name: tiles-gym-floor
+  sprite: /Textures/Tiles/gym.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.25
+  itemDrop: WendoverFloorTileItemGym
+  heatCapacity: 10000
+
+- type: tile
+  id: WendoverFloorIce
+  parent: WendoverTerrain
+  name: tiles-ice
+  sprite: /Textures/Tiles/Planet/Snow/ice.png
+  isSubfloor: true
+  acceptsFlooring: true
+  friction: 0.05
+  heatCapacity: 10000
+  weather: true
+  mobFriction: 0.5
+  mobFrictionNoInput: 0.05
+  mobAcceleration: 2
+  indestructible: true
+
+- type: tile
+  id: WendoverFloorKitchen
+  parent: WendoverTerrain
+  name: tiles-kitchen-floor
+  sprite: /Textures/Tiles/kitchen.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemKitchen
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorLaundry
+  parent: WendoverTerrain
+  name: tiles-laundry-floor
+  sprite: /Textures/Tiles/laundry.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemLaundry
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorLino
+  parent: WendoverTerrain
+  name: tiles-linoleum-floor
+  sprite: /Textures/_Reclamation/Wendover/Tiles/lino.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemLino
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorLowDesert
+  parent: WendoverTerrain
+  name: tiles-low-desert-floor
+  sprite: /Textures/Tiles/Planet/Desert/low_desert.png
+  variants: 6
+  placementVariants: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorMetalDiamond
+  parent: WendoverTerrain
+  name: tiles-diamond-plate-floor
+  sprite: /Textures/_Reclamation/Wendover/Tiles/metaldiamond.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: WendoverFloorTileItemMetalDiamond
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorMiningDark
+  parent: WendoverTerrain
+  name: tiles-mining-dark-tile
+  sprite: /Textures/Tiles/mining_floor_dark.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemMiningDark
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorMowedAstroGrass
+  name: tiles-mowed-astro-grass
+  parent: WendoverFloorGrass
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Cutting
+  itemDrop: WendoverFloorTileItemMowedAstroGrass
+
+- type: tile
+  id: WendoverFloorOldConcrete
+  parent: WendoverTerrain
+  name: tiles-old-concrete-tile
+  sprite: /Textures/Tiles/Planet/Concrete/oldconcrete.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemOldConcrete
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorOldConcreteMono
+  parent: WendoverTerrain
+  name: tiles-old-concrete-slab
+  sprite: /Textures/Tiles/Planet/Concrete/oldconcrete_mono.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemOldConcrete
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorOldConcreteSmooth
+  parent: WendoverTerrain
+  name: tiles-old-concrete-smooth
+  sprite: /Textures/Tiles/Planet/Concrete/oldconcrete_smooth.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemOldConcrete
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorPlanetDirt
+  parent: WendoverTerrain
+  name: tiles-dirt-floor
+  sprite: /Textures/Tiles/Planet/dirt.rsi/dirt.png
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorRGlass
+  parent: WendoverTerrain
+  name: tiles-reinforced-glass-floor
+  sprite: /Textures/Tiles/rglass.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: SheetRGlass1
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorReinforced
+  parent: WendoverTerrain
+  name: tiles-reinforced-floor
+  sprite: /Textures/_Reclamation/Wendover/Tiles/reinforced.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: FloorTileItemReinforced
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorReinforcedHardened
+  parent: WendoverTerrain
+  name: tiles-super-reinforced-floor
+  sprite: /Textures/_Reclamation/Wendover/Tiles/super_reinforced.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: FloorTileItemReinforced
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorShuttleOrange
+  parent: WendoverTerrain
+  name: tiles-orange-shuttle-floor
+  sprite: /Textures/Tiles/shuttleorange.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: WendoverFloorTileItemShuttleOrange
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorShuttleRed
+  parent: WendoverTerrain
+  name: tiles-red-shuttle-floor
+  sprite: /Textures/Tiles/shuttlered.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: WendoverFloorTileItemShuttleRed
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorSnow
+  parent: WendoverTerrain
+  name: tiles-snow
+  sprite: /Textures/Tiles/Planet/Snow/snow.png
+  variants: 13
+  placementVariants: [0.8, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0166, 0.0116,
+    0.0116]
+  edgeSpritePriority: 2
+  edgeSprites:
+    South: /Textures/Tiles/Planet/Snow/snow_double_edge_south.png
+    East: /Textures/Tiles/Planet/Snow/snow_double_edge_east.png
+    North: /Textures/Tiles/Planet/Snow/snow_double_edge_north.png
+    West: /Textures/Tiles/Planet/Snow/snow_double_edge_west.png
+  isSubfloor: true
+  acceptsFlooring: true
+  itemDrop: WendoverFloorTileItemSnow
+  footstepSounds:
+    collection: FootstepSnow
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+  friction: 0.2
+  deconstructTools:
+  - Digging
+
+- type: tile
+  id: WendoverFloorSnowDug
+  parent: WendoverTerrain
+  name: tiles-snow-dug
+  sprite: /Textures/Tiles/Planet/Snow/snow_dug.png
+  edgeSpritePriority: 1
+  edgeSprites:
+    South: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_south.png
+    East: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_east.png
+    North: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_north.png
+    West: /Textures/Tiles/Planet/Snow/snow_dug_double_edge_west.png
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: FootstepSnow
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorSteel
+  parent: WendoverTerrain
+  name: tiles-steel-floor
+  sprite: /Textures/Tiles/steel.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: WendoverFloorTileItemSteel
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorSteelCheckerLight
+  parent: WendoverTerrain
+  name: tiles-steel-floor-checker-light
+  sprite: /Textures/Tiles/cafeteria.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: WendoverFloorTileItemSteelCheckerLight
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorSteelDiagonal
+  parent: WendoverTerrain
+  name: tiles-steel-floor-diagonal
+  sprite: /Textures/Tiles/steel_diagonal.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: WendoverFloorTileItemSteel
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorSteelDirty
+  parent: WendoverTerrain
+  name: tiles-dirty-steel-floor
+  sprite: /Textures/Tiles/steel_dirty.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepPlating
+  itemDrop: FloorTileItemDirty
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorSteelHerringbone
+  parent: WendoverTerrain
+  name: tiles-steel-floor-herringbone
+  sprite: /Textures/Tiles/steel_herringbone.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemSteel
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorSteelMono
+  parent: WendoverTerrain
+  name: tiles-steel-floor-mono
+  sprite: /Textures/Tiles/steel_mono.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemSteel
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorSteelPavement
+  parent: WendoverTerrain
+  name: tiles-steel-floor-pavement
+  sprite: /Textures/Tiles/steel_pavement.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: WendoverFloorTileItemSteel
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorSteelPavementVertical
+  parent: WendoverTerrain
+  name: tiles-steel-floor-pavement-vertical
+  sprite: /Textures/Tiles/steel_pavement_vertical.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemSteel
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorTechMaint
+  parent: WendoverTerrain
+  name: tiles-techmaint-floor
+  sprite: /Textures/Tiles/tech_maint.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: FloorTileItemTechmaint
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorTechMaint2
+  parent: WendoverTerrain
+  name: tiles-techmaint2-floor
+  sprite: /Textures/Tiles/steel_maint.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: WendoverFloorTileItemSteelMaint
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorWhite
+  parent: WendoverTerrain
+  name: tiles-white-floor
+  sprite: /Textures/Tiles/white.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemWhite
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorWhiteDiagonal
+  parent: WendoverTerrain
+  name: tiles-white-floor-diagonal
+  sprite: /Textures/Tiles/white_diagonal.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemWhite
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorWhiteHerringbone
+  parent: WendoverTerrain
+  name: tiles-white-floor-herringbone
+  sprite: /Textures/Tiles/white_herringbone.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemWhite
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorWhiteMini
+  parent: WendoverTerrain
+  name: tiles-white-floor-mini
+  sprite: /Textures/Tiles/white_mini.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemWhite
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorWhiteMono
+  parent: WendoverTerrain
+  name: tiles-white-floor-mono
+  sprite: /Textures/Tiles/white_mono.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemWhite
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorWhiteOffset
+  parent: WendoverTerrain
+  name: tiles-white-floor-offset
+  sprite: /Textures/Tiles/white_offset.png
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemWhite
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorWhitePlastic
+  parent: WendoverTerrain
+  name: tiles-plastic-white-floor
+  sprite: /Textures/Tiles/white_plastic.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: WendoverFloorTileItemWhite
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorWood
+  parent: WendoverTerrain
+  name: tiles-wood
+  sprite: /Textures/Tiles/wood.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: WendoverFloorTileItemWood
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverFloorWoodLarge
+  parent: WendoverTerrain
+  name: tiles-wood-large
+  sprite: /Textures/Tiles/wood_large.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: WendoverFloorTileItemWoodLarge
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: WendoverPlating
+  parent: WendoverTerrain
+  name: tiles-plating
+  sprite: /Textures/_Reclamation/Wendover/Tiles/plating.png
+  baseTurf: Lattice
+  isSubfloor: true
+  deconstructTools:
+  - Axing
+  footstepSounds:
+    collection: FootstepPlating
+  friction: 0.3
+  heatCapacity: 10000
+  itemDrop: WendoverFloorTileItemSteel
+
+- type: tile
+  id: WendoverPlatingBurnt
+  parent: WendoverTerrain
+  name: tiles-plating
+  sprite: /Textures/Tiles/plating_burnt.png
+  baseTurf: Lattice
+  isSubfloor: true
+  deconstructTools:
+  - Axing
+  footstepSounds:
+    collection: FootstepPlating
+  friction: 0.3
+  heatCapacity: 10000
+  itemDrop: WendoverFloorTileItemSteel
+
+- type: tile
+  id: WendoverPlatingDamaged
+  parent: WendoverTerrain
+  name: tiles-plating
+  sprite: /Textures/Tiles/plating_damaged.png
+  variants: 3
+  placementVariants: [1.0, 1.0, 1.0]
+  baseTurf: Lattice
+  isSubfloor: true
+  deconstructTools:
+  - Axing
+  footstepSounds:
+    collection: FootstepPlating
+  friction: 0.3
+  heatCapacity: 10000
+  itemDrop: WendoverFloorTileItemSteel

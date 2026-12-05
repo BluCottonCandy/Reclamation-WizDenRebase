@@ -1,6 +1,7 @@
 # From the Reclamation wasteland tileset.
 - type: tile
   id: FloorRubble
+  parent: WendoverTerrain
   name: tiles-rubble
   sprite: /Textures/_Nuclear14/Tiles/Rubble/rubble.png
   variants: 4
@@ -21,6 +22,7 @@
   weather: true
 - type: tile
   id: FloorRubbleIndoors
+  parent: WendoverTerrain
   name: tiles-rubble-indoors
   sprite: /Textures/_Nuclear14/Tiles/Rubble/rubble.png
   variants: 4
@@ -41,6 +43,7 @@
   weather: true
 - type: tile
   id: WaterRiver
+  parent: WendoverTerrain
   name: tiles-river-water
   sprite: /Textures/_Nuclear14/Tiles/riverwater.png
   variants: 32
@@ -61,6 +64,7 @@
   indestructible: true
 - type: tile
   id: WaterDeep
+  parent: WendoverTerrain
   name: tiles-water-deep
   sprite: /Textures/_Nuclear14/Tiles/ms13/Water/water_deep.png
   friction: 0.01
@@ -75,6 +79,7 @@
   indestructible: true
 - type: tile
   id: WaterMedium
+  parent: WendoverTerrain
   name: tiles-water-medium
   sprite: /Textures/_Nuclear14/Tiles/ms13/Water/water_medium.png
   friction: 0.01
@@ -89,6 +94,7 @@
   indestructible: true
 - type: tile
   id: WaterShallow
+  parent: WendoverTerrain
   name: tiles-water-shallow
   sprite: /Textures/_Nuclear14/Tiles/ms13/Water/water_shallow.png
   friction: 0.01
@@ -103,6 +109,7 @@
   indestructible: true
 - type: tile
   id: FloorSwampland
+  parent: WendoverTerrain
   name: tiles-swampland
   sprite: /Textures/_Nuclear14/Tiles/swampland.png
   variants: 11
@@ -129,10 +136,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandBottom
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-bottom
   sprite: /Textures/_Nuclear14/Tiles/wasteswampbottom.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -142,10 +151,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandTop
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-top
   sprite: /Textures/_Nuclear14/Tiles/wasteswamptop.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -155,10 +166,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandRight
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-right
   sprite: /Textures/_Nuclear14/Tiles/wasteswampright.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -168,10 +181,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandLeft
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-left
   sprite: /Textures/_Nuclear14/Tiles/wasteswampleft.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -181,10 +196,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandTopRight
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-top-right
   sprite: /Textures/_Nuclear14/Tiles/wasteswamptopright.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -194,10 +211,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandTopLeft
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-top-left
   sprite: /Textures/_Nuclear14/Tiles/wasteswamptopleft.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -207,10 +226,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandTopRightCorner
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-top-right-corner
   sprite: /Textures/_Nuclear14/Tiles/wasteswamptoprightcorner.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -220,10 +241,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandTopLeftCorner
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-top-left-corner
   sprite: /Textures/_Nuclear14/Tiles/wasteswamptopleftcorner.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -233,10 +256,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandBottomRight
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-bottom-right
   sprite: /Textures/_Nuclear14/Tiles/wasteswampbottomright.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -246,10 +271,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandBottomLeft
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-bottom-left
   sprite: /Textures/_Nuclear14/Tiles/wasteswampbottomleft.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -259,10 +286,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandBottomRightCorner
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-bottom-right-corner
   sprite: /Textures/_Nuclear14/Tiles/wasteswampbottomrightcorner.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3
@@ -272,10 +301,12 @@
   indestructible: true
 - type: tile
   id: FloorSwamplandBottomLeftCorner
+  parent: WendoverTerrain
   name: tiles-wasteland-swamp-bottom-left-corner
   sprite: /Textures/_Nuclear14/Tiles/wasteswampbottomleftcorner.png
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3

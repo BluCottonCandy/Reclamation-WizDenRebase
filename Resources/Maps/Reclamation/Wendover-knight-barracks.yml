@@ -10,7 +10,7 @@ orphans: []
 nullspace: []
 tilemap:
   0: Space
-  10: FloorCaveDrought
+  10: WendoverFloorCaveDrought
   11: FloorMS13WoodWide
   16: FloorMS13MetalGrate
   18: FloorMS13TileConcreteSmall
@@ -21,7 +21,7 @@ tilemap:
   38: FloorMS13TileGreyLarge
   44: FloorMS13MetalIndustrial
   47: FloorMS13MetalTile
-  75: Plating
+  75: WendoverPlating
   95: FloorMS13TileBrown
 entities:
 - proto: ''

@@ -1,5 +1,6 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared.Light.Components;
 
@@ -31,6 +32,12 @@ public sealed partial class LightCycleComponent : Component
     public bool InitialOffset = true;
 
     /// <summary>
+    /// Optional colors in ascending order of phase, from 0 to 1. Maps without a palette use the usual light curve.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public LightCycleColorStop[] Palette = [];
+
+    /// <summary>
     /// Trench of the oscillation.
     /// </summary>
     [DataField, AutoNetworkedField]
@@ -53,4 +60,14 @@ public sealed partial class LightCycleComponent : Component
 
     [DataField, AutoNetworkedField]
     public Color MaxLevel = new Color(2f, 2f, 5f);
+}
+
+[DataDefinition, Serializable, NetSerializable]
+public partial struct LightCycleColorStop
+{
+    [DataField(required: true)]
+    public float Phase;
+
+    [DataField(required: true)]
+    public Color Color;
 }

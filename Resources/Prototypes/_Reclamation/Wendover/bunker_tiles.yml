@@ -1,25 +1,6 @@
 - type: tile
-  id: FloorCaveDrought
-  name: tiles-cave-drought
-  sprite: /Textures/Tiles/cavedrought.png
-  variants: 8
-  placementVariants:
-  - 1.0
-  - 1.0
-  - 1.0
-  - 1.0
-  - 1.0
-  - 1.0
-  - 1.0
-  - 1.0
-  baseTurf: Space
-  isSubfloor: true
-  footstepSounds:
-    collection: FootstepAsteroid
-  heatCapacity: 10000
-
-- type: tile
   id: FloorMS13MetalGrate
+  parent: WendoverTerrain
   name: tiles-ms13-metal-grate
   sprite: /Textures/_Nuclear14/Tiles/ms13/Steel/steel_grate.png
   variants: 8
@@ -46,6 +27,7 @@
 
 - type: tile
   id: FloorMS13MetalIndustrial
+  parent: WendoverTerrain
   name: tiles-ms13-metal-industrial
   sprite: /Textures/_Nuclear14/Tiles/ms13/Steel/steel_industrial.png
   variants: 8
@@ -72,6 +54,7 @@
 
 - type: tile
   id: FloorMS13MetalTile
+  parent: WendoverTerrain
   name: tiles-ms13-metal-tile
   sprite: /Textures/_Nuclear14/Tiles/ms13/Steel/steel_tiles.png
   variants: 8
@@ -98,6 +81,7 @@
 
 - type: tile
   id: FloorMS13TileBrown
+  parent: WendoverTerrain
   name: tiles-ms13-tile-brown
   sprite: /Textures/_Nuclear14/Tiles/ms13/Small/tilebrown.png
   variants: 8
@@ -121,6 +105,7 @@
 
 - type: tile
   id: FloorMS13TileConcreteSmall
+  parent: WendoverTerrain
   name: tiles-ms13-tile-concrete-small
   sprite: /Textures/_Nuclear14/Tiles/ms13/Concrete/tileconcretesmall.png
   variants: 3
@@ -130,6 +115,7 @@
   - 2
   baseTurf: FloorWasteland
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepConcrete
   friction: 0.3
@@ -139,6 +125,7 @@
 
 - type: tile
   id: FloorMS13TileGreyLarge
+  parent: WendoverTerrain
   name: tiles-ms13-tile-grey-large
   sprite: /Textures/_Nuclear14/Tiles/ms13/Large/tilegreylarge.png
   variants: 8
@@ -162,6 +149,7 @@
 
 - type: tile
   id: FloorMS13TileWhiteFull
+  parent: WendoverTerrain
   name: tiles-ms13-tile-white-full
   sprite: /Textures/_Nuclear14/Tiles/ms13/Full/tilewhitefull.png
   variants: 8
@@ -185,6 +173,7 @@
 
 - type: tile
   id: FloorMS13WoodWide
+  parent: WendoverTerrain
   name: tiles-ms13-wood-wide
   sprite: /Textures/_Nuclear14/Tiles/ms13/Wood/wood_wide.png
   variants: 4
@@ -207,6 +196,7 @@
 
 - type: tile
   id: FloorMS13WoodWideDamaged
+  parent: WendoverTerrain
   name: tiles-ms13-wood-wide-damaged
   sprite: /Textures/_Nuclear14/Tiles/ms13/Wood/wood_wide_damaged.png
   variants: 4
@@ -228,10 +218,12 @@
 
 - type: tile
   id: FloorMetalTunnelRusty
+  parent: WendoverTerrain
   name: tiles-metal-tunnel-rusty
   sprite: /Textures/_Nuclear14/Tiles/tunnelrusty.png
   baseTurf: FloorWasteland
   isSubfloor: true
+  acceptsFlooring: true
   deconstructTools:
   - Prying
   footstepSounds:
@@ -243,6 +235,7 @@
 
 - type: tile
   id: FloorWasteland
+  parent: WendoverTerrain
   name: tiles-wasteland
   sprite: /Textures/_Nuclear14/Tiles/wasteland.png
   variants: 4
@@ -253,6 +246,7 @@
   - 3
   baseTurf: Space
   isSubfloor: true
+  acceptsFlooring: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.3

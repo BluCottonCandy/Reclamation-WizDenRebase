@@ -43,6 +43,9 @@ public abstract class SharedLightCycleSystem : EntitySystem
     {
         if (cycle.Comp.Enabled)
         {
+            if (cycle.Comp.Palette.Length > 0)
+                return GetPaletteColor(cycle.Comp, time);
+
             var lightLevel = CalculateLightLevel(cycle.Comp, time);
             var colorLevel = CalculateColorLevel(cycle.Comp, time);
             return new Color(
@@ -53,6 +56,26 @@ public abstract class SharedLightCycleSystem : EntitySystem
         }
 
         return color;
+    }
+
+    private static Color GetPaletteColor(LightCycleComponent cycle, float time)
+    {
+        var stops = cycle.Palette;
+        var duration = (float) cycle.Duration.TotalSeconds;
+        var phase = duration > 0 ? MathF.Max(0, time) % duration / duration : 0f;
+        var previous = stops[0];
+        if (phase <= previous.Phase)
+            return previous.Color;
+
+        foreach (var next in stops.AsSpan(1))
+        {
+            if (phase <= next.Phase)
+                return Color.InterpolateBetween(previous.Color, next.Color, (phase - previous.Phase) / (next.Phase - previous.Phase));
+
+            previous = next;
+        }
+
+        return previous.Color;
     }
 
     /// <summary>

@@ -1,0 +1,1939 @@
+- type: tile
+  abstract: true
+  id: WendoverTerrain
+  independentMobMovement: true
+  friction: 0.2
+
+- type: tile
+  id: CultFloor
+  parent: WendoverTerrain
+  name: tiles-cult-floor
+  sprite: /Textures/WhiteDream/BloodCult/Tiles/cult_tile/cult.png
+  variants: 1
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemSteel
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: CultFloorConcealed
+  parent: WendoverTerrain
+  name: tiles-steel-floor
+  sprite: /Textures/WhiteDream/BloodCult/Tiles/cult_tile/concealed.png
+  variants: 3
+  placementVariants: [1.0, 1.0, 1.0]
+  baseTurf: WendoverPlating
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemSteel
+  heatCapacity: 10000
+  friction: 0.2
+
+- type: tile
+  id: FloorBedrock
+  parent: WendoverTerrain
+  name: tiles-bedrock-floor
+  sprite: /Textures/Nyanotrasen/Tiles/bedrock.png
+  variants: 4
+  placementVariants: [1.0, 1.0, 1.0, 1.0]
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  itemDrop: FloorTileItemBedrock
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: FloorDirtIndoors
+  parent: WendoverTerrain
+  name: tiles-dirt-indoors
+  sprite: /Textures/_Nuclear14/Tiles/Dirt/dirt.png
+  edgeSpritePriority: 1
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/Dirt/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/Dirt/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/Dirt/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/Dirt/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/Dirt/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/Dirt/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/Dirt/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/Dirt/double_edge_W.png
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: FloorDirtNew
+  parent: WendoverTerrain
+  name: tiles-dirt
+  sprite: /Textures/_Nuclear14/Tiles/Dirt/dirt.png
+  edgeSpritePriority: 1
+  edgeSprites:
+    SouthEast: /Textures/_Nuclear14/Tiles/Dirt/single_edge_SE.png
+    NorthEast: /Textures/_Nuclear14/Tiles/Dirt/single_edge_NE.png
+    NorthWest: /Textures/_Nuclear14/Tiles/Dirt/single_edge_NW.png
+    SouthWest: /Textures/_Nuclear14/Tiles/Dirt/single_edge_SW.png
+    South: /Textures/_Nuclear14/Tiles/Dirt/double_edge_S.png
+    East: /Textures/_Nuclear14/Tiles/Dirt/double_edge_E.png
+    North: /Textures/_Nuclear14/Tiles/Dirt/double_edge_N.png
+    West: /Textures/_Nuclear14/Tiles/Dirt/double_edge_W.png
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  heatCapacity: 10000
+  weather: true
+  friction: 0.2
+
+- type: tile
+  id: FloorMS13BrickConcrete
+  parent: WendoverTerrain
+  name: tiles-ms13-brick-concrete
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Concrete/brickconcrete.png
+  variants: 9
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcreteBroken
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: FloorMS13BrickHorizontal
+  parent: WendoverTerrain
+  name: tiles-ms13-brick-horizontal
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Brick/brickhorizontal.png
+  variants: 9
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcreteBroken
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  acceptsFlooring: true
+
+- type: tile
+  id: FloorMS13BrickVertical
+  parent: WendoverTerrain
+  name: tiles-ms13-brick-vertical
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Brick/brickvertical.png
+  variants: 9
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcreteBroken
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: FloorMS13CarpetBlue
+  parent: WendoverTerrain
+  name: tiles-ms13-carpet-blue
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Carpet/carpet_blue.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepCarpet
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13CarpetFancyBlue
+  parent: WendoverTerrain
+  name: tiles-ms13-carpet-fancy-blue
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Carpet/carpet_fancy_blue.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepCarpet
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13CarpetFancyGreen
+  parent: WendoverTerrain
+  name: tiles-ms13-carpet-fancy-green
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Carpet/carpet_fancy_green.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepCarpet
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13CarpetFancyRed
+  parent: WendoverTerrain
+  name: tiles-ms13-carpet-fancy-red
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Carpet/carpet_fancy_red.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepCarpet
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13CarpetGreen
+  parent: WendoverTerrain
+  name: tiles-ms13-carpet-green
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Carpet/carpet_green.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepCarpet
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13CarpetRed
+  parent: WendoverTerrain
+  name: tiles-ms13-carpet-red
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Carpet/carpet_red.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepCarpet
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13CarpetViolet
+  parent: WendoverTerrain
+  name: tiles-ms13-carpet-violet
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Carpet/carpet_violet.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepCarpet
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13Concrete
+  parent: WendoverTerrain
+  name: tiles-ms13-concrete
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Concrete/concrete_big.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: FloorMS13ConcreteIndustrial
+  parent: WendoverTerrain
+  name: tiles-ms13-concrete-industrial
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Concrete/concrete_industrial.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: FloorMS13ConcreteIndustrialAlt
+  parent: WendoverTerrain
+  name: tiles-ms13-concrete-industrial-alt
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Concrete/concrete_industrial_alt.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: FloorMS13ConcreteIndustrialSplit
+  parent: WendoverTerrain
+  name: tiles-ms13-concrete-industrial-split
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Concrete/concrete_industrial_split.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: FloorMS13MetalSolid
+  parent: WendoverTerrain
+  name: tiles-ms13-metal-solid
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Steel/steel_solid.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  itemDrop: FloorTileItemMetalSolid
+  footstepSounds:
+    collection: N14FootstepMetalSolid
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileBlack
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-black
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Small/tileblack.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileBlackFull
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-black-full
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Full/tileblackfull.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileBlackLarge
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-black-large
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Large/tileblacklarge.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileCafe
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-cafe
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Large/tilecafe.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileCeramic
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-ceramic
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Large/tileceramic.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileCeramicBroken
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-ceramic-broken
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Large/tileceramicbroken.png
+  variants: 7
+  placementVariants: [0, 1, 2, 3, 4, 5, 6]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileCheck
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-check
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Large/tilecheck.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileFancy
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-fancy
+  sprite: /Textures/_Nuclear14/Tiles/ms13/fancy.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileGreen
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-green
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Large/tilegreen.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileGreenFull
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-green-full
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Full/tilegreenfull.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileGrey
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-grey
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Small/tilegrey.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileGreyLong
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-grey-long
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Long/tilegreylong.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileLongBlue
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-long-blue
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Long/tilebluelong.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileNavy
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-navy
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Small/tilenavy.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileNavyFull
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-navy-full
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Full/tilenavyfull.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileNavyLarge
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-navy-large
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Large/tilenavylarge.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileOrnate
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-ornate
+  sprite: /Textures/_Nuclear14/Tiles/ms13/tileornate.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileSierra
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-sierra
+  sprite: /Textures/_Nuclear14/Tiles/ms13/sierra.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileSierraBroken
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-sierra-broken
+  sprite: /Textures/_Nuclear14/Tiles/ms13/sierrabroken.png
+  variants: 3
+  placementVariants: [0, 1, 2]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: N14FootstepConcreteBroken
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileWhiteLarge
+  parent: WendoverTerrain
+  name: tiles-ms13-tile-white-large
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Large/tilewhitelarge.png
+  variants: 8
+  placementVariants: [0, 1, 2, 3, 4, 5, 6, 7]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13WoodCommon
+  parent: WendoverTerrain
+  name: tiles-ms13-wood-common
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Wood/wood_common.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  itemDrop: FloorTilesItemMS13WoodCommon
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13WoodCommonDamaged
+  parent: WendoverTerrain
+  name: tiles-ms13-wood-common-damaged
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Wood/wood_common_damaged.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13WoodFancy
+  parent: WendoverTerrain
+  name: tiles-ms13-wood-fancy
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Wood/wood_fancy.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  itemDrop: FloorTilesItemMS13WoodFancy
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13WoodFancyDamaged
+  parent: WendoverTerrain
+  name: tiles-ms13-wood-fancy-damaged
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Wood/wood_fancy_damaged.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13WoodMosaic
+  parent: WendoverTerrain
+  name: tiles-ms13-wood-mosaic
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Wood/wood_mosaic.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  itemDrop: FloorTilesItemMS13WoodMosaic
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13WoodMosaicDamaged
+  parent: WendoverTerrain
+  name: tiles-ms13-wood-mosaic-damaged
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Wood/wood_mosaic_damaged.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalBlue
+  parent: WendoverTerrain
+  name: tiles-metal-blue
+  sprite: /Textures/_Nuclear14/Tiles/metalblue.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  itemDrop: FloorTileItemMetalBlue
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalBlueSolid
+  parent: WendoverTerrain
+  name: tiles-metal-blue-solid
+  sprite: /Textures/_Nuclear14/Tiles/metalbluesolid.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalSolid
+  friction: 0.3
+  itemDrop: FloorTileItemMetalBlueSolid
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalFreezer
+  parent: WendoverTerrain
+  name: tiles-metal-freezer
+  sprite: /Textures/_Nuclear14/Tiles/metalfreezer.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  itemDrop: FloorTileItemMetalFreezer
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalGrey
+  parent: WendoverTerrain
+  name: tiles-metal-grey
+  sprite: /Textures/_Nuclear14/Tiles/metalgrey.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  itemDrop: FloorTileItemMetalGrey
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalGreyDark
+  parent: WendoverTerrain
+  name: tiles-metal-grey-dark
+  sprite: /Textures/_Nuclear14/Tiles/metalgreydark.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  itemDrop: FloorTileItemMetalGreyDark
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalGreyDarkSolid
+  parent: WendoverTerrain
+  name: tiles-metal-grey-dark-solid
+  sprite: /Textures/_Nuclear14/Tiles/metalgreydarksolid.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalSolid
+  friction: 0.3
+  itemDrop: FloorTileItemMetalGreyDarkSolid
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalGreySolid
+  parent: WendoverTerrain
+  name: tiles-metal-grey-solid
+  sprite: /Textures/_Nuclear14/Tiles/metalgreysolid.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalSolid
+  friction: 0.3
+  itemDrop: FloorTileItemMetalGreySolid
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalPurpleSolid
+  parent: WendoverTerrain
+  name: tiles-metal-purple-solid
+  sprite: /Textures/_Nuclear14/Tiles/metalpurplesolid.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalSolid
+  friction: 0.3
+  itemDrop: FloorTileItemMetalPurpleSolid
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalRed
+  parent: WendoverTerrain
+  name: tiles-metal-red
+  sprite: /Textures/_Nuclear14/Tiles/metalred.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  itemDrop: FloorTileItemMetalRed
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalRedSolid
+  parent: WendoverTerrain
+  name: tiles-metal-red-solid
+  sprite: /Textures/_Nuclear14/Tiles/metalredsolid.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalSolid
+  friction: 0.3
+  itemDrop: FloorTileItemMetalRedSolid
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalTealSolid
+  parent: WendoverTerrain
+  name: tiles-metal-teal-solid
+  sprite: /Textures/_Nuclear14/Tiles/metaltealsolid.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalSolid
+  friction: 0.3
+  itemDrop: FloorTileItemMetalTealSolid
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalTunnel
+  parent: WendoverTerrain
+  name: tiles-metal-tunnel
+  sprite: /Textures/_Nuclear14/Tiles/tunnelintact.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: FloorMetalTunnelWasteland
+  parent: WendoverTerrain
+  name: tiles-metal-tunnel-wasteland
+  sprite: /Textures/_Nuclear14/Tiles/tunnelwasteland.png
+  variants: 11
+  placementVariants: [0, 1, 2, 3, 5, 6, 7, 8, 9, 10]
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: FloorMetalWhite
+  parent: WendoverTerrain
+  name: tiles-metal-white
+  sprite: /Textures/_Nuclear14/Tiles/metalwhite.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  itemDrop: FloorTileItemMetalWhite
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalWhiteSolid
+  parent: WendoverTerrain
+  name: tiles-metal-white-solid
+  sprite: /Textures/_Nuclear14/Tiles/metalwhitesolid.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalSolid
+  friction: 0.3
+  itemDrop: FloorTileItemMetalWhiteSolid
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalYellow
+  parent: WendoverTerrain
+  name: tiles-metal-yellow
+  sprite: /Textures/_Nuclear14/Tiles/metalyellow.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  itemDrop: FloorTileItemMetalYellow
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalYellowSolid
+  parent: WendoverTerrain
+  name: tiles-metal-yellow-solid
+  sprite: /Textures/_Nuclear14/Tiles/metalyellowsolid.png
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalSolid
+  friction: 0.3
+  itemDrop: FloorTileItemMetalYellowSolid
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorWoodBurntBroken
+  parent: WendoverTerrain
+  name: tiles-wood-burnt-broken
+  sprite: /Textures/_Nuclear14/Tiles/woodburntbroken.png
+  variants: 7
+  placementVariants: [0, 1, 2, 3, 4, 5, 6]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorWoodHouse
+  parent: WendoverTerrain
+  name: tiles-wood-house
+  sprite: /Textures/_Nuclear14/Tiles/woodhouse.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  itemDrop: FloorTileItemWoodHouse
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorWoodHouseBroken
+  parent: WendoverTerrain
+  name: tiles-wood-house-broken
+  sprite: /Textures/_Nuclear14/Tiles/woodhousebroken.png
+  variants: 2
+  placementVariants: [0, 1]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorWoodMaple
+  parent: WendoverTerrain
+  name: tiles-wood-maple
+  sprite: /Textures/_Nuclear14/Tiles/maple.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  itemDrop: FloorTileItemWoodMaple
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorWoodOak
+  parent: WendoverTerrain
+  name: tiles-wood-oak
+  sprite: /Textures/_Nuclear14/Tiles/oak.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  itemDrop: FloorTileItemWoodOak
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorWoodOakBroken
+  parent: WendoverTerrain
+  name: tiles-wood-oak-broken
+  sprite: /Textures/_Nuclear14/Tiles/oakbroken.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: ForgeFloorCaveDesert
+  parent: WendoverTerrain
+  name: tiles-forge-desert-cave-floor
+  sprite: /Textures/Corvax/Tiles/cavedesert.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: ForgeFloorGroundDesert
+  parent: WendoverTerrain
+  name: tiles-forge-desert-ground-floor
+  sprite: /Textures/Corvax/Tiles/grounddesert.png
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: ForgeFloorSwamplandBottom
+  parent: WendoverTerrain
+  name: tiles-forge-swampland-bottom-floor
+  sprite: /Textures/Corvax/Tiles/wasteswampbottom.png
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: ForgeFloorSwamplandBottomLeft
+  parent: WendoverTerrain
+  name: tiles-forge-swampland-bottom-left-floor
+  sprite: /Textures/Corvax/Tiles/wasteswampbottomleft.png
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: ForgeFloorSwamplandBottomRight
+  parent: WendoverTerrain
+  name: tiles-forge-swampland-bottom-right-floor
+  sprite: /Textures/Corvax/Tiles/wasteswampbottomright.png
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: ForgeFloorSwamplandLeft
+  parent: WendoverTerrain
+  name: tiles-forge-swampland-left-floor
+  sprite: /Textures/Corvax/Tiles/wasteswampleft.png
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: ForgeFloorSwamplandTop
+  parent: WendoverTerrain
+  name: tiles-forge-swampland-top-floor
+  sprite: /Textures/Corvax/Tiles/wasteswamptop.png
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: ForgeFloorSwamplandTopLeft
+  parent: WendoverTerrain
+  name: tiles-forge-swampland-top-left-floor
+  sprite: /Textures/Corvax/Tiles/wasteswamptopleft.png
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: ForgeFloorSwamplandTopLeftCorner
+  parent: WendoverTerrain
+  name: tiles-forge-swampland-top-left-corner-floor
+  sprite: /Textures/Corvax/Tiles/wasteswamptopleftcorner.png
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: ForgeFloorWasteland
+  parent: WendoverTerrain
+  name: tiles-forge-wasteland-floor
+  sprite: /Textures/Corvax/Tiles/wasteland.png
+  variants: 4
+  placementVariants: [0, 1, 2, 3]
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: ForgeFloorWastelandDesert
+  parent: WendoverTerrain
+  name: tiles-forge-desert-floor
+  sprite: /Textures/Corvax/Tiles/wastelanddesert.png
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: ForgeFloorWastelandDesertVariative
+  parent: WendoverTerrain
+  name: tiles-forge-dry-desert-floor
+  sprite: /Textures/Corvax/Tiles/wastelanddesertvariative.png
+  variants: 3
+  placementVariants: [0, 1, 2]
+  baseTurf: Space
+  isSubfloor: true
+  acceptsFlooring: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: N14FloorConcrete
+  parent: WendoverTerrain
+  name: tiles-concrete
+  sprite: /Textures/_Nuclear14/Tiles/concrete.png
+  variants: 6
+  placementVariants: [0, 1, 2, 3, 4, 5]
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorConcreteDark
+  parent: WendoverTerrain
+  name: tiles-concrete-dark
+  sprite: /Textures/_Nuclear14/Tiles/concretedark.png
+  variants: 6
+  placementVariants: [0, 1, 2, 3, 4, 5]
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorConcreteGreyBay
+  parent: WendoverTerrain
+  name: tiles-concrete-grey
+  sprite: /Textures/_Nuclear14/Tiles/concrete-bay.png
+  variants: 1
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorConcreteHexacreteDark
+  parent: WendoverTerrain
+  name: tiles-concrete-hexacrete-dark
+  sprite: /Textures/_Nuclear14/Tiles/hexacrete_dark.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorConcreteRoad
+  parent: WendoverTerrain
+  name: tiles-concrete-road
+  sprite: /Textures/_Nuclear14/Tiles/concreteroad.png
+  variants: 6
+  placementVariants: [0, 1, 2, 3, 4, 5]
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorConcreteTileGoon
+  parent: WendoverTerrain
+  name: tiles-concrete-tile
+  sprite: /Textures/_Nuclear14/Tiles/concrete-goon.png
+  variants: 1
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadBottom
+  parent: WendoverTerrain
+  name: tiles-road-bottom
+  sprite: /Textures/_Nuclear14/Tiles/roadbottom.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadCorner1
+  parent: WendoverTerrain
+  name: tiles-road-corner1
+  sprite: /Textures/_Nuclear14/Tiles/roadcorner1.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadCorner2
+  parent: WendoverTerrain
+  name: tiles-road-corner2
+  sprite: /Textures/_Nuclear14/Tiles/roadcorner2.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadCorner3
+  parent: WendoverTerrain
+  name: tiles-road-corner3
+  sprite: /Textures/_Nuclear14/Tiles/roadcorner3.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadCorner4
+  parent: WendoverTerrain
+  name: tiles-road-corner4
+  sprite: /Textures/_Nuclear14/Tiles/roadcorner4.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadInnerMiddle
+  parent: WendoverTerrain
+  name: tiles-road-inner-middle
+  sprite: /Textures/_Nuclear14/Tiles/roadinnermiddle.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadInnerMiddleWithTop
+  parent: WendoverTerrain
+  name: tiles-road-inner-middle-with-top
+  sprite: /Textures/_Nuclear14/Tiles/roadinnermiddlewithtop.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadInnerTurn1
+  parent: WendoverTerrain
+  name: tiles-road-inner-turn-1
+  sprite: /Textures/_Nuclear14/Tiles/roadinnerturn1.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadInnerTurn2
+  parent: WendoverTerrain
+  name: tiles-road-inner-turn-2
+  sprite: /Textures/_Nuclear14/Tiles/roadinnerturn2.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadInnerTurn3
+  parent: WendoverTerrain
+  name: tiles-road-inner-turn-3
+  sprite: /Textures/_Nuclear14/Tiles/roadinnerturn3.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadInnerTurn4
+  parent: WendoverTerrain
+  name: tiles-road-inner-turn-4
+  sprite: /Textures/_Nuclear14/Tiles/roadinnerturn4.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadLeft
+  parent: WendoverTerrain
+  name: tiles-road-left
+  sprite: /Textures/_Nuclear14/Tiles/roadleft.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterCorner1
+  parent: WendoverTerrain
+  name: tiles-road-outer-corner-1
+  sprite: /Textures/_Nuclear14/Tiles/roadoutercorner1.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterCorner2
+  parent: WendoverTerrain
+  name: tiles-road-outer-corner-2
+  sprite: /Textures/_Nuclear14/Tiles/roadoutercorner2.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterCorner3
+  parent: WendoverTerrain
+  name: tiles-road-outer-corner-3
+  sprite: /Textures/_Nuclear14/Tiles/roadoutercorner3.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterCorner4
+  parent: WendoverTerrain
+  name: tiles-road-outer-corner-4
+  sprite: /Textures/_Nuclear14/Tiles/roadoutercorner4.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterMiddlePath
+  parent: WendoverTerrain
+  name: tiles-road-outer-middle-path
+  sprite: /Textures/_Nuclear14/Tiles/roadoutermiddle.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterTurnEast
+  parent: WendoverTerrain
+  name: tiles-road-outer-turn-east
+  sprite: /Textures/_Nuclear14/Tiles/roadouterturne.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterTurnNorth
+  parent: WendoverTerrain
+  name: tiles-road-outer-turn-north
+  sprite: /Textures/_Nuclear14/Tiles/roadouterturnn.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterTurnSouth
+  parent: WendoverTerrain
+  name: tiles-road-outer-turn-south
+  sprite: /Textures/_Nuclear14/Tiles/roadouterturns.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterTurnSouthTop
+  parent: WendoverTerrain
+  name: tiles-road-outer-turn-south-top
+  sprite: /Textures/_Nuclear14/Tiles/roadouterturnstop.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterTurnWest
+  parent: WendoverTerrain
+  name: tiles-road-outer-turn-west
+  sprite: /Textures/_Nuclear14/Tiles/roadouterturnw.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadOuterTurnWestTop
+  parent: WendoverTerrain
+  name: tiles-road-outer-turn-west-top
+  sprite: /Textures/_Nuclear14/Tiles/roadouterturnwtop.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadRight
+  parent: WendoverTerrain
+  name: tiles-road-right
+  sprite: /Textures/_Nuclear14/Tiles/roadright.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadTinyCornerHorizontal1
+  parent: WendoverTerrain
+  name: tiles-road-tiny-corner-horizontal-1
+  sprite: /Textures/_Nuclear14/Tiles/roadtinycornerhorizontal1.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadTinyCornerHorizontal2
+  parent: WendoverTerrain
+  name: tiles-road-tiny-corner-horizontal-2
+  sprite: /Textures/_Nuclear14/Tiles/roadtinycornerhorizontal2.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadTinyCornerHorizontal3
+  parent: WendoverTerrain
+  name: tiles-road-tiny-corner-horizontal-3
+  sprite: /Textures/_Nuclear14/Tiles/roadtinycornerhorizontal3.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadTinyCornerVertical1
+  parent: WendoverTerrain
+  name: tiles-road-tiny-corner-vertical-1
+  sprite: /Textures/_Nuclear14/Tiles/roadtinycornervertical1.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadTinyCornerVertical2
+  parent: WendoverTerrain
+  name: tiles-road-tiny-corner-vertical-2
+  sprite: /Textures/_Nuclear14/Tiles/roadtinycornervertical2.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadTinyCornerVertical3
+  parent: WendoverTerrain
+  name: tiles-road-tiny-corner-vertical-3
+  sprite: /Textures/_Nuclear14/Tiles/roadtinycornervertical3.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadTinyCornerVertical4
+  parent: WendoverTerrain
+  name: tiles-road-tiny-corner-vertical-4
+  sprite: /Textures/_Nuclear14/Tiles/roadtinycornervertical4.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true
+
+- type: tile
+  id: N14FloorRoadTop
+  parent: WendoverTerrain
+  name: tiles-road-top
+  sprite: /Textures/_Nuclear14/Tiles/roadtop.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  acceptsFlooring: true

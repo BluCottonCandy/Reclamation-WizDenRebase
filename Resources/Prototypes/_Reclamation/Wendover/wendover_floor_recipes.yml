@@ -1,0 +1,76 @@
+- type: construction
+  id: FloorTileItemMetalBlue
+  graph: N14FloorTileMetalBlue
+  targetNode: metaltileblue
+  category: construction-category-materials
+  objectType: Item
+  name: reclamation-floor-floortileitemmetalblue-name
+  description: reclamation-floor-floortileitemmetalblue-description
+
+- type: construction
+  id: FloorTileItemMetalRed
+  graph: N14FloorTileMetalRed
+  targetNode: metaltilered
+  category: construction-category-materials
+  objectType: Item
+  name: reclamation-floor-floortileitemmetalred-name
+  description: reclamation-floor-floortileitemmetalred-description
+
+- type: construction
+  id: FloorTileItemWoodHouse
+  graph: N14FloorTileWoodHouse
+  targetNode: woodtilehouse
+  category: construction-category-materials
+  objectType: Item
+  name: reclamation-floor-floortileitemwoodhouse-name
+  description: reclamation-floor-floortileitemwoodhouse-description
+
+- type: construction
+  id: FloorTileItemWoodMaple
+  graph: N14FloorTileWoodMaple
+  targetNode: woodtilemaple
+  category: construction-category-materials
+  objectType: Item
+  name: reclamation-floor-floortileitemwoodmaple-name
+  description: reclamation-floor-floortileitemwoodmaple-description
+
+- type: construction
+  id: FloorTileItemWoodOak
+  graph: N14FloorTileWoodOak
+  targetNode: woodtileoak
+  category: construction-category-materials
+  objectType: Item
+  name: reclamation-floor-floortileitemwoodoak-name
+  description: reclamation-floor-floortileitemwoodoak-description
+
+- type: construction
+  id: FloorTilesItemMS13WoodCommon
+  graph: N14TilesWood
+  targetNode: WoodCommon
+  category: construction-category-tiles
+  objectType: Item
+  name: reclamation-floor-floortilesitemms13woodcommon-name
+
+- type: construction
+  id: FloorTilesItemMS13WoodFancy
+  graph: N14TilesWood
+  targetNode: WoodFancy
+  category: construction-category-tiles
+  objectType: Item
+  name: reclamation-floor-floortilesitemms13woodfancy-name
+
+- type: construction
+  id: FloorTilesItemMS13WoodMosaic
+  graph: N14TilesWood
+  targetNode: WoodMosaic
+  category: construction-category-tiles
+  objectType: Item
+  name: reclamation-floor-floortilesitemms13woodmosaic-name
+
+- type: construction
+  id: FloorTilesItemMS13WoodWide
+  graph: N14TilesWood
+  targetNode: WoodWide
+  category: construction-category-tiles
+  objectType: Item
+  name: reclamation-floor-floortilesitemms13woodwide-name

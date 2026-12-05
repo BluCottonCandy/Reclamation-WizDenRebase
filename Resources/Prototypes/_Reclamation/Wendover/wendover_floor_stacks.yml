@@ -1,0 +1,122 @@
+- type: stack
+  id: FloorTileBedrock
+  name: reclamation-stack-floortilebedrock
+  spawn: FloorTileItemBedrock
+  maxCount: 30
+
+- type: stack
+  id: FloorTileMetalBlue
+  name: reclamation-stack-floortilemetalblue
+  spawn: FloorTileItemMetalBlue
+  maxCount: 30
+
+- type: stack
+  id: FloorTileMetalBlueSolid
+  name: reclamation-stack-floortilemetalbluesolid
+  spawn: FloorTileItemMetalBlueSolid
+
+- type: stack
+  id: FloorTileMetalFreezer
+  name: reclamation-stack-floortilemetalfreezer
+  spawn: FloorTileItemMetalFreezer
+
+- type: stack
+  id: FloorTileMetalGrey
+  name: reclamation-stack-floortilemetalgrey
+  spawn: FloorTileItemMetalGrey
+
+- type: stack
+  id: FloorTileMetalGreyDark
+  name: reclamation-stack-floortilemetalgreydark
+  spawn: FloorTileItemMetalGreyDark
+
+- type: stack
+  id: FloorTileMetalGreyDarkSolid
+  name: reclamation-stack-floortilemetalgreydarksolid
+  spawn: FloorTileItemMetalGreyDarkSolid
+
+- type: stack
+  id: FloorTileMetalGreySolid
+  name: reclamation-stack-floortilemetalgreysolid
+  spawn: FloorTileItemMetalGreySolid
+
+- type: stack
+  id: FloorTileMetalPurpleSolid
+  name: reclamation-stack-floortilemetalpurplesolid
+  spawn: FloorTileItemMetalPurpleSolid
+
+- type: stack
+  id: FloorTileMetalRed
+  name: reclamation-stack-floortilemetalred
+  spawn: FloorTileItemMetalRed
+
+- type: stack
+  id: FloorTileMetalRedSolid
+  name: reclamation-stack-floortilemetalredsolid
+  spawn: FloorTileItemMetalRedSolid
+
+- type: stack
+  id: FloorTileMetalSolid
+  name: reclamation-stack-floortilemetalsolid
+  spawn: FloorTileItemMetalSolid
+
+- type: stack
+  id: FloorTileMetalTealSolid
+  name: reclamation-stack-floortilemetaltealsolid
+  spawn: FloorTileItemMetalTealSolid
+
+- type: stack
+  id: FloorTileMetalWhite
+  name: reclamation-stack-floortilemetalwhite
+  spawn: FloorTileItemMetalWhite
+
+- type: stack
+  id: FloorTileMetalWhiteSolid
+  name: reclamation-stack-floortilemetalwhitesolid
+  spawn: FloorTileItemMetalWhiteSolid
+
+- type: stack
+  id: FloorTileMetalYellow
+  name: reclamation-stack-floortilemetalyellow
+  spawn: FloorTileItemMetalYellow
+
+- type: stack
+  id: FloorTileMetalYellowSolid
+  name: reclamation-stack-floortilemetalyellowsolid
+  spawn: FloorTileItemMetalYellowSolid
+
+- type: stack
+  id: FloorTileWoodHouse
+  name: reclamation-stack-floortilewoodhouse
+  spawn: FloorTileItemWoodHouse
+  maxCount: 30
+
+- type: stack
+  id: FloorTileWoodMaple
+  name: reclamation-stack-floortilewoodmaple
+  spawn: FloorTileItemWoodMaple
+  maxCount: 30
+
+- type: stack
+  id: FloorTileWoodOak
+  name: reclamation-stack-floortilewoodoak
+  spawn: FloorTileItemWoodOak
+  maxCount: 30
+
+- type: stack
+  id: FloorTilesItemMS13WoodCommon
+  name: reclamation-stack-floortilesitemms13woodcommon
+  spawn: FloorTilesItemMS13WoodCommon
+  maxCount: 30
+
+- type: stack
+  id: FloorTilesItemMS13WoodFancy
+  name: reclamation-stack-floortilesitemms13woodfancy
+  spawn: FloorTilesItemMS13WoodFancy
+  maxCount: 30
+
+- type: stack
+  id: FloorTilesItemMS13WoodMosaic
+  name: reclamation-stack-floortilesitemms13woodmosaic
+  spawn: FloorTilesItemMS13WoodMosaic
+  maxCount: 30
