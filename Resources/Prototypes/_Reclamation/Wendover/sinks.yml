@@ -1,0 +1,209 @@
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14Shower
+  name: shower
+  description: Wash off that scum...wait, then there would be nothing left.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    snapCardinals: false
+    state: shower
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    anchored: true
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 80
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+      - trigger:
+          !type:DamageTrigger
+          damage: 40
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+          - !type:PlaySoundBehavior
+            sound:
+              collection: MetalBreak
+  - type: AmbientSound
+    enabled: false
+    volume: -8
+    range: 8
+    sound:
+      path: /Audio/Ambience/Objects/drain.ogg
+
+- type: entity
+  parent: SolutionDrain
+  id: WendoverSinkDrain100
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      maxVol: 100
+
+- type: entity
+  parent: SolutionDrain
+  id: WendoverSinkDrain200
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      maxVol: 200
+
+- type: entity
+  parent: N14Shower
+  id: N14Sink
+  name: sink
+  description: Waste not, want not
+  components:
+  - type: Sprite
+    state: sink
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 200
+  - type: SolutionManager
+    solutions: [WendoverSinkDrain100]
+  - type: DrainableSolution
+    solution: tank
+  - type: ReagentTank
+  - type: DumpableSolution
+    solution: drainBuffer
+
+- type: entity
+  parent: N14Sink
+  id: N14SinkFilledWater
+  suffix: filled water
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 200
+  - type: SolutionManager
+    solutions: [WendoverSinkDrain200]
+  - type: SolutionRegeneration
+    refillOnDrain: true
+    generated:
+      reagents:
+      - ReagentId: Water
+        Quantity: 1
+
+- type: entity
+  parent: N14Sink
+  id: N14SinkFilledWaterDirty
+  suffix: filled water dirty
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: WaterDirty
+        Quantity: 200
+  - type: SolutionManager
+    solutions: [WendoverSinkDrain200]
+  - type: SolutionRegeneration
+    refillOnDrain: true
+    generated:
+      reagents:
+      - ReagentId: WaterDirty
+        Quantity: 1
+
+- type: entity
+  parent: N14Sink
+  id: N14SinkFilledWaterIrradiated
+  suffix: filled water irradiated
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: WaterIrradiated
+        Quantity: 200
+  - type: SolutionManager
+    solutions: [WendoverSinkDrain200]
+  - type: SolutionRegeneration
+    refillOnDrain: true
+    generated:
+      reagents:
+      - ReagentId: WaterIrradiated
+        Quantity: 1
+
+- type: entity
+  id: N14JunkMetalBase
+  abstract: true
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Anchorable
+  - type: Pullable
+  - type: Clickable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Tag
+    tags:
+    - Metal
+
+
+- type: entity
+  parent: N14JunkMetalBase
+  id: N14JunkShower
+  name: broken shower
+  description: No showering here, it's junk.
+  components:
+  - type: Sprite
+    state: junk_shower
+    snapCardinals: false
+    noRot: true
+    drawdepth: Overdoors
+
+- type: entity
+  parent: N14JunkMetalBase
+  id: N14JunkSink
+  name: broken sink
+  description: This basin won't hold water anymore.
+  components:
+  - type: Sprite
+    state: junk_sink
+    snapCardinals: false
+    noRot: true
+    drawdepth: Overdoors

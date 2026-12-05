@@ -2,7 +2,7 @@
 meta:
   format: 7
   category: Map
-  entityCount: 12332
+  entityCount: 12632
 maps:
 - 1
 grids:
@@ -62181,3 +62181,1775 @@ entities:
     - type: Transform
       parent: 2
       pos: 43.5,43.5
+- proto: N14Shower
+  entities:
+  - uid: 9375
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 2.5,52.5
+    - type: Fixtures
+      fixtures: {}
+- proto: N14Sink
+  entities:
+  - uid: 9376
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 0.5,52.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 9454
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -8.5,52.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 9712
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -9.5,52.5
+    - type: Fixtures
+      fixtures: {}
+- proto: SinkStemlessWater
+  entities:
+  - uid: 12335
+    components:
+    - type: Transform
+      parent: 2
+      pos: -15.5,54.5
+  - uid: 12336
+    components:
+    - type: Transform
+      parent: 2
+      pos: -15.5,58.5
+  - uid: 12337
+    components:
+    - type: Transform
+      parent: 2
+      pos: -15.5,62.5
+  - uid: 12338
+    components:
+    - type: Transform
+      parent: 2
+      pos: -15.5,50.5
+  - uid: 12342
+    components:
+    - type: Transform
+      parent: 2
+      pos: -27.5,50.5
+  - uid: 12343
+    components:
+    - type: Transform
+      parent: 2
+      pos: -27.5,54.5
+  - uid: 12344
+    components:
+    - type: Transform
+      parent: 2
+      pos: -27.5,58.5
+  - uid: 12345
+    components:
+    - type: Transform
+      parent: 2
+      pos: -27.5,62.5
+- proto: SinkWide
+  entities:
+  - uid: 848
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,24.5
+  - uid: 874
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -9.5,25.5
+  - uid: 1223
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -27.5,8.5
+  - uid: 1224
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -27.5,7.5
+  - uid: 1225
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -27.5,6.5
+  - uid: 1486
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 13.5,18.5
+  - uid: 1502
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 13.5,19.5
+  - uid: 1601
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -7.5,33.5
+  - uid: 1676
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 13.5,17.5
+  - uid: 1691
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -12.5,30.5
+  - uid: 1740
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -7.5,-3.5
+  - uid: 3264
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 20.5,63.5
+  - uid: 18489
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 32.5,7.5
+  - uid: 18490
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 32.5,6.5
+  - uid: 20759
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 24.5,78.5
+- proto: N14ToiletWater
+  entities:
+  - uid: 492
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 10.5,16.5
+  - uid: 1775
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 10.5,14.5
+  - uid: 1966
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 10.5,18.5
+  - uid: 3946
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 18.5,35.5
+  - uid: 3947
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 18.5,41.5
+  - uid: 9374
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 2.5,54.5
+  - uid: 12308
+    components:
+    - type: Transform
+      parent: 2
+      pos: -16.5,50.5
+  - uid: 12309
+    components:
+    - type: Transform
+      parent: 2
+      pos: -16.5,54.5
+  - uid: 12310
+    components:
+    - type: Transform
+      parent: 2
+      pos: -16.5,58.5
+  - uid: 12311
+    components:
+    - type: Transform
+      parent: 2
+      pos: -16.5,62.5
+  - uid: 12312
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.5,62.5
+  - uid: 12313
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.5,58.5
+  - uid: 12314
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.5,54.5
+  - uid: 12315
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.5,50.5
+  - uid: 14444
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 19.5,50.5
+- proto: MedicalBed
+  entities:
+  - uid: 409
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.5,-2.5
+  - uid: 693
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.5,-4.5
+  - uid: 3270
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,71.5
+  - uid: 3313
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,79.5
+  - uid: 3317
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,75.5
+  - uid: 3322
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,66.5
+  - uid: 3331
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,66.5
+  - uid: 4166
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,76.5
+  - uid: 4167
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,74.5
+  - uid: 4177
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,76.5
+  - uid: 4232
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,76.5
+  - uid: 4233
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,76.5
+  - uid: 4234
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,74.5
+  - uid: 4261
+    components:
+    - type: Transform
+      parent: 2
+      pos: 26.5,79.5
+- proto: N14BedWood
+  entities:
+  - uid: 369
+    components:
+    - type: Transform
+      parent: 2
+      pos: 33.5,16.5
+  - uid: 562
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 23.5,23.5
+  - uid: 1369
+    components:
+    - type: Transform
+      parent: 2
+      pos: 37.5,14.5
+  - uid: 1372
+    components:
+    - type: Transform
+      parent: 2
+      pos: 37.5,16.5
+  - uid: 1402
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 35.5,16.5
+  - uid: 1648
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 31.5,14.5
+  - uid: 1669
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 27.5,16.5
+  - uid: 1720
+    components:
+    - type: Transform
+      parent: 2
+      pos: 33.5,14.5
+  - uid: 2960
+    components:
+    - type: Transform
+      parent: 2
+      pos: 29.5,14.5
+  - uid: 2989
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 31.5,16.5
+  - uid: 2990
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 35.5,14.5
+  - uid: 3002
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 28.5,25.5
+  - uid: 3003
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 33.5,25.5
+  - uid: 3004
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 23.5,25.5
+  - uid: 3005
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 23.5,16.5
+  - uid: 3006
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 23.5,14.5
+  - uid: 3118
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,48.5
+  - uid: 3119
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,50.5
+  - uid: 3366
+    components:
+    - type: Transform
+      parent: 2
+      pos: 31.5,32.5
+  - uid: 3367
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 23.5,32.5
+  - uid: 3371
+    components:
+    - type: Transform
+      parent: 2
+      pos: 26.5,32.5
+  - uid: 3372
+    components:
+    - type: Transform
+      parent: 2
+      pos: 31.5,44.5
+  - uid: 3373
+    components:
+    - type: Transform
+      parent: 2
+      pos: 26.5,44.5
+  - uid: 3379
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 28.5,44.5
+  - uid: 3380
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 23.5,44.5
+  - uid: 3381
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 28.5,32.5
+  - uid: 3386
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 28.5,23.5
+  - uid: 3387
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 33.5,23.5
+  - uid: 3421
+    components:
+    - type: Transform
+      parent: 2
+      pos: 29.5,16.5
+  - uid: 3422
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 27.5,14.5
+  - uid: 3460
+    components:
+    - type: Transform
+      parent: 2
+      pos: 25.5,16.5
+  - uid: 3461
+    components:
+    - type: Transform
+      parent: 2
+      pos: 25.5,14.5
+  - uid: 3931
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,43.5
+  - uid: 3941
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,33.5
+  - uid: 9033
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,46.5
+  - uid: 9343
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,44.5
+  - uid: 9344
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -11.5,46.5
+  - uid: 9345
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -11.5,44.5
+  - uid: 9346
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -11.5,48.5
+  - uid: 9354
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -11.5,50.5
+  - uid: 12288
+    components:
+    - type: Transform
+      parent: 2
+      pos: -15.5,49.5
+  - uid: 12289
+    components:
+    - type: Transform
+      parent: 2
+      pos: -15.5,53.5
+  - uid: 12302
+    components:
+    - type: Transform
+      parent: 2
+      pos: -15.5,57.5
+  - uid: 12303
+    components:
+    - type: Transform
+      parent: 2
+      pos: -15.5,61.5
+  - uid: 12304
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -27.5,61.5
+  - uid: 12305
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -27.5,57.5
+  - uid: 12306
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -27.5,53.5
+  - uid: 12307
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -27.5,49.5
+  - uid: 14447
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,53.5
+- proto: N14BedWoodBunk
+  entities:
+  - uid: 1650
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.5,14.5
+  - uid: 1665
+    components:
+    - type: Transform
+      parent: 2
+      pos: 27.5,14.5
+  - uid: 1670
+    components:
+    - type: Transform
+      parent: 2
+      pos: 27.5,16.5
+  - uid: 1671
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.5,16.5
+  - uid: 1934
+    components:
+    - type: Transform
+      parent: 2
+      pos: 31.5,14.5
+  - uid: 1935
+    components:
+    - type: Transform
+      parent: 2
+      pos: 35.5,14.5
+  - uid: 1944
+    components:
+    - type: Transform
+      parent: 2
+      pos: 35.5,16.5
+  - uid: 2963
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 33.5,16.5
+  - uid: 2969
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.5,25.5
+  - uid: 2976
+    components:
+    - type: Transform
+      parent: 2
+      pos: 33.5,25.5
+  - uid: 2977
+    components:
+    - type: Transform
+      parent: 2
+      pos: 28.5,25.5
+  - uid: 2985
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 33.5,14.5
+  - uid: 2993
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 29.5,14.5
+  - uid: 2994
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 29.5,16.5
+  - uid: 3390
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.5,23.5
+  - uid: 3391
+    components:
+    - type: Transform
+      parent: 2
+      pos: 28.5,23.5
+  - uid: 3392
+    components:
+    - type: Transform
+      parent: 2
+      pos: 33.5,23.5
+  - uid: 3397
+    components:
+    - type: Transform
+      parent: 2
+      pos: 31.5,16.5
+  - uid: 3425
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 37.5,14.5
+  - uid: 3426
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 37.5,16.5
+  - uid: 3456
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 25.5,16.5
+  - uid: 3457
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 25.5,14.5
+- proto: RollerBed
+  entities:
+  - uid: 4020
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,64.5
+- proto: WendoverBedsheetMedical
+  entities:
+  - uid: 408
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.5,-2.5
+  - uid: 1704
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.5,-4.5
+  - uid: 3266
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 9.5,66.5
+  - uid: 3267
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 7.5,71.5
+  - uid: 3268
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 7.5,66.5
+  - uid: 4002
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,75.5
+  - uid: 4003
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,79.5
+  - uid: 4168
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 9.5,76.5
+  - uid: 4169
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 9.5,74.5
+  - uid: 4176
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 14.5,76.5
+  - uid: 4178
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 19.5,74.5
+  - uid: 4231
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 19.5,76.5
+  - uid: 4235
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,76.5
+  - uid: 4262
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 26.5,79.5
+- proto: N14ChairArmchair
+  entities:
+  - uid: 18602
+    components:
+    - type: Transform
+      parent: 2
+      pos: -8.438087,27.572187
+- proto: N14ChairDinerBench
+  entities:
+  - uid: 1545
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -12.5,13.5
+  - uid: 1546
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -12.5,14.5
+  - uid: 1575
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -12.5,10.5
+  - uid: 1576
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -12.5,11.5
+  - uid: 1597
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 4.5,13.5
+  - uid: 1605
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 4.5,11.5
+  - uid: 1608
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 4.5,10.5
+  - uid: 1619
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 4.5,14.5
+- proto: N14ChairMetalBlue
+  entities:
+  - uid: 3964
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.974759,34.458946
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3965
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 11.944759,42.519547
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 4024
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 10.5,62.5
+  - uid: 4025
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 11.5,62.5
+  - uid: 9425
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -3.5,50.5
+  - uid: 9451
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -3.5,51.5
+  - uid: 9452
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -1.5,51.5
+  - uid: 9453
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -1.5,50.5
+- proto: N14ChairMetalFolding
+  entities:
+  - uid: 903
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -1.5,26.5
+  - uid: 12276
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 41.5,35.5
+- proto: N14ChairMetalRed
+  entities:
+  - uid: 3436
+    components:
+    - type: Transform
+      parent: 2
+      pos: 26.5,24.5
+  - uid: 3437
+    components:
+    - type: Transform
+      parent: 2
+      pos: 25.5,24.5
+  - uid: 3438
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 26.5,22.5
+  - uid: 3439
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 25.5,22.5
+  - uid: 3440
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 30.5,22.5
+  - uid: 3441
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 31.5,22.5
+  - uid: 3442
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 35.5,22.5
+  - uid: 3443
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 36.5,22.5
+  - uid: 3452
+    components:
+    - type: Transform
+      parent: 2
+      pos: 36.5,24.5
+  - uid: 3453
+    components:
+    - type: Transform
+      parent: 2
+      pos: 35.5,24.5
+  - uid: 3454
+    components:
+    - type: Transform
+      parent: 2
+      pos: 31.5,24.5
+  - uid: 3455
+    components:
+    - type: Transform
+      parent: 2
+      pos: 30.5,24.5
+  - uid: 3544
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 15.5,21.5
+  - uid: 3545
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 15.5,20.5
+  - uid: 3546
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 15.5,17.5
+  - uid: 3547
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 15.5,18.5
+  - uid: 3548
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 17.5,18.5
+  - uid: 3549
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 17.5,17.5
+  - uid: 3550
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 17.5,20.5
+  - uid: 3551
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 17.5,21.5
+  - uid: 3561
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 15.5,15.5
+  - uid: 3562
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 15.5,14.5
+  - uid: 3563
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 17.5,15.5
+  - uid: 3564
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 17.5,14.5
+  - uid: 3768
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.910328,43.460083
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3769
+    components:
+    - type: Transform
+      parent: 2
+      pos: 29.010326,43.497612
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3774
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 28.954145,33.519127
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3775
+    components:
+    - type: Transform
+      parent: 2
+      pos: 28.972897,35.52677
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3776
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.910397,35.52677
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3781
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 28.954077,41.565018
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3782
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 23.966578,41.58378
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3783
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 23.910397,33.556656
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 12373
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -16.5,48.5
+  - uid: 12374
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -16.5,52.5
+  - uid: 12376
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -16.5,56.5
+  - uid: 12377
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -16.5,60.5
+  - uid: 12378
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -26.5,60.5
+  - uid: 12379
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -26.5,56.5
+  - uid: 12380
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -26.5,52.5
+  - uid: 12402
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -26.5,48.5
+- proto: N14ChairOfficeBlue
+  entities:
+  - uid: 213
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -0.0022076964,2.649023
+  - uid: 2961
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -33.5,29.5
+  - uid: 3027
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 16.609419,65.58036
+  - uid: 3364
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -32.53351,29.656416
+  - uid: 3368
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -34.40851,29.760656
+  - uid: 18804
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5343876,62.870056
+  - uid: 18805
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 11.432,75.56092
+  - uid: 18806
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 19.478012,75.445244
+  - uid: 18807
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 7.380707,67.41997
+  - uid: 20764
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 21.527782,83.566795
+- proto: N14ChairOfficeErgonomic
+  entities:
+  - uid: 173
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.003294602,-2.3309946
+  - uid: 212
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.006834537,4.440632
+  - uid: 244
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 15.5,-11.5
+  - uid: 948
+    components:
+    - type: Transform
+      parent: 2
+      pos: 13.5,-3.5
+  - uid: 955
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 19.5,-11.5
+  - uid: 1021
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,-3.5
+  - uid: 1082
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 14.5,-11.5
+  - uid: 1166
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 16.5,-11.5
+  - uid: 1266
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 17.5,-11.5
+  - uid: 1280
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,-3.5
+  - uid: 1289
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,-3.5
+  - uid: 1385
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 18.5,-11.5
+  - uid: 1411
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,-3.5
+  - uid: 1415
+    components:
+    - type: Transform
+      parent: 2
+      pos: 15.5,-3.5
+  - uid: 1445
+    components:
+    - type: Transform
+      parent: 2
+      pos: 17.5,-3.5
+  - uid: 1796
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 13.5,-11.5
+  - uid: 3966
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 12.0347595,32.73275
+  - uid: 3967
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.974759,44.62101
+  - uid: 16897
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 13.534889,54.104393
+- proto: N14ChairOfficeRed
+  entities:
+  - uid: 2778
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -5.5115337,69.71096
+  - uid: 3382
+    components:
+    - type: Transform
+      parent: 2
+      pos: -5.5740337,71.587265
+  - uid: 3878
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -23.69253,69.252106
+  - uid: 3879
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -20.59878,73.58324
+  - uid: 3880
+    components:
+    - type: Transform
+      parent: 2
+      pos: -6.3865337,71.587265
+  - uid: 12659
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -6.3956547,69.814995
+  - uid: 20722
+    components:
+    - type: Transform
+      parent: 2
+      pos: -15.388523,66.57017
+  - uid: 20735
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -20.269821,61.620155
+  - uid: 20736
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -22.947323,58.67061
+  - uid: 20737
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -19.999823,54.865463
+  - uid: 20738
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -22.90232,50.67755
+- proto: N14ChairPlastic
+  entities:
+  - uid: 11976
+    components:
+    - type: Transform
+      parent: 2
+      pos: 40.5,44.5
+  - uid: 11977
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 41.5,42.5
+  - uid: 12208
+    components:
+    - type: Transform
+      parent: 2
+      pos: 41.5,44.5
+  - uid: 12273
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 40.5,42.5
+  - uid: 12274
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 42.5,43.5
+  - uid: 12275
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 39.5,43.5
+- proto: N14ChairSchool
+  entities:
+  - uid: 527
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -24.5,29.5
+  - uid: 531
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -26.5,29.5
+  - uid: 905
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -28.5,29.5
+  - uid: 2964
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -26.5,25.5
+  - uid: 2965
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -24.5,27.5
+  - uid: 2973
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -24.5,25.5
+  - uid: 2975
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -28.5,27.5
+  - uid: 2982
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -26.5,27.5
+  - uid: 2984
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -28.5,25.5
+- proto: N14ChairStoolBarRed
+  entities:
+  - uid: 855
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,18.5
+  - uid: 856
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,18.5
+  - uid: 857
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,18.5
+  - uid: 858
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,18.5
+  - uid: 859
+    components:
+    - type: Transform
+      parent: 2
+      pos: -8.5,18.5
+  - uid: 860
+    components:
+    - type: Transform
+      parent: 2
+      pos: -9.5,18.5
+  - uid: 861
+    components:
+    - type: Transform
+      parent: 2
+      pos: -10.5,18.5
+  - uid: 862
+    components:
+    - type: Transform
+      parent: 2
+      pos: -11.5,18.5
+  - uid: 9443
+    components:
+    - type: Transform
+      parent: 2
+      pos: -7.5,50.5
+  - uid: 9444
+    components:
+    - type: Transform
+      parent: 2
+      pos: -6.5,50.5
+- proto: N14ChairStoolBarTan
+  entities:
+  - uid: 920
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -4.596017,19.516027
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+- proto: N14ChairWoodPadded
+  entities:
+  - uid: 251
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.5900273,25.614779
+  - uid: 406
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -4.533777,23.663424
+  - uid: 407
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -5.4150276,23.663424
+  - uid: 1517
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -1.5,13.5
+  - uid: 1519
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -10.5,11.5
+  - uid: 1534
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 2.5,10.5
+  - uid: 1536
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 2.548956,13.664015
+  - uid: 1537
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 2.5,11.5
+  - uid: 1538
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -1.5,11.5
+  - uid: 1542
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 0.5,13.5
+  - uid: 1543
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 2.548956,14.583403
+  - uid: 1544
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 0.5,11.5
+  - uid: 1547
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -8.5,10.5
+  - uid: 1549
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -6.5,10.5
+  - uid: 1550
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -6.5,14.5
+  - uid: 1551
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -6.5,11.5
+  - uid: 1552
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -6.5,13.5
+  - uid: 1553
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -10.5,14.5
+  - uid: 1554
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 0.5,14.5
+  - uid: 1577
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -8.5,13.5
+  - uid: 1578
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -1.5,10.5
+  - uid: 1588
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -8.5,14.5
+  - uid: 1596
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -1.5,14.5
+  - uid: 1600
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 0.5,10.5
+  - uid: 1614
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -10.5,10.5
+  - uid: 1615
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -8.5,11.5
+  - uid: 1618
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -1.5,14.5
+  - uid: 3395
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -10.5,13.5
+  - uid: 3415
+    components:
+    - type: Transform
+      parent: 2
+      pos: -5.3962774,25.596014
+  - uid: 18791
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -17.531115,28.59551
+  - uid: 18792
+    components:
+    - type: Transform
+      parent: 2
+      pos: -17.468615,31.66014
+  - uid: 18793
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -16.57799,30.643808
+  - uid: 18794
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -16.57799,29.752565

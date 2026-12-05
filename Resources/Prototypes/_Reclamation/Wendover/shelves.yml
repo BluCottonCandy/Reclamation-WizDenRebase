@@ -1,0 +1,97 @@
+- type: entity
+  id: N14ShelfWood1
+  parent: BaseStructure
+  name: wooden shelf
+  description: A dusty old shelf.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    state: shelf_wood
+  - type: Construction
+    graph: ShelvesWood
+    node: ShelfWood
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Tag
+    tags:
+    - Wooden
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+  - type: Pullable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.05,0.3,0.7"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Storage
+    grid:
+    - 0,0,9,3
+    maxItemSize: Huge
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container {}
+  - type: InteractionOutline
+
+- type: constructionGraph
+  id: ShelvesWood
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: ShelfWood
+          steps:
+            - material: WoodPlank
+              amount: 6
+              doAfter: 4
+    - node: ShelfWood
+      entity: N14ShelfWood1
+      edges:
+        - to: start
+          steps:
+            - tool: Screwing
+              doAfter: 6
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 6
+            - !type:DeleteEntity {}
+
+- type: construction
+  id: N14ShelfWood1
+  name: reclamation-construction-n14shelfwood1-name
+  description: reclamation-construction-n14shelfwood1-description
+  graph: ShelvesWood
+  targetNode: ShelfWood
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter

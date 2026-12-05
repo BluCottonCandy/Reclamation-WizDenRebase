@@ -2,7 +2,7 @@
 meta:
   format: 7
   category: Map
-  entityCount: 17722
+  entityCount: 18220
 maps:
 - 1
 grids:
@@ -119342,4 +119342,4720 @@ entities:
     - type: Transform
       parent: 2
       pos: 90.5,51.5
+- proto: N14JunkShower
+  entities:
+  - uid: 25553
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -209.5,-5.5
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+- proto: N14JunkSink
+  entities:
+  - uid: 25554
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 65.5,-29.5
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+  - uid: 25555
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -150.5,-45.5
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+- proto: WendoverSinkDrain100
+  entities:
+  - uid: 27088
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27087
+    - type: ContainedSolution
+      container: 27087
+- proto: N14Sink
+  entities:
+  - uid: 27087
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -81.5,70.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27088
+- proto: WendoverSinkDrain200
+  entities:
+  - uid: 27091
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27090
+    - type: ContainedSolution
+      container: 27090
+  - uid: 27094
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27093
+    - type: ContainedSolution
+      container: 27093
+  - uid: 27097
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27096
+    - type: ContainedSolution
+      container: 27096
+  - uid: 27100
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27099
+    - type: ContainedSolution
+      container: 27099
+  - uid: 27103
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27102
+    - type: ContainedSolution
+      container: 27102
+  - uid: 27106
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27105
+    - type: ContainedSolution
+      container: 27105
+  - uid: 27109
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27108
+    - type: ContainedSolution
+      container: 27108
+  - uid: 27112
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27111
+    - type: ContainedSolution
+      container: 27111
+  - uid: 27115
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27114
+    - type: ContainedSolution
+      container: 27114
+  - uid: 27118
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27117
+    - type: ContainedSolution
+      container: 27117
+  - uid: 27121
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27120
+    - type: ContainedSolution
+      container: 27120
+  - uid: 27124
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27123
+    - type: ContainedSolution
+      container: 27123
+  - uid: 27127
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27126
+    - type: ContainedSolution
+      container: 27126
+  - uid: 27130
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27129
+    - type: ContainedSolution
+      container: 27129
+  - uid: 27133
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27132
+    - type: ContainedSolution
+      container: 27132
+  - uid: 27136
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27135
+    - type: ContainedSolution
+      container: 27135
+  - uid: 27139
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27138
+    - type: ContainedSolution
+      container: 27138
+  - uid: 27142
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27141
+    - type: ContainedSolution
+      container: 27141
+  - uid: 27145
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27144
+    - type: ContainedSolution
+      container: 27144
+  - uid: 27148
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27147
+    - type: ContainedSolution
+      container: 27147
+  - uid: 27151
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27150
+    - type: ContainedSolution
+      container: 27150
+  - uid: 27154
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27153
+    - type: ContainedSolution
+      container: 27153
+- proto: N14SinkFilledWater
+  entities:
+  - uid: 27090
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -4.5,7.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27091
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27093
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -4.5,11.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27094
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27096
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -0.5,7.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27097
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27099
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -4.5,13.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27100
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27102
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -4.5,9.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27103
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27105
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -33.5,10.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27106
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27108
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -110.5,-14.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27109
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27111
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 70.5,5.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27112
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27114
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 29.5,30.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27115
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27117
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -123.5,-36.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27118
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27120
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -165.5,-93.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27121
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27123
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -165.5,-91.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27124
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27126
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -165.5,-81.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27127
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27129
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -165.5,-83.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27130
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27132
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -154.5,-83.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27133
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27135
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -138.5,-74.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27136
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27138
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -128.5,-74.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27139
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27141
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -127.5,-70.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27142
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27144
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -154.5,-67.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27145
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27147
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -114.5,-13.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27148
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: N14SinkFilledWaterDirty
+  entities:
+  - uid: 27150
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -118.5,-27.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27151
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 27153
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -116.5,-38.5
+    - type: Fixtures
+      fixtures: {}
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 27154
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: SolutionDrainNormal
+  entities:
+  - uid: 46914
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46913
+    - type: ContainedSolution
+      container: 46913
+  - uid: 46917
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46916
+    - type: ContainedSolution
+      container: 46916
+  - uid: 46920
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46919
+    - type: ContainedSolution
+      container: 46919
+  - uid: 46923
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46922
+    - type: ContainedSolution
+      container: 46922
+  - uid: 46926
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46925
+    - type: ContainedSolution
+      container: 46925
+  - uid: 46929
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46928
+    - type: ContainedSolution
+      container: 46928
+  - uid: 46932
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46931
+    - type: ContainedSolution
+      container: 46931
+  - uid: 46935
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46934
+    - type: ContainedSolution
+      container: 46934
+  - uid: 46938
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46937
+    - type: ContainedSolution
+      container: 46937
+  - uid: 46941
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46940
+    - type: ContainedSolution
+      container: 46940
+  - uid: 46944
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46943
+    - type: ContainedSolution
+      container: 46943
+  - uid: 46947
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46946
+    - type: ContainedSolution
+      container: 46946
+  - uid: 46950
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46949
+    - type: ContainedSolution
+      container: 46949
+  - uid: 46953
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 46952
+    - type: ContainedSolution
+      container: 46952
+- proto: Sink
+  entities:
+  - uid: 46913
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 93.5,32.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46914
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: SinkEmpty
+  entities:
+  - uid: 46916
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 95.5,3.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46917
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: Water
+          Quantity: 480
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46919
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 95.5,1.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46920
+    - type: Solution
+      solution:
+        reagents:
+        - ReagentId: Water
+          Quantity: 480
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: SinkStemlessWater
+  entities:
+  - uid: 46922
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 90.754135,17.44147
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46923
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46925
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -36.5,24.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46926
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46928
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 82.5,25.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46929
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46931
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 91.5,24.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46932
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46934
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 90.5,24.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46935
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: SinkWide
+  entities:
+  - uid: 46937
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 8.5,66.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46938
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46940
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -114.5,-11.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46941
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46943
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 33.5,32.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46944
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46946
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 36.5,7.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46947
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46949
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 93.5,39.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46950
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+  - uid: 46952
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 92.5,39.5
+    - type: ContainerContainer
+      containers:
+        solutions: !type:Container
+          ents:
+          - 46953
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+- proto: WendoverToiletDrain
+  entities:
+  - uid: 27818
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27817
+    - type: ContainedSolution
+      container: 27817
+  - uid: 27821
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27820
+    - type: ContainedSolution
+      container: 27820
+  - uid: 27823
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27822
+    - type: ContainedSolution
+      container: 27822
+  - uid: 27825
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27824
+    - type: ContainedSolution
+      container: 27824
+  - uid: 27827
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27826
+    - type: ContainedSolution
+      container: 27826
+  - uid: 27829
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27828
+    - type: ContainedSolution
+      container: 27828
+  - uid: 27831
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27830
+    - type: ContainedSolution
+      container: 27830
+  - uid: 27833
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27832
+    - type: ContainedSolution
+      container: 27832
+  - uid: 27835
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27834
+    - type: ContainedSolution
+      container: 27834
+  - uid: 27837
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27836
+    - type: ContainedSolution
+      container: 27836
+  - uid: 27839
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27838
+    - type: ContainedSolution
+      container: 27838
+  - uid: 27841
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27840
+    - type: ContainedSolution
+      container: 27840
+  - uid: 27843
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27842
+    - type: ContainedSolution
+      container: 27842
+  - uid: 27845
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 27844
+    - type: ContainedSolution
+      container: 27844
+- proto: N14Toilet
+  entities:
+  - uid: 27817
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -118.5,-25.5
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27818
+- proto: N14ToiletDirty
+  entities:
+  - uid: 27820
+    mapInit: true
+    components:
+    - type: MetaData
+      desc: ♪ I'm gonna have to go ♪ ♪ I'm gonna get you a pop-dop ♪
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 38.5,-48.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27821
+- proto: N14ToiletIrradiated
+  entities:
+  - uid: 27822
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -80.5,4.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27823
+  - uid: 27824
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -90.5,4.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27825
+- proto: N14ToiletWater
+  entities:
+  - uid: 27826
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,-4.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27827
+  - uid: 27828
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 68.5,4.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27829
+  - uid: 27830
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 15.5,-4.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27831
+  - uid: 27832
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -82.5,70.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27833
+  - uid: 27834
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 93.5,21.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27835
+  - uid: 27836
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 95.5,21.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27837
+  - uid: 27838
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -162.5,-93.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27839
+  - uid: 27840
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -162.5,-81.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27841
+  - uid: 27842
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -162.5,-91.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27843
+  - uid: 27844
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -162.5,-83.5
+    - type: SolutionRegeneration
+      nextChargeTime: 0.1333342
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot {}
+        solutions: !type:Container
+          ents:
+          - 27845
+- proto: Bed
+  entities:
+  - uid: 783
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 21.5,-7.5
+  - uid: 784
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 46.5,11.5
+  - uid: 785
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 44.5,24.5
+  - uid: 786
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 52.5,20.5
+  - uid: 787
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 54.5,12.5
+  - uid: 788
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 60.5,24.5
+  - uid: 789
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,12.5
+  - uid: 790
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 29.5,37.5
+  - uid: 791
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 17.5,-7.5
+- proto: MedicalBed
+  entities:
+  - uid: 15375
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 95.5,29.5
+  - uid: 15376
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 95.5,27.5
+  - uid: 15377
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 93.5,17.5
+  - uid: 15378
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -125.5,-72.5
+- proto: N14Bed
+  entities:
+  - uid: 16839
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -209.5,-10.5
+  - uid: 16840
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -215.5,-19.5
+  - uid: 16841
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -209.5,-22.5
+  - uid: 16842
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -111.5,-11.5
+  - uid: 16843
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -90.5,10.5
+  - uid: 16844
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -219.5,-5.5
+  - uid: 16845
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -102.5,9.5
+- proto: N14BedBunk
+  entities:
+  - uid: 16846
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -102.5,9.5
+- proto: N14BedDirty
+  entities:
+  - uid: 16847
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -215.5,-25.5
+  - uid: 16848
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -73.5,-49.5
+  - uid: 16849
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -95.5,-47.5
+  - uid: 16850
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -73.5,-51.5
+- proto: N14BedMattressDirty1
+  entities:
+  - uid: 16851
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -215.5,-28.5
+  - uid: 16852
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -90.5,0.5
+  - uid: 16853
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -89.5,-7.5
+  - uid: 16854
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -153.5,-62.5
+- proto: N14BedMattressDirty2
+  entities:
+  - uid: 16855
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -88.5,0.5
+  - uid: 16856
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -80.5,0.5
+  - uid: 16857
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -97.5,-51.5
+  - uid: 16858
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -99.5,-16.5
+  - uid: 16859
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -68.5,-35.5
+  - uid: 16860
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -78.5,-5.5
+  - uid: 16861
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -75.5,-13.5
+  - uid: 16862
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -38.514668,-44.39386
+  - uid: 16863
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -179.24075,-56.70436
+  - uid: 16864
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -141.04126,-62.193615
+  - uid: 16865
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -153.47876,-64.13246
+- proto: N14BedMattressDirty3
+  entities:
+  - uid: 16866
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -82.5,0.5
+  - uid: 16867
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -79.25287,-27.837639
+  - uid: 16868
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -49.52037,-32.377346
+  - uid: 16869
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -147.2494,-63.039234
+- proto: N14BedMattressDirty4
+  entities:
+  - uid: 16870
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -49.5053,-30.975796
+  - uid: 16871
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -196.49245,-14.455017
+  - uid: 16872
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -176.45122,-57.38253
+  - uid: 16873
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -122.46814,-44.315865
+  - uid: 16874
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -147.3119,-64.35264
+  - uid: 16875
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -141.2479,-64.14037
+- proto: N14BedMattressDirty5
+  entities:
+  - uid: 16876
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -77.417206,-25.298733
+  - uid: 16877
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -147.36768,-65.65183
+- proto: N14Bedroll
+  entities:
+  - uid: 16878
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.8497887,3.6374538
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: N14BedWood
+  entities:
+  - uid: 16879
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -97.5,-43.5
+  - uid: 16880
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -73.5,-43.5
+  - uid: 16881
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -52.5,-22.5
+  - uid: 16882
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -103.5,5.5
+  - uid: 16883
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -93.5,49.5
+  - uid: 16884
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -86.5,-42.5
+  - uid: 16885
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -110.5,-29.5
+  - uid: 16886
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -140.5,-96.5
+  - uid: 16887
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -158.5,-92.5
+  - uid: 16888
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -154.5,-92.5
+  - uid: 16889
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -150.5,-92.5
+  - uid: 16890
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -146.5,-92.5
+  - uid: 16891
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -137.5,-77.5
+  - uid: 16892
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -134.5,-77.5
+  - uid: 16893
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -137.5,-75.5
+  - uid: 16894
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -134.5,-75.5
+  - uid: 16895
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -131.5,-75.5
+  - uid: 16896
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -131.5,-77.5
+- proto: N14BedWoodBunk
+  entities:
+  - uid: 16897
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -103.5,5.5
+  - uid: 16898
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -158.5,-92.5
+  - uid: 16899
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -154.5,-92.5
+  - uid: 16900
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -150.5,-92.5
+  - uid: 16901
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -146.5,-92.5
+- proto: N14JunkBed1
+  entities:
+  - uid: 25393
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 67.5,-38.5
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+- proto: N14JunkBed2
+  entities:
+  - uid: 25394
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -211.5,-10.5
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+- proto: RollerBed
+  entities:
+  - uid: 46726
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -153.49548,-65.58864
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: WendoverBedsheetBlack
+  entities:
+  - uid: 792
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -111.5,-11.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 793
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -90.5,10.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 794
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -73.5,-43.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 795
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -52.5,-22.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 796
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -86.5,-42.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: WendoverBedsheetBlue
+  entities:
+  - uid: 797
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 46.5,11.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 798
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 44.5,24.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 799
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 52.5,20.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 800
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 54.5,12.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 801
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 60.5,24.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 802
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.5,12.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 803
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 29.5,37.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: WendoverBedsheetBrown
+  entities:
+  - uid: 804
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -219.5,-5.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 805
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -110.5,-29.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: WendoverBedsheetCosmos
+  entities:
+  - uid: 806
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -140.5,-96.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: WendoverBedsheetGrey
+  entities:
+  - uid: 807
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 21.5,-7.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 808
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 17.5,-7.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: WendoverBedsheetTattered
+  entities:
+  - uid: 809
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -215.5,-25.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 810
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -215.49039,-28.46526
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: WendoverBedsheetMedical
+  entities:
+  - uid: 811
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 95.5,29.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 812
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 95.5,27.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 813
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 93.5,17.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 814
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -125.5,-72.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 815
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -137.5,-77.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 816
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -137.5,-75.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 817
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -134.5,-75.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 818
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -134.5,-77.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 819
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -131.5,-77.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+  - uid: 820
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -131.5,-75.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: WendoverBedsheetOrange
+  entities:
+  - uid: 821
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -97.5,-43.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: WendoverBedsheetWhite
+  entities:
+  - uid: 822
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -73.5,-49.5
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: N14ChairArmchair
+  entities:
+  - uid: 17069
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 61.50902,23.592106
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17070
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 61.524647,21.79523
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17071
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 60.53754,22.157864
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17072
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 62.50629,22.142239
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17073
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 24.5,39.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17074
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -181.00241,-10.286022
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17075
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -95.48761,5.546587
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17076
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -96.51886,6.468462
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17077
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -96.45636,4.577837
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17078
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -123.990265,-50.40776
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17079
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 90.5,46.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17080
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 88.5,46.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17081
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -56.57473,64.12478
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14ChairDinerBench
+  entities:
+  - uid: 17082
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -208.5,-19.5
+  - uid: 17083
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -209.5,-19.5
+- proto: N14ChairMetalBlue
+  entities:
+  - uid: 17084
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,8.5
+  - uid: 17085
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,8.5
+  - uid: 17086
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,13.5
+  - uid: 17087
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 19.5,11.5
+  - uid: 17088
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 29.5,11.5
+  - uid: 17089
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 29.5,13.5
+  - uid: 17090
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 88.5,24.5
+  - uid: 17091
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 88.5,23.5
+  - uid: 17092
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 88.5,25.5
+  - uid: 17093
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -131.0174,-66.419716
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+  - uid: 17094
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -144.53818,-68.81858
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+  - uid: 17095
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -138.47046,-68.84464
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+- proto: N14ChairMetalBlueBroken
+  entities:
+  - uid: 17096
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -151.3605,-63.524483
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+- proto: N14ChairMetalGreen
+  entities:
+  - uid: 17097
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 21.5,-0.5
+  - uid: 17098
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 81.5,9.5
+  - uid: 17099
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 88.5,7.5
+  - uid: 17100
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 88.5,6.5
+  - uid: 17101
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 28.5,24.5
+  - uid: 17102
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 19.5,26.5
+  - uid: 17103
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 21.5,30.5
+  - uid: 17104
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 21.5,28.5
+  - uid: 17105
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 20.5,30.5
+  - uid: 17106
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 19.5,31.5
+  - uid: 17107
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 19.5,32.5
+  - uid: 17108
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 21.5,33.5
+  - uid: 17109
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,33.5
+  - uid: 17110
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 22.5,32.5
+  - uid: 17111
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 22.5,31.5
+  - uid: 17112
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 22.5,27.5
+  - uid: 17113
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 22.5,26.5
+  - uid: 17114
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 21.5,25.5
+  - uid: 17115
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 20.5,25.5
+  - uid: 17116
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,28.5
+  - uid: 17117
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 19.5,27.5
+  - uid: 17118
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 92.5,26.5
+  - uid: 17119
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 90.5,26.5
+  - uid: 17120
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -17.5,-8.5
+- proto: N14ChairMetalGreenBroken
+  entities:
+  - uid: 17121
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -17.5,-6.5
+  - uid: 17122
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,-40.5
+- proto: N14ChairMetalGreenUnfinished
+  entities:
+  - uid: 17123
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -150.51675,-65.19752
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+- proto: N14ChairMetalRedBroken
+  entities:
+  - uid: 17124
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -100.5,7.5
+  - uid: 17125
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -149.50113,-64.38445
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+- proto: N14ChairOfficeBlue
+  entities:
+  - uid: 17126
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -32.524677,2.62665
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17127
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 92.5,13.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17128
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 90.5,15.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17129
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 90.5,14.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17130
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -32.5,5.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17131
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -109.55241,-35.420223
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17132
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 18.5,37.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17133
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 29.474262,38.46737
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17134
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -86.73661,70.70867
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17135
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -93.28793,71.005424
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17136
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -93.29554,69.600945
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17137
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -93.628174,50.64162
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17138
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -27.5,-2.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17139
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -30.866047,-7.1350393
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17140
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -18.748379,3.4962814
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17141
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -17.5,-2.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17142
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -7.5264874,-17.295034
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17143
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 0.91624177,-19.056887
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17144
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -8.573881,-19.245266
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17145
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -2.326927,-18.695196
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17146
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.35972506,-17.29579
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17147
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -4.118604,-18.740408
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17148
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -159.1565,-93.482185
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17149
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -155.1565,-93.54473
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17150
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -151.1565,-93.482185
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17151
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -147.15451,-93.46655
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17152
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -138.40848,-87.199486
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17153
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -135.44412,-68.63242
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17154
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -131.56671,-76.51708
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17155
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -134.4747,-76.50622
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17156
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -130.5,-68.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17157
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -131.5,-68.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17158
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -127.15372,-76.0055
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17159
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -140.46301,-68.61673
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17160
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -137.51291,-76.44107
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17161
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -142.4704,-68.768745
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17162
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -143.98938,-91.43607
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14ChairOfficeBlueBroken
+  entities:
+  - uid: 17163
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.8831,-39.364536
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17164
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -86.47821,72.697235
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17165
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -127.32606,-36.103504
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17166
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -147.57364,-44.249294
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17167
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -168.5268,-48.496254
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17168
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -168.5903,-50.89223
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17169
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -21.5,-12.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17170
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -150.53238,-62.47688
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17171
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -144.52832,-62.39895
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14ChairOfficeErgonomic
+  entities:
+  - uid: 17172
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -190.49387,0.47745007
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17173
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 28.972721,3.553674
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17174
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 24.5,42.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17175
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -29.941504,74.46634
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17176
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -88.38001,71.48116
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17177
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -150.00854,-44.34044
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17178
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -167.79242,-48.48844
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17179
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -167.96835,-52.461044
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17180
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -6.5,22.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17181
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,22.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17182
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -144.02844,-93.24723
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14ChairOfficeGreen
+  entities:
+  - uid: 17183
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -17.739925,39.846138
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17184
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 45.50613,13.115798
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17185
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 44.52656,23.565039
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17186
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 74.49144,12.599144
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17187
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -35.443523,23.835054
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17188
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -34.463947,23.819983
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17189
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 90.30541,7.1863623
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17190
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 83.4679,13.720213
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17191
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 81.471375,13.741915
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17192
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -88.95927,12.018384
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17193
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 17.500084,4.1933103
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17194
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 15.507907,-2.3281403
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17195
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 94.5,34.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17196
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -17.5,8.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14ChairOfficeGreenBroken
+  entities:
+  - uid: 17197
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -53.6805,-20.246696
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17198
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -37.221825,50.75151
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17199
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -94.12742,58.553265
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17200
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -95.153,71.1148
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17201
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -46.386383,-31.405268
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17202
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -167.6596,-46.57438
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17203
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -112.64043,-9.155601
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14ChairOfficeRed
+  entities:
+  - uid: 17204
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -169.69086,-47.347816
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14ChairOfficeRedBroken
+  entities:
+  - uid: 17205
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -168.81586,-46.347816
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17206
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -151.32925,-64.306274
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17207
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -142.58823,-62.333797
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14ChairPlastic
+  entities:
+  - uid: 17208
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 53.5,11.5
+  - uid: 17209
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 77.5,28.5
+  - uid: 17210
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 79.5,28.5
+  - uid: 17211
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -224.5,-16.5
+  - uid: 17212
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -221.5,-16.5
+  - uid: 17213
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -218.5,-16.5
+  - uid: 17214
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -219.5,-16.5
+  - uid: 17215
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -222.5,-16.5
+  - uid: 17216
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -217.5,-15.5
+  - uid: 17217
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -97.5,-53.5
+  - uid: 17218
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -92.5,-10.5
+  - uid: 17219
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -167.5,-47.5
+  - uid: 17220
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -169.5,-48.5
+- proto: N14ChairStoolBarRed
+  entities:
+  - uid: 17221
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -108.5,-18.5
+  - uid: 17222
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 25.5,32.5
+  - uid: 17223
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 25.5,31.5
+  - uid: 17224
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 25.5,30.5
+  - uid: 17225
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -112.5,-18.5
+  - uid: 17226
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -109.5,-18.5
+  - uid: 17227
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -111.5,-18.5
+  - uid: 17228
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -69.48696,46.36976
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+  - uid: 17229
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -68.49683,46.38332
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+  - uid: 17230
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -70.23295,46.288376
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+  - uid: 17231
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -67.42533,46.342632
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+  - uid: 17232
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -66.489456,46.410446
+      anchored: False
+    - type: Physics
+      linearDamping: 0
+      bodyType: Dynamic
+      angularDamping: 0
+- proto: N14ChairStoolBarTan
+  entities:
+  - uid: 17233
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -224.5,-14.5
+  - uid: 17234
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -222.5,-14.5
+  - uid: 17235
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -223.5,-14.5
+- proto: N14ChairWood1
+  entities:
+  - uid: 17236
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -117.50689,-18.22894
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17237
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -116.634735,-17.413849
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17238
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 70.71222,9.628368
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17239
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 71.460915,8.803716
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17240
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 71.50432,10.453021
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17241
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 75.497375,8.847118
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17242
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 72.33982,9.595817
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17243
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 74.68357,9.682622
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17244
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 75.54078,10.3879175
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17245
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 76.354576,9.6066675
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17246
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -118.37085,-17.368637
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17247
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -85.477875,12.542672
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17248
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -84.48322,12.578841
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17249
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -95.68996,-45.394363
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17250
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -97.30852,-45.367237
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17251
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -113.469666,-31.601526
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17252
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -80.982605,7.372064
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17253
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -82.54954,9.037398
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17254
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -82.619576,8.525762
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17255
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 28.456596,34.539085
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17256
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -101.45195,7.5214787
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17257
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -106.47417,-21.400854
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17258
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -108.58354,-21.525854
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17259
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -112.42781,-23.463354
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17260
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -106.14863,-43.40719
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17261
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -177.40912,-55.362347
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17262
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -149.65738,-63.493214
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17263
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -163.68826,-89.12352
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17264
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -164.03983,-86.24391
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17265
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -160.47366,-71.37174
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17266
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -156.48929,-71.397804
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17267
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -162.7619,-85.41
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17268
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -165.27493,-85.44909
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17269
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -165.35492,-89.08443
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14ChairWoodPadded
+  entities:
+  - uid: 17270
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -218.43274,-4.248444
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17271
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -114.443436,-21.19773
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17272
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -108.537186,-23.35398
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17273
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -106.443436,-23.275854
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17274
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,65.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17275
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 8.5,63.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17276
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -148.4972,-91.9667
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17277
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -152.48157,-91.935425
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17278
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -160.5,-94.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17279
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -156.5,-94.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17280
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -152.5,-94.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17281
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -148.5,-94.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17282
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -160.4972,-91.90415
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17283
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -156.45032,-91.85725
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17284
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -147.5,-83.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17285
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -147.5,-82.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17286
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -147.5,-81.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17287
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -147.5,-84.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17288
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -150.5,-84.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17289
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -150.5,-83.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17290
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -150.5,-82.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17291
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -150.5,-81.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17292
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -148.98798,-80.48952
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17293
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -149.04422,-85.424194
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17294
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -160.49603,-83.2606
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17295
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -160.4743,-79.34809
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17296
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -160.44177,-77.5239
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17297
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -160.4743,-81.51974
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17298
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -140.50226,-82.47526
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17299
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -140.44803,-84.21258
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17300
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -140.50226,-78.18626
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17301
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -140.48056,-76.590096
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14ChairWoodSettler
+  entities:
+  - uid: 17302
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -216.53003,-23.339138
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17303
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -215.57516,-22.362576
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17304
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -112.47537,-21.39435
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17305
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 64.27373,-28.513552
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17306
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 15.478761,28.638885
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17307
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -193.47491,-36.507698
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17308
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -193.52917,-38.225723
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17309
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -114.52891,-23.432312
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17310
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -80.49619,3.4493945
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17311
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -80.46364,1.7458353
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17312
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -90.523056,1.7132833
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17313
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -90.5151,3.4353113
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17314
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -84.50131,10.846185
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17315
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -87.613914,-6.417117
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17316
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -88.48046,-5.5807095
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17317
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -74.64999,-49.39033
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17318
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -74.32536,-45.345383
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17319
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -95.59088,-53.3944
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17320
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -96.75589,-49.355934
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17321
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -81.48739,-55.52566
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17322
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -108.80488,-43.454063
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17323
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -104.38552,-24.353607
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17324
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -102.60427,-24.416107
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17325
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -102.511284,-4.269557
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17326
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -96.61379,-35.404423
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17327
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -98.4132,-35.377296
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17328
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -70.44183,-27.558413
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17329
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -70.47438,-29.218569
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17330
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -68.42407,-36.587887
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17331
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -69.400635,-37.419773
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17332
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -105.97771,-35.2248
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17333
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -75.53834,-5.38527
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17334
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -71.5479,-24.313107
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17335
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -27.582712,46.60453
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17336
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -111.38377,-32.32598
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17337
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -75.49842,-26.53307
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17338
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -76.31222,-27.319746
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17339
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -58.51982,-39.280407
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17340
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -59.45117,-38.267673
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17341
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -52.621445,-56.350456
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17342
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -185.33246,-14.37017
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17343
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -188.45013,-14.478825
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17344
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -189.19614,-15.217275
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17345
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -182.04895,-16.492579
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17346
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -217.47409,-10.564869
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17347
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -217.4307,-12.257577
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17348
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -210.98282,-8.354026
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17349
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -110.41217,-31.422815
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17350
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 6.5,53.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 17351
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 8.5,53.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
 ...
