@@ -5,4 +5,5 @@
   baseTurf: WaterDeep
   baseWhitelist: [WaterMedium, WaterShallow, WaterRiver, FloorSwampland]
   acceptsFlooring: true
+  bridgesWater: true
   isSpace: false

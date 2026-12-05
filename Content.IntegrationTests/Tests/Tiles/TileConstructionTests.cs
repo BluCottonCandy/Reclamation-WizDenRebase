@@ -1,5 +1,13 @@
 using Content.IntegrationTests.Tests.Interaction;
+using Content.Shared.Chemistry.Components;
+using Content.Shared.Maps;
+using Robust.Shared.Containers;
+using Robust.Shared.EntitySerialization.Systems;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Physics.Components;
+using System.IO;
+using System.Linq;
 
 namespace Content.IntegrationTests.Tests.Tiles;
 
@@ -165,5 +173,68 @@ public sealed class TileConstructionTests : InteractionTest
         await AssertTile("WendoverBridgeLattice");
         await InteractUsing(Cut);
         await AssertTile(water);
+    }
+
+    [TestCase("WaterDeep", true)]
+    [TestCase("FloorMS13MetalGrate", true)]
+    [TestCase("FloorMS13ConcreteIndustrial", false)]
+    public async Task FinishedCrossingCoversPools(string substrate, bool needsLattice)
+    {
+        await SetTile(substrate);
+        EntityUid pool = default;
+        EntityUid second = default;
+        await Server.WaitAssertion(() =>
+        {
+            var coords = SEntMan.GetCoordinates(TargetCoords);
+            pool = SSpawnAtPosition("N14FloorWaterSewerShallow", coords);
+            second = SSpawnAtPosition("N14FloorWaterSaltDeep", coords);
+        });
+        if (needsLattice)
+            await InteractUsing(Rod);
+
+        var containers = SEntMan.System<SharedContainerSystem>();
+        await Server.WaitAssertion(() => Assert.That(containers.IsEntityInContainer(pool), Is.False));
+        await InteractUsing(FloorItem);
+        await AssertTile(Floor);
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var id in new[] { pool, second })
+            {
+                Assert.That(containers.IsEntityInContainer(id), Is.True);
+                Assert.That(SComp<PhysicsComponent>(id).CanCollide, Is.False);
+                Assert.That(containers.IsInSameOrParentContainer(SPlayer, id), Is.False);
+            }
+            var loader = SEntMan.System<MapLoaderSystem>();
+            using var writer = new StringWriter();
+            Assert.That(loader.TrySaveMap(MapData.MapUid, writer), Is.True);
+            using var reader = new StringReader(writer.ToString());
+            Assert.That(loader.TryLoadMap(reader, "finished crossing", out var loaded, out var grids), Is.True);
+            var maps = SEntMan.System<SharedMapSystem>();
+            try
+            {
+                var grid = grids!.Single();
+                var pos = maps.TileIndicesFor(MapData.Grid.Owner, MapData.Grid.Comp, SEntMan.GetCoordinates(TargetCoords));
+                Assert.That(SEntMan.System<TileSystem>().PryTile(pos, grid.Owner), Is.True);
+                var restored = maps.GetAnchoredEntities(grid, pos).Where(id => SEntMan.HasComponent<SolutionComponent>(id)).ToArray();
+                Assert.That(restored, Has.Length.EqualTo(2));
+                Assert.That(restored.All(id => SComp<PhysicsComponent>(id).CanCollide), Is.True);
+            }
+            finally
+            {
+                maps.DeleteMap(loaded!.Value.Comp.MapId);
+            }
+        });
+        await InteractUsing(Pry);
+        await AssertTile(needsLattice ? "WendoverBridgeLattice" : substrate);
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var id in new[] { pool, second })
+            {
+                Assert.That(containers.IsEntityInContainer(id), Is.False);
+                Assert.That(SComp<TransformComponent>(id).Anchored, Is.True);
+                Assert.That(SComp<PhysicsComponent>(id).CanCollide, Is.True);
+                Assert.That(SComp<SolutionComponent>(id).Solution.Volume.Int(), Is.EqualTo(7680));
+            }
+        });
     }
 }

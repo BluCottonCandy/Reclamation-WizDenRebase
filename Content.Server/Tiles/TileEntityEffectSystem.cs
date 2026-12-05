@@ -1,5 +1,6 @@
 using Content.Shared.StepTrigger.Systems;
 using Content.Shared.EntityEffects;
+using Content.Shared.Tiles;
 
 namespace Content.Server.Tiles;
 
@@ -10,6 +11,8 @@ public sealed partial class TileEntityEffectSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        SubscribeLocalEvent<FinishedFloorPlacedEvent>(CoverPools);
+        SubscribeLocalEvent<TileChangedEvent>(UncoverPools);
         SubscribeLocalEvent<TileEntityEffectComponent, StepTriggeredOffEvent>(OnTileStepTriggered);
         SubscribeLocalEvent<TileEntityEffectComponent, StepTriggerAttemptEvent>(OnTileStepTriggerAttempt);
     }
