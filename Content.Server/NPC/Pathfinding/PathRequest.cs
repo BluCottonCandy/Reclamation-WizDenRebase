@@ -51,6 +51,7 @@ public abstract class PathRequest
 public sealed class AStarPathRequest : PathRequest
 {
     public EntityCoordinates End;
+    public int? NodesPerUpdate { get; init; }
 
     /// <summary>
     /// How close we need to be to the end node to be considered as arrived.

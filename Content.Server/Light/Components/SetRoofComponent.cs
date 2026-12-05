@@ -8,4 +8,8 @@ public sealed partial class SetRoofComponent : Component
 {
     [DataField(required: true)]
     public bool Value;
+
+    /// <summary>When specified, also paint or clear daylight-preserving weather protection.</summary>
+    [DataField]
+    public bool? WeatherShelter;
 }

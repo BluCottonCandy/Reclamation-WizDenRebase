@@ -62,12 +62,16 @@ public sealed partial class PathfindingSystem
         }
 
         currentNode = startNode;
-        request.Frontier.Add((0.0f, startNode));
-        request.CostSoFar[startNode] = 0.0f;
+        if (request.CostSoFar.Count == 0)
+        {
+            request.Frontier.Add((0.0f, startNode));
+            request.CostSoFar[startNode] = 0.0f;
+        }
         var count = 0;
         var arrived = false;
 
-        while (request.Frontier.Count > 0 && count < NodeLimit)
+        var budget = request.NodesPerUpdate ?? NodeLimit;
+        while (request.Frontier.Count > 0 && count < budget)
         {
             // Handle whether we need to pause if we've taken too long
             if (count % 20 == 0 && count > 0 && request.Stopwatch.Elapsed > PathTime)
@@ -126,6 +130,9 @@ public sealed partial class PathfindingSystem
 
         if (!arrived)
         {
+            if (request.NodesPerUpdate.HasValue && request.Frontier.Count > 0)
+                return PathResult.Continuing;
+
             return PathResult.NoPath;
         }
 

@@ -1,0 +1,237 @@
+- type: construction
+  id: N14WallAdobe
+  graph: N14AdobeWall
+  targetNode: AdobeWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14walladobe-name
+  description: reclamation-wall-n14walladobe-description
+
+- type: construction
+  id: N14WallAdobeTall
+  graph: N14AdobeWall
+  targetNode: AdobeWallTall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14walladobetall-name
+  description: reclamation-wall-n14walladobetall-description
+
+- type: construction
+  id: N14WallMetalHalf
+  graph: N14HalfWall
+  targetNode: Metal
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallmetalhalf-name
+  description: reclamation-wall-n14wallmetalhalf-description
+
+- type: construction
+  id: N14WallRoughScrapSlanted
+  graph: N14ScrapWall
+  targetNode: RoughScrapWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallroughscrapslanted-name
+  description: reclamation-wall-n14wallroughscrapslanted-description
+
+- type: construction
+  id: N14WallRoughScrapTall
+  graph: N14ScrapWall
+  targetNode: RoughScrapWallTall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallroughscraptall-name
+  description: reclamation-wall-n14wallroughscraptall-description
+
+- type: construction
+  id: N14WallScrapBlueSlanted
+  graph: N14ScrapWall
+  targetNode: BlueScrapWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallscrapblueslanted-name
+  description: reclamation-wall-n14wallscrapblueslanted-description
+
+- type: construction
+  id: N14WallScrapBlueTall
+  graph: N14ScrapWall
+  targetNode: BlueScrapWallTall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallscrapbluetall-name
+  description: reclamation-wall-n14wallscrapbluetall-description
+
+- type: construction
+  id: N14WallScrapRedSlanted
+  graph: N14ScrapWall
+  targetNode: RedScrapWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallscrapredslanted-name
+  description: reclamation-wall-n14wallscrapredslanted-description
+
+- type: construction
+  id: N14WallScrapRedTall
+  graph: N14ScrapWall
+  targetNode: RedScrapWallTall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallscrapredtall-name
+  description: reclamation-wall-n14wallscrapredtall-description
+
+- type: construction
+  id: N14WallScrapSlanted
+  graph: N14ScrapWall
+  targetNode: SheetScrapWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallscrapslanted-name
+  description: reclamation-wall-n14wallscrapslanted-description
+
+- type: construction
+  id: N14WallScrapTall
+  graph: N14ScrapWall
+  targetNode: SheetScrapWallTall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallscraptall-name
+  description: reclamation-wall-n14wallscraptall-description
+
+- type: construction
+  id: N14WallScrapWhiteSlanted
+  graph: N14ScrapWall
+  targetNode: WhiteScrapWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallscrapwhiteslanted-name
+  description: reclamation-wall-n14wallscrapwhiteslanted-description
+
+- type: construction
+  id: N14WallScrapWhiteTall
+  graph: N14ScrapWall
+  targetNode: WhiteScrapWallTall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallscrapwhitetall-name
+  description: reclamation-wall-n14wallscrapwhitetall-description
+
+- type: construction
+  id: N14WallWoodHalf
+  graph: N14HalfWall
+  targetNode: Wood
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallwoodhalf-name
+  description: reclamation-wall-n14wallwoodhalf-description
+
+- type: construction
+  id: N14WallWoodLog
+  graph: N14WoodWall
+  targetNode: logWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallwoodlog-name
+  description: reclamation-wall-n14wallwoodlog-description
+
+- type: construction
+  id: N14WallWoodSlanted
+  graph: N14WoodWall
+  targetNode: WoodWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallwoodslanted-name
+  description: reclamation-wall-n14wallwoodslanted-description
+
+- type: construction
+  id: N14WallWoodTall
+  graph: N14WoodWall
+  targetNode: WallWoodTall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+  name: reclamation-wall-n14wallwoodtall-name
+  description: reclamation-wall-n14wallwoodtall-description

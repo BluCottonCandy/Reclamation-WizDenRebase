@@ -1,0 +1,36 @@
+- type: entity
+  id: MarkerWeatherblocker
+  parent: RoofMarker
+  name: Paint weather shelter
+  suffix: Roof and shade
+  description: Place on a tile to shade it and block the weather.
+  components:
+  - type: SetRoof
+    value: true
+    weatherShelter: false
+
+- type: entity
+  id: MarkerWeatherblockerNoRoof
+  parent: RoofMarker
+  name: Paint weather shelter
+  suffix: Keep daylight
+  description: Place on a tile to block the weather and let daylight through.
+  components:
+  - type: SetRoof
+    value: false
+    weatherShelter: true
+  - type: Sprite
+    layers:
+    - state: blue
+      shader: unshaded
+
+- type: entity
+  id: MarkerClearWeatherShelter
+  parent: NoRoofMarker
+  name: Erase weather shelter
+  suffix: Clear tile
+  description: Clears the painted roof and weather shelter from this tile.
+  components:
+  - type: SetRoof
+    value: false
+    weatherShelter: false

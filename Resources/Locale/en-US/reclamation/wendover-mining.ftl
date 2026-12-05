@@ -1,0 +1,10 @@
+materials-fertilizer = fertilizer
+materials-raw-N14copper = raw copper
+materials-raw-N14gold = raw gold
+materials-raw-sulfur = raw sulfur
+reagent-desc-fertilizer = Ground fertilizer. Perfect for your plants!
+reagent-name-fertilizer = fertilizer
+stack-wendover-fertilizerore = fertilizer ore
+stack-wendover-n14copperore = copper ore
+stack-wendover-n14goldore = gold ore
+stack-wendover-sulfurore = sulfur ore

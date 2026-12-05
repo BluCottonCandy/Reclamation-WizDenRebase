@@ -1,0 +1,643 @@
+- type: Tag
+  id: ReclamationPlantClipping
+
+- type: Tag
+  id: PlantSampleTaker
+
+- type: entity
+  abstract: true
+  parent: FoodProduceBase
+  id: N14FloraProduce
+  name: wild produce base
+  description: A wild plant produce grown in the wastes.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Flora/wastelandflora.rsi
+    scale: 0.7, 0.7
+  - type: Item
+    sprite: _Nuclear14/Objects/Consumable/Flora/wastelandflora.rsi
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 3
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 1
+      - ReagentId: Vitamin
+        Quantity: 1
+      - ReagentId: N14RadParticleFood
+        Quantity: 1
+
+- type: entity
+  abstract: true
+  parent: N14FloraProduce
+  id: N14FloraProduceFood
+  name: wild food produce base
+  description: A wild plant produce grown in the wastes.
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 4
+      - ReagentId: N14RadParticleFood
+        Quantity: 1
+
+- type: entity
+  parent: BaseItem
+  id: N14SeedBase
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Tag
+    tags:
+    - ReclamationPlantClipping
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/seeds.rsi
+    state: seed
+    scale: 0.75, 0.75
+  - type: StaticPrice
+    price: 1
+
+- type: entity
+  abstract: true
+  id: N14WastelandFlora
+  description: A plant growing wild in the wasteland.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Flora/wastelandflora.rsi
+  - type: Item
+    sprite: _Nuclear14/Objects/Consumable/Flora/wastelandflora.rsi
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Gatherable
+    toolWhitelist:
+      components:
+      - Hands
+  - type: Tag
+    tags:
+    - Structure
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  parent: N14MaterialBase
+  id: N14MaterialAntChitin
+  name: ant chitin
+  description: A strong and resistent piece of ant "skin".
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/mob_drops.rsi
+    state: chitin_3
+    layers:
+    - state: chitin_3
+      map:
+      - base
+  - type: Stack
+    stackType: AntChitin
+    count: 3
+    baseLayer: base
+    layerStates:
+    - chitin_1
+    - chitin_1
+    - chitin_2
+    - chitin_3
+  - type: PhysicalComposition
+    materialComposition:
+      AntChitin: 100
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 2
+
+- type: entity
+  parent: N14MaterialAntChitin
+  id: N14MaterialAntChitin1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: BaseItem
+  id: N14FoodFireantNectar
+  name: fire ant nectar
+  description: A small crystal of fire ant nectar.
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/ingredients.rsi
+    state: flour-big
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: N14FireAntNectar
+        Quantity: 10
+  - type: Spillable
+    solution: food
+  - type: MeleeWeapon
+    soundNoDamage:
+      path: /Audio/Effects/Fluids/splat.ogg
+    damage:
+      types:
+        Blunt: 0
+  - type: StaticPrice
+    price: 15
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: N14FireAntNectar
+        Quantity: 10
+
+- type: entity
+  parent: N14FoodFireantNectar
+  id: N14FoodCazadorAcidSac
+  name: cazador acid sac
+  description: A small acid sac from a cazador.
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/ingredients.rsi
+    state: flour-big
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: N14CazadorAcid
+        Quantity: 10
+  - type: StaticPrice
+    price: 59
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: N14CazadorAcid
+        Quantity: 10
+
+- type: entity
+  parent: N14FoodFireantNectar
+  id: N14FoodBloatflyAcidSac
+  name: bloatfly acid sac
+  description: A small acid sac from a bloatfly.
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/ingredients.rsi
+    state: flour-big
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: N14BloatflyAcid
+        Quantity: 10
+      - ReagentId: N14BloatflyMilk
+        Quantity: 5
+  - type: StaticPrice
+    price: 1
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: N14BloatflyAcid
+        Quantity: 10
+      - ReagentId: N14BloatflyMilk
+        Quantity: 5
+
+- type: entity
+  id: N14WildCaveFungus
+  parent: BasePlant
+  name: Cave Fungus
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Hydroponics/cavefungus.rsi
+  - type: PlantData
+    noun: seeds-noun-spores
+    name: seeds-wendover-cave-fungus-name
+    packetPrototype: N14FloraWildCaveFungusClippingSeed
+    productPrototypes:
+    - N14FloraProduceWildCaveFungus
+    mutationPrototypes:
+    - N14WildCaveFungusRad
+  - type: Plant
+    lifespan: 25
+    maturation: 20
+    production: 1
+    yield: 3
+    potency: 10
+    growthStages: 3
+  - type: PlantGrowth
+    waterConsumption: 2
+  - type: PlantChemicals
+    chemicals:
+      ExtractFungus:
+        min: 1
+        max: 10
+        potencyDivisor: 25
+
+- type: entity
+  parent: N14SeedBase
+  id: N14FloraWildCaveFungusClippingSeed
+  name: cave fungus spores
+  components:
+  - type: Seed
+    plantId: N14WildCaveFungus
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Hydroponics/cavefungus.rsi
+
+- type: entity
+  parent: N14FloraProduceFood
+  id: N14FloraProduceWildCaveFungus
+  name: cave fungus
+  description: A cave fungi.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Hydroponics/cavefungus.rsi
+    state: CaveFungus
+  - type: Stack
+    stackType: CaveFungus
+    count: 1
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: ExtractFungus
+        Quantity: 10
+  - type: Produce
+    plantId: N14WildCaveFungus
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: ExtractFungus
+        Quantity: 10
+
+- type: entity
+  parent: N14WastelandFlora
+  id: N14WastelandFloraWildCaveFungus
+  name: cave fungus
+  description: A healthy-looking fungi.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Hydroponics/cavefungus.rsi
+    state: wild_fungus
+  - type: OreVein
+    currentOre: WildCaveFungus
+  - type: Gatherable
+    toolWhitelist:
+      components:
+      - Hands
+      tags:
+      - PlantSampleTaker
+    loot:
+      All:
+        id: N14FloraProduceWildCaveFungus
+        prob: 0.75
+        amount: 1,3
+      PlantSampleTaker:
+        id: N14FloraWildCaveFungusClippingSeed
+        prob: 0.75
+        amount: 1
+
+- type: ore
+  id: WildCaveFungus
+  oreEntity: N14FloraProduceWildCaveFungus
+
+- type: entity
+  id: N14WildCaveFungusRad
+  parent: BasePlant
+  name: Irradiated Cave Fungus
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Hydroponics/cavefungusrad.rsi
+  - type: PlantData
+    noun: seeds-noun-spores
+    name: seeds-wendover-cave-fungus-rad-name
+    packetPrototype: N14FloraWildCaveFungusRadClippingSeed
+    productPrototypes:
+    - N14FloraProduceWildCaveFungusRad
+  - type: Plant
+    lifespan: 25
+    maturation: 20
+    production: 1
+    yield: 3
+    potency: 10
+    growthStages: 3
+  - type: PlantGrowth
+    waterConsumption: 2
+  - type: PlantChemicals
+    chemicals:
+      ExtractFungusRad:
+        min: 1
+        max: 10
+        potencyDivisor: 25
+
+- type: entity
+  parent: N14SeedBase
+  id: N14FloraWildCaveFungusRadClippingSeed
+  name: irradiated cave fungus spores
+  components:
+  - type: Seed
+    plantId: N14WildCaveFungusRad
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Hydroponics/cavefungusrad.rsi
+
+- type: entity
+  parent: N14FloraProduceFood
+  id: N14FloraProduceWildCaveFungusRad
+  name: irradiated fungus
+  description: A glowing fungi.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Hydroponics/cavefungusrad.rsi
+    state: CaveFungusRad
+  - type: Stack
+    stackType: CaveFungusRad
+    count: 1
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: ExtractFungusRad
+        Quantity: 10
+  - type: Produce
+    plantId: N14WildCaveFungusRad
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: ExtractFungusRad
+        Quantity: 10
+
+- type: entity
+  parent: N14WastelandFlora
+  id: N14WastelandFloraWildCaveFungusRad
+  name: irradiated fungus
+  description: A glowing fungi.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Hydroponics/cavefungusrad.rsi
+    state: CaveFungusRad
+  - type: OreVein
+    currentOre: WildCaveFungusRad
+  - type: PointLight
+    radius: 1.5
+    energy: 0.7
+    color: '#2CFA1F'
+    castShadows: false
+    netsync: false
+  - type: RadiationSource
+    intensity: 0.3
+    slope: 0.03
+  - type: Gatherable
+    toolWhitelist:
+      components:
+      - Hands
+      tags:
+      - PlantSampleTaker
+    loot:
+      All:
+        id: N14FloraProduceWildCaveFungusRad
+        prob: 0.75
+        amount: 1,3
+      PlantSampleTaker:
+        id: N14FloraWildCaveFungusRadClippingSeed
+        prob: 0.75
+        amount: 1
+
+- type: ore
+  id: WildCaveFungusRad
+  oreEntity: N14FloraProduceWildCaveFungusRad
+
+- type: stack
+  id: CaveFungus
+  name: stack-wendover-cavefungus
+  icon:
+    sprite: _Nuclear14/Objects/Specific/Hydroponics/cavefungus.rsi
+    state: CaveFungus
+  spawn: N14FloraProduceWildCaveFungus
+  maxCount: 5
+
+- type: stack
+  id: CaveFungusRad
+  name: stack-wendover-cavefungusrad
+  icon:
+    sprite: _Nuclear14/Objects/Specific/Hydroponics/cavefungusrad.rsi
+    state: CaveFungusRad
+  spawn: N14FloraProduceWildCaveFungusRad
+  maxCount: 5
+
+- type: stack
+  id: AntChitin
+  name: stack-wendover-antchitin
+  icon:
+    sprite: _Nuclear14/Objects/Misc/mob_drops.rsi
+    state: chitin_3
+  spawn: N14MaterialAntChitin1
+  maxCount: 3
+
+- type: material
+  id: AntChitin
+  stackEntity: N14MaterialAntChitin1
+  name: materials-antchitin
+  unit: materials-unit-piece
+  icon:
+    sprite: _Nuclear14/Objects/Misc/mob_drops.rsi
+    state: chitin_3
+  price: 0.05
+
+- type: reagent
+  id: ExtractFungus
+  name: reagent-name-extract-fungus
+  group: Toxins
+  desc: reagent-desc-extract-fungus
+  physicalDesc: reagent-physical-desc-fizzy
+  color: '#4eff3b'
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.4
+      - !type:AdjustReagent
+        reagent: Water
+        amount: 0.4
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1
+            Radiation: 0.1
+      - !type:Vomit
+        probability: 0.1
+
+- type: reagent
+  id: ExtractFungusRad
+  name: reagent-name-extract-fungusrad
+  group: Toxins
+  desc: reagent-desc-extract-fungusrad
+  physicalDesc: reagent-physical-desc-fizzy
+  color: '#4eff3b'
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.4
+      - !type:AdjustReagent
+        reagent: Water
+        amount: 0.4
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1
+            Radiation: 3
+      - !type:Vomit
+        probability: 0.3
+
+- type: reagent
+  id: FireToxin
+  name: reagent-name-firetoxin
+  group: Toxins
+  desc: reagent-desc-firetoxin
+  flavor: tingly
+  color: '#cf3600'
+  physicalDesc: reagent-physical-desc-burning
+  plantMetabolism:
+  - !type:PlantAdjustToxins
+    amount: 10
+  - !type:PlantAdjustHealth
+    amount: -5
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: 3
+            Poison: 2
+
+- type: reagent
+  id: CazadorVenom
+  name: reagent-name-cazador-venom
+  group: Toxins
+  desc: reagent-desc-cazador-venom
+  flavor: terrible
+  color: '#cf3600'
+  physicalDesc: reagent-physical-desc-bubbling
+  plantMetabolism:
+  - !type:PlantAdjustToxins
+    amount: 10
+  - !type:PlantAdjustHealth
+    amount: -5
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.2
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1
+            Asphyxiation: 0.75
+            Bloodloss: 0.75
+
+- type: reagent
+  id: N14BloatflyAcid
+  name: reagent-name-bloatflyacid
+  desc: reagent-desc-bloatflyacid
+  physicalDesc: reagent-physical-desc-clumpy
+  color: '#9ceb4d'
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type:
+          - Human
+        damage:
+          types:
+            Poison: 1
+
+- type: reagent
+  id: N14BloatflyMilk
+  name: reagent-name-bloatflymilk
+  desc: reagent-desc-bloatflymilk
+  physicalDesc: reagent-physical-desc-thick-and-grainy
+  color: '#CBFF00'
+  recognizable: true
+  flavor: pilk
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:Satiate
+        factor: 4
+        satiationType: Thirst
+
+- type: reagent
+  id: N14CazadorAcid
+  name: reagent-name-cazadoracid
+  desc: reagent-desc-cazadoracid
+  physicalDesc: reagent-physical-desc-clumpy
+  color: '#9ceb4d'
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type:
+          - Human
+        damage:
+          types:
+            Poison: 2
+
+- type: reagent
+  id: N14FireAntNectar
+  name: reagent-name-fireantnectar
+  desc: reagent-desc-fireantnectar
+  physicalDesc: reagent-physical-desc-clumpy
+  color: '#cc4814'
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: -0.25
+            Shock: -0.25
+            Cold: -0.25
+            Caustic: -0.25
+    Digestion:
+      effects:
+      - !type:Satiate
+        factor: 3
+        satiationType: Hunger
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4

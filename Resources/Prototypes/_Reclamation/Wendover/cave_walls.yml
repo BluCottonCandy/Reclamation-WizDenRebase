@@ -1,0 +1,562 @@
+- type: entity
+  id: WendoverBaseAsteroidRock
+  abstract: true
+  parent: BaseStructure
+  name: ore rock
+  suffix: Low Ore Yield
+  description: A rocky asteroid.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Structures/Walls/asteroid_rock.rsi
+    state: full
+  - type: Damageable
+    damageModifierSet: Rock
+  - type: Occluder
+  - type: Airtight
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: -0.5,-0.5,0.5,0.5
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:CornerSpriteSmoothing
+      mask:
+      - walls
+      base: rock_
+  - type: OreVein
+    oreChance: 0.2
+    oreRarityPrototypeId: WendoverOreDistributionStandard
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  id: AsteroidAltRock
+  parent: WendoverBaseAsteroidRock
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+
+- type: entity
+  id: MountainRockMining
+  parent: WendoverBaseAsteroidRock
+  name: mountain rock
+  suffix: Low Yield/Higher Value Ore
+  description: A craggy mountain wall.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Structures/Walls/mountain_rock_ore.rsi
+    state: full
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: OreVein
+    oreChance: 0.2
+    oreRarityPrototypeId: N14RandomOreDistributionHigh
+
+- type: entity
+  id: N14RockGrey
+  parent: WendoverBaseWall
+  name: asteroid rock
+  description: A rocky asteroid.
+  components:
+  - type: Transform
+    noRot: true
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_asteroid_
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock_asteroid
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock_asteroid
+  - type: Damageable
+    damageModifierSet: Rock
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/break_stone.ogg
+          params:
+            volume: -6
+  - type: Injurable
+    damageContainer: StructuralInorganic
+
+- type: entity
+  id: N14RockGreyMining
+  parent: WendoverBaseAsteroidRock
+  name: ore vein
+  suffix: higher ore yield .44
+  description: An asteroid.
+  components:
+  - type: OreVein
+    oreChance: 0.44
+    oreRarityPrototypeId: WendoverOreDistributionStandard
+  - type: Damageable
+    damageModifierSet: Rock
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Injurable
+    damageContainer: StructuralInorganic
+
+- type: entity
+  id: N14RockGreyMiningRich
+  parent: N14RockGreyMining
+  name: ore vein
+  suffix: higher ore yield 100
+  description: An asteroid.
+  components:
+  - type: OreVein
+    oreChance: 1
+    oreRarityPrototypeId: WendoverOreDistributionStandard
+
+- type: entity
+  id: N14RockGreySalt
+  parent: N14RockGrey
+  description: An ore vein rich with salt.
+  suffix: Salt
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreSalt
+  - type: Sprite
+    layers:
+    - state: rock_asteroid
+    - state: rock_salt
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_asteroid_
+
+- type: entity
+  id: N14WallRock
+  parent: WendoverBaseWall
+  name: rock
+  suffix: planetmap
+  components:
+  - type: Transform
+    noRot: true
+  - type: SoundOnGather
+  - type: Gatherable
+    toolWhitelist:
+      tags:
+      - Pickaxe
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  id: N14WallRockAndesite
+  name: andesite
+  parent: N14WallRock
+  components:
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock_andesite
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock_andesite
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_andesite_
+
+- type: entity
+  id: N14WallRockAndesiteMining
+  parent: N14WallRockAndesite
+  name: andesite
+  suffix: Random Ore Yield
+  description: An andesite outcrop. Could be hiding something.
+  components:
+  - type: OreVein
+    oreChance: 0.33
+    oreRarityPrototypeId: WendoverOreDistributionStandard
+
+- type: entity
+  id: N14WallRockAndesiteSalt
+  parent: N14WallRockAndesite
+  description: An ore vein rich with salt.
+  suffix: Salt
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreSalt
+  - type: Sprite
+    layers:
+    - state: rock_andesite
+    - state: rock_salt
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_andesite_
+
+- type: entity
+  id: N14WallRockBasalt
+  name: basalt
+  parent: N14WallRock
+  components:
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock_wall
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock_wall
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_wall_
+
+- type: entity
+  id: N14WallRockBasaltMining
+  parent: N14WallRockBasalt
+  name: basalt
+  suffix: Random Ore Yield
+  description: A basalt outcrop. Could be hiding something.
+  components:
+  - type: OreVein
+    oreChance: 0.33
+    oreRarityPrototypeId: WendoverOreDistributionStandard
+
+- type: entity
+  id: N14WallRockBasaltSalt
+  parent: N14WallRockBasalt
+  description: An ore vein rich with salt.
+  suffix: Salt
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreSalt
+  - type: Sprite
+    layers:
+    - state: rock_wall
+    - state: rock_salt
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_wall_
+
+- type: entity
+  parent:
+  - N14WallRockDroughtSlantedIndestructible
+  - N14BaseWallSlantedMetal
+  id: N14WallRockDroughtSlanted
+  name: rock wall
+  suffix: slanted
+  components:
+  - type: SoundOnGather
+  - type: Gatherable
+    toolWhitelist:
+      tags:
+      - Pickaxe
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  parent: BaseWallIndestructible
+  id: N14WallRockDroughtSlantedIndestructible
+  name: drought rock wall
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/rockdrought.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/rockdrought.rsi
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:CornerSpriteSmoothing
+      mask:
+      - walls
+      base: slantedrockdrought
+
+- type: entity
+  parent: N14WallRockDroughtSlanted
+  id: N14WallRockDroughtSlantedMining
+  name: rock wall
+  suffix: Random Ore Yield
+  description: A drought rock wall. Could be hiding something.
+  components:
+  - type: OreVein
+    oreChance: 0.33
+    oreRarityPrototypeId: WendoverOreDistributionStandard
+
+- type: entity
+  parent: BaseStructure
+  id: N14WallRockIndestructible
+  suffix: Indestructible
+  name: rock
+  components:
+  - type: Occluder
+  - type: Airtight
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: -0.5,-0.5,0.5,0.5
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock
+
+- type: entity
+  parent:
+  - N14WallRockMammothSlantedIndestructible
+  - N14BaseWallSlantedMetal
+  id: N14WallRockMammothSlanted
+  name: rock wall
+  suffix: slanted
+  components:
+  - type: OreVein
+    oreChance: 0.44
+    oreRarityPrototypeId: WendoverOreDistributionStandard
+  - type: Damageable
+    damageModifierSet: Rock
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Injurable
+    damageContainer: StructuralInorganic
+
+- type: entity
+  parent: BaseWallIndestructible
+  id: N14WallRockMammothSlantedIndestructible
+  name: mammoth rock wall
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/rockmammoth.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/rockmammoth.rsi
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:CornerSpriteSmoothing
+      mask:
+      - walls
+      base: slantedrockmammoth
+
+- type: entity
+  id: N14WallRockMining
+  parent: N14WallRock
+  name: rock
+  suffix: Random Ore Yield
+  description: A rocky outcrop. Could be hiding something.
+  components:
+  - type: OreVein
+    oreChance: 0.33
+    oreRarityPrototypeId: WendoverOreDistributionStandard
+
+- type: entity
+  id: N14WallRockSalt
+  parent: N14WallRock
+  description: An ore vein rich with salt.
+  suffix: Salt
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreSalt
+  - type: Sprite
+    layers:
+    - state: rock
+    - state: rock_salt
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_
+
+- type: entity
+  id: N14WallRockSand
+  name: sandstone
+  parent: N14WallRock
+  components:
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock_sand
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+    layers:
+    - state: rock_sand
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_sand_
+
+- type: entity
+  id: N14WallRockSandMining
+  parent: N14WallRockSand
+  name: sandstone
+  suffix: Random Ore Yield
+  description: A sandstone outcrop. Could be hiding something.
+  components:
+  - type: OreVein
+    oreChance: 0.33
+    oreRarityPrototypeId: WendoverOreDistributionStandard
+
+- type: entity
+  id: N14WallRockSandSalt
+  parent: N14WallRockSand
+  description: An ore vein rich with salt.
+  suffix: Salt
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreSalt
+  - type: Sprite
+    layers:
+    - state: rock_sand
+    - state: rock_salt
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask:
+      - walls
+      base: rock_sand_
+
+- type: entity
+  parent:
+  - N14WallRockSlantedIndestructible
+  - N14BaseWallSlantedMetal
+  id: N14WallRockSlanted
+  name: rock wall
+  suffix: slanted
+  components:
+  - type: SoundOnGather
+  - type: Gatherable
+    toolWhitelist:
+      tags:
+      - Pickaxe
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  parent: BaseWallIndestructible
+  id: N14WallRockSlantedIndestructible
+  name: rock wall
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/rock.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/rock.rsi
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:CornerSpriteSmoothing
+      mask:
+      - walls
+      base: slantedrock

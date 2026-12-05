@@ -49,6 +49,7 @@ entities:
   - uid: 2
     components:
     - type: Transform
+    - type: WendoverMap
     - type: Map
       mapPaused: true
     - type: MapLight

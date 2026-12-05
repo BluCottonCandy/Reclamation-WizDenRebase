@@ -283,7 +283,10 @@
     sprite: _Nuclear14/Structures/Walls/ms13/slanted/bunker.rsi
   - type: IconSmooth
     key: walls
-    base: slantedbunker
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ walls ]
+      base: slantedbunker
 
 - type: entity
   parent:
@@ -292,7 +295,10 @@
   id: N14WallRoughScrapSlanted
   name: rough scrap wall
   suffix: slanted
-  components: []
+  components:
+  - type: Construction
+    graph: N14ScrapWall
+    node: RoughScrapWall
 
 - type: entity
   parent: ClosetBase
@@ -529,7 +535,10 @@
     sprite: _Nuclear14/Structures/Walls/ms13/slanted/roughscrap.rsi
   - type: IconSmooth
     key: walls
-    base: slantedroughscrap
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ walls ]
+      base: slantedroughscrap
 
 - type: entity
   parent: N14BaseWallSlanted
