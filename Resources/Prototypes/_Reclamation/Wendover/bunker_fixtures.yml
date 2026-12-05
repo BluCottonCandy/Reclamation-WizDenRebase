@@ -31,29 +31,6 @@
     damageContainer: Inorganic
 
 - type: entity
-  parent: N14Bed
-  id: N14BedWood
-  name: wooden bed
-  description: A bed with a wooden frame.
-  components:
-  - type: Sprite
-    state: bed_wood
-
-- type: entity
-  parent: N14Bed
-  id: N14BedWoodBunk
-  name: wooden bunk bed
-  description: A bunk bed with a wooden frame.
-  components:
-  - type: Sprite
-    state: bed_wood_bunk
-    drawdepth: OverMobs
-  - type: Strap
-    position: Down
-    rotation: -270
-    buckleOffset: 0,0.3
-
-- type: entity
   parent: N14ChairMetalGreen
   id: N14ChairMetalBlue
   suffix: blue
@@ -325,20 +302,6 @@
     bodyType: Static
   - type: Anchorable
     delay: 3600
-
-- type: entity
-  parent: Bed
-  id: N14Bed
-  name: Bed
-  description: A clean mattress for sleeping on.
-  components:
-  - type: Sprite
-    noRot: false
-    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
-    state: bed
-  - type: Transform
-    anchored: false
-    noRot: false
 
 - type: entity
   parent: Chair

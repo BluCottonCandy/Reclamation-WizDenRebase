@@ -1,0 +1,156 @@
+- type: entity
+  parent: SolutionDrain
+  id: WendoverToiletDrain
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      maxVol: 500
+
+- type: entity
+  parent: SeatBase
+  id: N14Toilet
+  name: toilet
+  description: Waste not, want not
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: toilet
+  - type: Anchorable
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    anchored: true
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+    - trigger: !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: AmbientSound
+    enabled: false
+    volume: -8
+    range: 8
+    sound:
+      path: /Audio/Ambience/Objects/drain.ogg
+  - type: SecretStash
+    secretStashName: secret-stash-toilet
+    maxItemSize: Small
+    blacklist:
+      components: [ Utensil, SolutionTransfer ]
+  - type: Solution
+    id: toilet
+    solution:
+      maxVol: 250
+  - type: SolutionManager
+    solutions: [ WendoverToiletDrain ]
+  - type: DumpableSolution
+    solution: drainBuffer
+  - type: DrainableSolution
+    solution: toilet
+  - type: ReagentTank
+  - type: Edible
+    edible: Drink
+    solution: toilet
+    utensil: Spoon
+    utensilRequired: true
+    destroyOnEmpty: false
+
+- type: entity
+  parent: N14Toilet
+  id: N14ToiletWater
+  suffix: filled water
+  components:
+  - type: Solution
+    solution:
+      maxVol: 200
+      reagents:
+      - ReagentId: Water
+        Quantity: 200
+  - type: SolutionRegeneration
+    refillOnDrain: true
+    generated:
+      reagents:
+      - ReagentId: Water
+        Quantity: 2
+
+- type: entity
+  parent: N14Toilet
+  id: N14ToiletDirty
+  suffix: filled dirty water
+  components:
+  - type: Solution
+    solution:
+      maxVol: 200
+      reagents:
+      - ReagentId: WaterDirty
+        Quantity: 180
+      - ReagentId: GastroToxin
+        Quantity: 20
+  - type: SolutionRegeneration
+    refillOnDrain: true
+    generated:
+      reagents:
+      - ReagentId: WaterDirty
+        Quantity: 3
+      - ReagentId: GastroToxin
+        Quantity: 1
+
+- type: entity
+  parent: N14Toilet
+  id: N14ToiletIrradiated
+  suffix: filled rad water
+  components:
+  - type: Solution
+    solution:
+      maxVol: 200
+      reagents:
+      - ReagentId: WaterIrradiated
+        Quantity: 180
+      - ReagentId: GastroToxin
+        Quantity: 20
+  - type: SolutionRegeneration
+    refillOnDrain: true
+    generated:
+      reagents:
+      - ReagentId: WaterIrradiated
+        Quantity: 3
+      - ReagentId: GastroToxin
+        Quantity: 1
+
+- type: entity
+  parent: N14JunkMetalBase
+  id: N14JunkUrinal
+  name: broken urinal
+  description: A broken stinky urinal.
+  components:
+  - type: Sprite
+    state: junk_urinal
+
+- type: entity
+  parent: SeatBase
+  id: N14JunkToilet
+  name: broken toilet
+  description: Once a porcelain throne. Now it's junk.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    state: junk_toilet
+    snapCardinals: false
+    drawdepth: Overdoors
+  - type: SecretStash
+    secretStashName: secret-stash-toilet
+    maxItemSize: Small

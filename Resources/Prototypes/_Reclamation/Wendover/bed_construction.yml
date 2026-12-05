@@ -1,0 +1,178 @@
+- type: constructionGraph
+  id: N14Bed
+  start: start
+  graph:
+    - node: start
+      actions:
+        - !type:DestroyEntity {}
+      edges:
+        - to: bed
+          completed:
+            - !type:SnapToGrid {}
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 1
+            - material: Cloth
+              amount: 6
+              doAfter: 2
+        - to: bedwood
+          completed:
+            - !type:SnapToGrid {}
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+            - material: Cloth
+              amount: 6
+              doAfter: 2
+        - to: bedwoodbunk
+          completed:
+            - !type:SnapToGrid {}
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+            - material: Cloth
+              amount: 6
+              doAfter: 2
+        - to: bedroll
+          completed:
+            - !type:SnapToGrid {}
+          steps:
+            - material: Cloth
+              amount: 3
+              doAfter: 2
+        - to: mattress
+          completed:
+            - !type:SnapToGrid {}
+          steps:
+            - material: Cloth
+              amount: 6
+              doAfter: 2
+    - node: bed
+      entity: N14Bed
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 6
+          steps:
+            - tool: Screwing
+              doAfter: 1
+    - node: bedwood
+      entity: N14BedWood
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 2
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 6
+          steps:
+            - tool: Screwing
+              doAfter: 2
+    - node: bedwoodbunk
+      entity: N14BedWoodBunk
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 2
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 6
+          steps:
+            - tool: Screwing
+              doAfter: 2
+    - node: bedroll
+      entity: N14Bedroll
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 3
+          steps:
+            - tool: Slicing
+              doAfter: 1
+    - node: mattress
+      entity: N14BedMattress0
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 6
+          steps:
+            - tool: Cutting
+
+- type: construction
+  id: N14Bed
+  name: reclamation-construction-n14bed-name
+  description: reclamation-construction-n14bed-description
+  graph: N14Bed
+  targetNode: bed
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked {}
+
+- type: construction
+  id: N14BedWood
+  name: reclamation-construction-n14bedwood-name
+  description: reclamation-construction-n14bedwood-description
+  graph: N14Bed
+  targetNode: bedwood
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked {}
+
+- type: construction
+  id: N14BedWoodBunk
+  name: reclamation-construction-n14bedwoodbunk-name
+  description: reclamation-construction-n14bedwoodbunk-description
+  graph: N14Bed
+  targetNode: bedwoodbunk
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+
+- type: construction
+  id: N14Bedroll
+  name: reclamation-construction-n14bedroll-name
+  description: reclamation-construction-n14bedroll-description
+  graph: N14Bed
+  targetNode: bedroll
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked {}
+
+- type: construction
+  id: N14BedMattress0
+  name: reclamation-construction-n14bedmattress0-name
+  description: reclamation-construction-n14bedmattress0-description
+  graph: N14Bed
+  targetNode: mattress
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked {}
