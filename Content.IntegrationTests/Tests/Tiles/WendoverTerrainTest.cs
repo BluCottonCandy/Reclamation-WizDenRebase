@@ -58,6 +58,14 @@ public sealed class WendoverTerrainTest : GameTest
                 }
                 Assert.That(fullPools, Is.EqualTo(level switch { "surface" => 30495, "vault" => 2000, _ => 84 }));
                 Assert.That(refilling, Is.Zero);
+                var rugTile = level switch
+                {
+                    "surface" => new Vector2i(-88, 221),
+                    "vault" => new Vector2i(89, 46),
+                    _ => new Vector2i(39, 40),
+                };
+                Assert.That(maps.GetAnchoredEntities(grid, rugTile)
+                    .Any(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == "N14RugBlue"));
                 var (counterX, counterY, stationId, stationX, stationY) = level switch
                 {
                     "surface" => (-125, -198, "TableReinforced", 101, 232),
