@@ -1,0 +1,1219 @@
+# Private visual shells. Their motion, sounds, and sprites follow the corresponding Reclamation mobs.
+- type: entity
+  id: ReclamationPhantomGhoul
+  name: Feral Ghoul
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: alive
+      sprite: _Nuclear14/Mobs/Ghouls/ghoul-feral.rsi
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14GhoulAggro
+      params:
+        volume: -12
+        maxDistance: 10
+    idleVoice:
+      collection: N14GhoulIdle
+      params:
+        volume: -15
+        maxDistance: 5
+    minVoiceDelay: 10
+    maxVoiceDelay: 60
+    angle: 0
+    animation: WeaponArcFist
+    range: 1
+    attackRate: 2
+    swing:
+      collection: N14GhoulAttack
+  description: Humans who have lost all capacity for thought, driven only by instinct with an increased level of
+    aggression and appetite. They cannot be saved.
+- type: entity
+  id: ReclamationPhantomMutant
+  name: Super Mutant Brute
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    scale: 1.5, 1.5
+    drawdepth: Mobs
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: melee
+      sprite: _Nuclear14/Mobs/SuperMutants/supermutant.rsi
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14SuperMutantAlert
+      params:
+        volume: -3
+        maxDistance: 10
+    idleVoice:
+      collection: N14SuperMutantIdle
+      params:
+        volume: -6
+        maxDistance: 7
+    minVoiceDelay: 15
+    maxVoiceDelay: 60
+    angle: 60
+    animation: WeaponArcFist
+    range: 1.8
+    attackRate: 2
+    swing:
+      collection: N14SuperMutantAttack
+  description: A super mutant armed with a makeshift sledgehammer, hunting anything it can crush.
+- type: entity
+  id: ReclamationPhantomDeathclaw
+  name: deathclaw
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: deathclaw
+      sprite: _Nuclear14/Mobs/Animals/deathclaw.rsi
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14DeathclawAttack
+      params:
+        volume: -3
+        maxDistance: 10
+    idleVoice:
+      collection: N14DeathclawIdle
+      params:
+        volume: -8
+        maxDistance: 5
+    minVoiceDelay: 10
+    maxVoiceDelay: 30
+    angle: 60
+    animation: WeaponArcClaw
+    range: 2
+    attackRate: 2
+    swing:
+      collection: N14DeathclawAttack
+  description: Large and powerful ambush predators, they will slice to ribbons anything that moves near their nest.
+- type: entity
+  id: ReclamationPhantomRaider
+  name: Psycho Raider
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    layers:
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+      color: '#bd9274'
+    - sprite: _Nuclear14/Clothing/Uniforms/FalloutSuits/wastelanderrags.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: _Nuclear14/Clothing/Shoes/FalloutShoes/raider.rsi
+      state: equipped-FEET
+    - sprite: _Nuclear14/Clothing/Hands/Gloves/clothgloves.rsi
+      state: equipped-HAND
+    - sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutraiderbadlands.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: _Nuclear14/Clothing/Eyes/weldgoggles.rsi
+      state: equipped-EYES
+    - sprite: _Nuclear14/Clothing/Mask/brownbalaclava.rsi
+      state: equipped-MASK
+    - sprite: _Nuclear14/Objects/Weapons/Melee/kitchen_knife.rsi
+      state: inhand-right
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    idleVoice:
+      collection: ReclamationRaiderVoice
+      params:
+        volume: -6
+        maxDistance: 12
+    minVoiceDelay: 10
+    maxVoiceDelay: 10
+    angle: 30
+    animation: WeaponArcPunch
+    range: 1.5
+    attackRate: 1.5
+    swing:
+      collection: Punch
+  description: Psychopatic raider who will stab and rob just about anyone.
+- type: entity
+  id: ReclamationPhantomRaiderRanged
+  name: Psycho Raider
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    layers:
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+      color: '#bd9274'
+    - sprite: _Nuclear14/Clothing/Uniforms/FalloutSuits/wastelanderrags.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: _Nuclear14/Clothing/Shoes/FalloutShoes/raider.rsi
+      state: equipped-FEET
+    - sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutlightmetal.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: _Nuclear14/Clothing/Mask/Bandanas/brownscarf.rsi
+      state: equipped-MASK
+    - sprite: _Nuclear14/Objects/Weapons/Guns/SMGs/10mmPIPE.rsi
+      state: inhand-right
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    idleVoice:
+      collection: ReclamationRaiderVoice
+      params:
+        volume: -6
+        maxDistance: 12
+    minVoiceDelay: 10
+    maxVoiceDelay: 10
+    angle: 30
+    animation: WeaponArcPunch
+    range: 1.5
+    attackRate: 1.33
+    swing:
+      collection: Punch
+    gunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol10mm/shot1.ogg
+  description: Psychopatic raider who will shoot and rob just about anyone.
+- type: entity
+  id: ReclamationPhantomBullet
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: false
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    state: ball
+    scale: 0.5, 0.5
+- type: entity
+  id: ReclamationPhantomMolerat
+  name: molerat
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: molerat
+      sprite: _Nuclear14/Mobs/Animals/molerat.rsi
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14MoleratAttack
+      params:
+        volume: -3
+        maxDistance: 10
+    idleVoice:
+      collection: N14MoleratIdle
+      params:
+        volume: -10
+        maxDistance: 5
+    minVoiceDelay: 10
+    maxVoiceDelay: 60
+    angle: 60
+    animation: WeaponArcBite
+    range: 1.5
+    attackRate: 2
+    swing:
+      collection: N14MoleratAttack
+  description: Eusocial creatures that prefer the underground. They are hostile to anything outside their colony.
+- type: entity
+  id: ReclamationPhantomGhoulReaver
+  name: Feral Ghoul Reaver
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: alive
+      sprite: _Nuclear14/Mobs/Ghouls/ghoul-reaver.rsi
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14GhoulAggro
+      params:
+        volume: -12
+        maxDistance: 10
+    idleVoice:
+      collection: N14GhoulIdle
+      params:
+        volume: -15
+        maxDistance: 5
+    minVoiceDelay: 10
+    maxVoiceDelay: 60
+    angle: 0
+    animation: WeaponArcFist
+    range: 1
+    attackRate: 2
+    swing:
+      collection: N14GhoulAttack
+  description: Wasteland warriors still clad in the remains of their metal armor, their mind may be gone but the
+    muscle memory from years of combat remains.
+- type: entity
+  id: ReclamationPhantomGhoulRotter
+  name: Feral Ghoul Rotter
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: alive
+      sprite: _Nuclear14/Mobs/Ghouls/ghoul-rotter.rsi
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14GhoulAggro
+      params:
+        volume: -12
+        maxDistance: 10
+    idleVoice:
+      collection: N14GhoulIdle
+      params:
+        volume: -15
+        maxDistance: 5
+    minVoiceDelay: 10
+    maxVoiceDelay: 60
+    angle: 0
+    animation: WeaponArcFist
+    range: 1
+    attackRate: 2
+    swing:
+      collection: N14GhoulAttack
+  description: Even with their lifespan and regeneration, ghouls can fall apart too. This one is rotting alive,
+    if you can call this festering thing alive.
+- type: entity
+  id: ReclamationPhantomAssaultronHostile
+  name: Assaultron
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/assaultron.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14AssaultronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14AssaultronIdle
+      params:
+        volume: -6
+        maxDistance: 7
+    minVoiceDelay: 10
+    maxVoiceDelay: 35
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14AssaultronAttack
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: Horrifying. Fast. Deadly.
+- type: entity
+  id: ReclamationPhantomProtectronHostile
+  name: Protectron
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/protectron.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14ProtectronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14ProtectronIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14ProtectronAttack
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A common protectron looking for a fight.
+- type: entity
+  id: ReclamationPhantomProtectronBuilderHostile
+  name: Protectron
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/protectron-builder.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14ProtectronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14ProtectronIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14ProtectronAttack
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A protectron builder looking for a fight.
+- type: entity
+  id: ReclamationPhantomProtectronFireHostile
+  name: Protectron
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/protectron-fire.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14ProtectronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14ProtectronIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14ProtectronAttack
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A protectron firefighter looking for a fight.
+- type: entity
+  id: ReclamationPhantomProtectronPoliceHostile
+  name: Protectron
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/protectron-police.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14ProtectronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14ProtectronIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    projectile: ReclamationPhantomLaser
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14ProtectronAttack
+    attackRate: 1
+    gunshot:
+      collection: N14RechargerRifleGunshot
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A protectron police bot looking for a fight.
+- type: entity
+  id: ReclamationPhantomSecuritronHostile
+  name: Securitron
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/securitron-gray.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14SecuritronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14SecuritronIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    projectile: ReclamationPhantomLaser
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14ProtectronAttack
+    attackRate: 1
+    gunshot:
+      collection: N14RechargerRifleGunshot
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A securitron rolling patrol looking for a fight.
+- type: entity
+  id: ReclamationPhantomSecuritronBlueHostile
+  name: Securitron
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/securitron-blue.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14SecuritronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14SecuritronIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    projectile: ReclamationPhantomLaser
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14ProtectronAttack
+    attackRate: 1
+    gunshot:
+      collection: N14RechargerRifleGunshot
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A blue securitron rolling patrol looking for a fight.
+- type: entity
+  id: ReclamationPhantomSecuritronBrownHostile
+  name: Securitron
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/securitron-brown.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14SecuritronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14SecuritronIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    projectile: ReclamationPhantomLaser
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14ProtectronAttack
+    attackRate: 1
+    gunshot:
+      collection: N14RechargerRifleGunshot
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A brown securitron rolling patrol looking for a fight.
+- type: entity
+  id: ReclamationPhantomSecuritronRedHostile
+  name: Securitron
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/securitron-red.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14SecuritronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14SecuritronIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    projectile: ReclamationPhantomLaser
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14ProtectronAttack
+    attackRate: 1
+    gunshot:
+      collection: N14RechargerRifleGunshot
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A red securitron rolling patrol looking for a fight.
+- type: entity
+  id: ReclamationPhantomSecuritronYellowHostile
+  name: Securitron
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/securitron-yellow.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14SecuritronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14SecuritronIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    projectile: ReclamationPhantomLaser
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14ProtectronAttack
+    attackRate: 1
+    gunshot:
+      collection: N14RechargerRifleGunshot
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A yellow securitron rolling patrol looking for a fight.
+- type: entity
+  id: ReclamationPhantomMrHandyClaw
+  name: Mr Handy
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/mrhandyclaw.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14HandyAttack
+      params:
+        volume: -3
+        maxDistance: 10
+    idleVoice:
+      collection: N14HandyIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    angle: 0
+    animation: WeaponArcPunch
+    swing:
+      collection: N14HandyAttack
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A domestic Mr Handy model with a claw attachment.
+- type: entity
+  id: ReclamationPhantomMrHandySaw
+  name: robot
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/mrhandysaw.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14HandyAttack
+      params:
+        volume: -3
+        maxDistance: 10
+    idleVoice:
+      collection: N14HandyIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    angle: 0
+    animation: WeaponArcPunch
+    attackRate: 0.5
+    swing:
+      path: /Audio/Weapons/chainsaw_rev.ogg
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A domestic Mr Handy model with a saw attachment.
+- type: entity
+  id: ReclamationPhantomMrHandyGun
+  name: Mr Handy
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/mrhandygun.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14HandyAttack
+      params:
+        volume: -3
+        maxDistance: 10
+    idleVoice:
+      collection: N14HandyIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    projectile: ReclamationPhantomLaser
+    attackRate: 1
+    gunshot:
+      collection: N14RechargerRifleGunshot
+  description: A domestic Mr Handy model with a gun attachment.
+- type: entity
+  id: ReclamationPhantomMrHandyGutsy
+  name: Mr Gutsy
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/mrhandygutsy.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14GutsyAttack
+      params:
+        volume: -3
+        maxDistance: 10
+    idleVoice:
+      collection: N14GutsyIdle
+      params:
+        volume: -7
+        maxDistance: 6
+    minVoiceDelay: 12
+    maxVoiceDelay: 45
+    projectile: ReclamationPhantomPlasma
+    attackRate: 1
+    gunshot:
+      collection: N14PlasmaPistolGunshot
+  description: A military Mr Gutsy model with a plasma attachment.
+- type: entity
+  id: ReclamationPhantomRobobrain
+  name: Robobrain
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/robobrain.rsi
+    layers:
+    - state: icon
+      map:
+      - movement
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14ProtectronAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    minVoiceDelay: 10
+    maxVoiceDelay: 60
+    projectile: ReclamationPhantomLaser
+    attackRate: 1
+    gunshot:
+      collection: N14RechargerRifleGunshot
+  description: A military Robobrain outfitted with a laser weapon.
+- type: entity
+  id: ReclamationPhantomEyebot
+  name: Eyebot
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/eyebot.rsi
+    layers:
+    - state: icon
+    - state: shadow_eyebot
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14EyebotAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14EyebotIdle
+      params:
+        volume: -6
+        maxDistance: 6
+    minVoiceDelay: 10
+    maxVoiceDelay: 35
+    projectile: ReclamationPhantomLaser
+    attackRate: 1
+    gunshot:
+      collection: N14RechargerRifleGunshot
+  description: A military Eyebot playing a catchy tune.
+- type: entity
+  id: ReclamationPhantomSentryBot
+  name: Sentry Bot
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/sentrybot.rsi
+    scale: 2.0, 2.0
+    layers:
+    - state: icon
+      map:
+      - movement
+    - sprite: _Nuclear14/Objects/Weapons/Guns/Battery/laser_gatling.rsi
+      state: inhand-right
+      offset: 0.0, 0.1
+      scale: 0.72, 0.72
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14SentryAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14SentryIdle
+      params:
+        volume: -6
+        maxDistance: 7
+    minVoiceDelay: 12
+    maxVoiceDelay: 40
+    projectile: ReclamationPhantomLaser
+    angle: 0
+    animation: WeaponArcPunch
+    range: 1.5
+    attackRate: 6
+    swing:
+      path: /Audio/Effects/metal_thud1.ogg
+    gunshot:
+      collection: N14LaserGatlingGunshot
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A pre-war military robot armed with a gatling laser and covered in thick armor plating. A terrifying
+    relic of humanity's last war.
+- type: entity
+  id: ReclamationPhantomSentryBotBallistic
+  name: Sentry Bot
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _Nuclear14/Mobs/Robots/sentrybot.rsi
+    scale: 2.0, 2.0
+    layers:
+    - state: icon
+      map:
+      - movement
+    - sprite: _Nuclear14/Objects/Weapons/Guns/Heavy/minigun.rsi
+      state: inhand-right
+      offset: 0.0, 0.1
+      scale: 0.55, 0.55
+    - state: icon
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: icon
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: AnimationPlayer
+  - type: HallucinationEnemy
+    aggroVoice:
+      collection: N14SentryAttack
+      params:
+        volume: -3
+        maxDistance: 12
+    idleVoice:
+      collection: N14SentryIdle
+      params:
+        volume: -6
+        maxDistance: 7
+    minVoiceDelay: 12
+    maxVoiceDelay: 40
+    angle: 0
+    animation: WeaponArcPunch
+    range: 1.5
+    attackRate: 8
+    swing:
+      path: /Audio/Effects/metal_thud1.ogg
+    gunshot:
+      collection: N14MinigunGunshot
+    movementLayers:
+      movement:
+        state: walking
+    noMovementLayers:
+      movement:
+        state: icon
+  description: A pre-war military robot armed with a 5mm minigun and covered in thick armor plating. A terrifying
+    relic of humanity's last war.
+- type: entity
+  id: ReclamationPhantomLaser
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: false
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser_greyscale
+      shader: unshaded
+      color: red
+- type: entity
+  id: ReclamationPhantomPlasma
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    noRot: false
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Projectiles/plasma.rsi
+    layers:
+    - state: plasma
+      shader: unshaded

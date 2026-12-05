@@ -150,7 +150,11 @@ public sealed partial class SlipperySystem : EntitySystem
         }
 
         // Slippery is so tied to knockdown that we really just need to force it here.
-        _stun.TryKnockdown(other, component.SlipData.KnockdownTime, force: true);
+        var knockdown = component.SlipData.KnockdownTime;
+        if (TryComp<SlippableModifierComponent>(other, out var modifier))
+            knockdown *= modifier.ParalyzeTimeMultiplier;
+
+        _stun.TryKnockdown(other, knockdown, force: true);
 
         _adminLogger.Add(LogType.Slip, LogImpact.Low, $"{ToPrettyString(other):mob} slipped on collision with {ToPrettyString(uid):entity}");
     }

@@ -1,0 +1,6 @@
+- type: radioChannel
+  id: BrotherhoodOfSteel
+  name: chat-radio-bos
+  keycode: 'b'
+  frequency: 121.3
+  color: "#3B72BF"

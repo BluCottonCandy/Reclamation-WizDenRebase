@@ -292,6 +292,9 @@ public sealed partial class PullingSystem : EntitySystem
 
     private void OnRefreshMovespeed(EntityUid uid, PullerComponent component, RefreshMovementSpeedModifiersEvent args)
     {
+        if (HasComp<Content.Shared._Misfits.Carrying.CanFiremanCarryComponent>(uid) && HasComp<Content.Shared.Mobs.Components.MobStateComponent>(component.Pulling))
+            return;
+
         if (TryComp<HeldSpeedModifierComponent>(component.Pulling, out var heldMoveSpeed) && component.Pulling.HasValue)
         {
             var (walkMod, sprintMod) =
@@ -301,6 +304,8 @@ public sealed partial class PullingSystem : EntitySystem
         }
 
         args.ModifySpeed(component.WalkSpeedModifier, component.SprintSpeedModifier);
+        if (component.Pulling != null)
+            args.ModifySpeed(EntityManager.System<Content.Shared._Misfits.Special.SharedSpecialSystem>().GetCarryPullSpeedMultiplier(uid));
     }
 
     private void OnPullableMoveInput(EntityUid uid, PullableComponent component, ref MoveInputEvent args)

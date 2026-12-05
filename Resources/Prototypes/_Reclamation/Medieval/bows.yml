@@ -1,0 +1,75 @@
+- type: entity
+  parent: BaseBow
+  id: RPMedievalLongbow
+  name: longbow
+  description: A tall yew longbow. It takes a strong back to draw, and it hits hard at range.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/longbow.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/longbow_held.rsi
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/longbow_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Blunt: 6
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: Gun
+    fireRate: 0.7
+    projectileSpeed: 45
+    minAngle: 0
+    maxAngle: 4
+  - type: Wieldable
+  - type: StaticPrice
+    price: 100
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.8
+    sprintModifier: 0.8
+
+- type: entity
+  parent: BaseBow
+  id: RPMedievalRecurveBow
+  name: composite recurve bow
+  description: A short horn-and-sinew bow with reflexed tips, made to be shot from horseback.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/recurve_bow.rsi
+    scale: 0.634, 0.634
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/recurve_bow_held.rsi
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/recurve_bow_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: Gun
+    fireRate: 1.2
+    projectileSpeed: 35
+    minAngle: 0
+    maxAngle: 4
+  - type: Wieldable
+  - type: StaticPrice
+    price: 100
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.9
+    sprintModifier: 0.9

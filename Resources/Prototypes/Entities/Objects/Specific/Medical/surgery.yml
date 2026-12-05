@@ -158,6 +158,7 @@
   parent: Retractor
   description: A surgical tool used to compress blood vessels to prevent bleeding.
   components:
+  - type: Hemostat
   - type: Sprite
     state: hemostat
   - type: Item

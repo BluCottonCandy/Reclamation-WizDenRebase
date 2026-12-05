@@ -18,6 +18,9 @@ public sealed partial class BatteryAmmoProviderComponent : AmmoProviderComponent
     [DataField("proto", required: true)]
     public EntProtoId Prototype;
 
+    [DataField]
+    public bool UseLaserCell;
+
     /// <summary>
     /// How much charge it costs to fire once, in watts.
     /// </summary>

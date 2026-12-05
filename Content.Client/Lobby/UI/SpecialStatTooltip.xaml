@@ -1,0 +1,15 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                SetWidth="224" MouseFilter="Ignore">
+    <PanelContainer.PanelOverride>
+        <gfx:StyleBoxFlat BackgroundColor="#F3DFB1" BorderColor="#263849" BorderThickness="2" />
+    </PanelContainer.PanelOverride>
+    <BoxContainer Orientation="Vertical" Margin="5" SeparationOverride="0">
+        <TextureRect Name="Illustration" SetHeight="140" CanShrink="True" Stretch="KeepAspectCentered" />
+        <BoxContainer Margin="8 4 8 0" SeparationOverride="6">
+            <Label Name="StatName" StyleClasses="LabelHeading" FontColorOverride="#263849" HorizontalExpand="True" />
+            <Label Name="Score" FontColorOverride="#75401F" />
+        </BoxContainer>
+        <RichTextLabel Name="Description" Margin="8 2 8 8" />
+    </BoxContainer>
+</PanelContainer>

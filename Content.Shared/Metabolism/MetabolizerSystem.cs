@@ -288,8 +288,10 @@ public sealed partial class MetabolizerSystem : EntitySystem
     private void TryMetabolize(Entity<MetabolizerComponent, OrganComponent?, SolutionManagerComponent?> ent)
     {
         _organQuery.Resolve(ent, ref ent.Comp2, logMissing: false);
-        _solutionQuery.Resolve(ent, ref ent.Comp3, logMissing: false);
+        if (HasComp<FailedMetabolicFiltersComponent>(ent.Comp2?.Body ?? ent.Owner))
+            return;
 
+        _solutionQuery.Resolve(ent, ref ent.Comp3, logMissing: false);
         foreach (var stage in ent.Comp1.Stages)
         {
             TryMetabolizeStage(ent, stage);

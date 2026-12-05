@@ -71,8 +71,10 @@ public sealed partial class StencilOverlay : Overlay
             res.Blep = _clyde.CreateRenderTarget(args.Viewport.Size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "weather-stencil");
         }
 
-        if (_statusEffects.TryEffectsWithComp(mapUid, out _weatherSet))
-            DrawWeather(args, _weatherSet);
+        var hasRealWeather = _statusEffects.TryEffectsWithComp(mapUid, out _weatherSet);
+        var hasPrivateWeather = _weather.TryGetPrivateWeather(mapUid, out var privateWeather, out var alpha);
+        if (hasRealWeather || hasPrivateWeather)
+            DrawWeather(args, hasRealWeather ? _weatherSet : null, hasPrivateWeather ? privateWeather : null, alpha);
 
         if (_entManager.TryGetComponent<RestrictedRangeComponent>(mapUid, out var restrictedRangeComponent))
             DrawRestrictedRange(args, res, restrictedRangeComponent, invMatrix);

@@ -1,0 +1,27 @@
+materials-N14silver = silver
+materials-raw-N14silver = raw silver
+trait-name-ReclamationBlacksmith = Blacksmith
+trait-description-ReclamationBlacksmith = You learned the hammer and the anvil the old way. At a forge you can make medieval weapons (swords, axes, polearms, shields, bows, crossbows, matchlocks and musket balls) and medieval armour. Without this trait the forge shows the recipes but you can't make them.
+rp-blacksmith-denied = You don't know how to forge this. You need the Blacksmith trait.
+lathe-category-rp-blacksmith-weapons = Smithing: weapons
+lathe-category-rp-blacksmith-armor = Smithing: armour
+materials-leather = leather
+materials-thread = thread
+materials-N14iron = iron
+materials-raw-N14iron = raw iron
+materials-lead = lead
+materials-raw-lead = raw lead
+rp-sling-too-big = {CAPITALIZE(THE($item))} is too big for the sling.
+rp-crossbow-not-spanned = Crank the crossbow first (use it in hand, or E / right-click > Crank on the ground) before loading an arrow.
+rp-crossbow-spanning = You start cranking back the string...
+rp-crossbow-already-spanned = The string is already drawn. Load an arrow.
+rp-crossbow-crank-verb = Crank
+pack-bow-agility-blocked = You need at least {$agility} Agility to draw this bow.
+pack-bow-agility-examine = [color=violet]Requires at least {$agility} Agility to fire.[/color]
+quiver-magnet-on = Turn arrow magnet on
+quiver-magnet-off = Turn arrow magnet off
+reagent-name-gunpowder = gunpowder
+reagent-desc-gunpowder = Small pellet gunpowder. Now just add lead.
+stack-n14-lead-ore = lead ore
+stack-n14-silver-ore = silver ore
+stack-n14-iron-ore = iron ore

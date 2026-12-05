@@ -13,13 +13,8 @@
   - type: Item
     heldPrefix: analyzer
     storedRotation: -90
-  - type: ActivatableUI
-    key: enum.HealthAnalyzerUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.HealthAnalyzerUiKey.Key:
-        type: HealthAnalyzerBoundUserInterface
   - type: HealthAnalyzer
+    selfScanOnUse: true
     scanningEndSound:
       path: "/Audio/Items/Medical/healthscanner.ogg"
   - type: Tag

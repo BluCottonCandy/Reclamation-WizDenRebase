@@ -1,3 +1,7 @@
+using Content.Shared._Misfits.UI;
+using Content.Shared.CCVar;
+using Robust.Shared.Configuration;
+using Robust.Shared.Prototypes;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -12,6 +16,9 @@ namespace Content.Client.Stylesheets
         [Dependency] private ILogManager _logManager = default!;
         [Dependency] private IUserInterfaceManager _userInterfaceManager = default!;
         [Dependency] private IReflectionManager _reflection = default!;
+
+        [Dependency] private IConfigurationManager _cfg = default!;
+        [Dependency] private IPrototypeManager _prototypes = default!;
 
         public Stylesheet SheetNanotrasen { get; private set; } = default!;
         public Stylesheet SheetSystem { get; private set; } = default!;
@@ -36,7 +43,7 @@ namespace Content.Client.Stylesheets
             UnusedSheetlets = [..tys];
 
             Stylesheets = new Dictionary<string, Stylesheet>();
-            SheetNanotrasen = Init(new NanotrasenStylesheet(new BaseStylesheet.NoConfig(), this));
+            _cfg.OnValueChanged(CCVars.UiThemePalette, SetPalette, true);
             SheetSystem = Init(new SystemStylesheet(new BaseStylesheet.NoConfig(), this));
 
             _userInterfaceManager.Stylesheet = SheetNanotrasen;
@@ -52,6 +59,15 @@ namespace Content.Client.Stylesheets
             }
 
             sawmill.Debug($"Initialized {_styleRuleCount} style rules in {sw.Elapsed}");
+        }
+
+        private void SetPalette(string id)
+        {
+            var theme = _prototypes.TryIndex<UiThemePrototype>(id, out var selected)
+                ? selected : _prototypes.Index<UiThemePrototype>("pipboy_green");
+            var sheet = new NanotrasenStylesheet(theme, this);
+            Stylesheets[sheet.StylesheetName] = SheetNanotrasen = sheet.Stylesheet;
+            _userInterfaceManager.Stylesheet = SheetNanotrasen;
         }
 
         private int _styleRuleCount;

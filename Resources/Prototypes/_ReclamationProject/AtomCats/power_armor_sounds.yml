@@ -1,0 +1,6 @@
+- type: soundCollection
+  id: AtomCatsEngineRevs
+  files:
+  - /Audio/_ReclamationProject/AtomCats/rustbucket_rev_1.ogg
+  - /Audio/_ReclamationProject/AtomCats/rustbucket_rev_2.ogg
+  - /Audio/_ReclamationProject/AtomCats/rustbucket_rev_3.ogg

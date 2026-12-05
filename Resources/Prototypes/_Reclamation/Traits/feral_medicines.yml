@@ -1,0 +1,240 @@
+- type: reagent
+  id: RadAway
+  name: reagent-name-radaway
+  group: Chems
+  desc: reagent-desc-radaway
+  physicalDesc: reagent-physical-desc-oily
+  color: '#ff9000'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.2
+      effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: RadAwayAmbient
+        cooldown: 50
+        messageKeys:
+        - drug-ambience-radaway-1
+        - drug-ambience-radaway-2
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: -2
+      - !type:ModifyFeralization
+        delta: -1
+
+- type: reagent
+  id: RadAwayDiluted
+  name: reagent-name-diluted-radaway
+  group: Chems
+  desc: reagent-desc-diluted-radaway
+  physicalDesc: reagent-physical-desc-oily
+  color: '#ffbb60'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.2
+      effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: RadAwayDilutedAmbient
+        cooldown: 55
+        messageKeys:
+        - drug-ambience-radaway-diluted-1
+        - drug-ambience-radaway-diluted-2
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: -1
+      - !type:ModifyFeralization
+        delta: -0.5
+
+- type: reagent
+  id: CleansingPowder
+  name: reagent-name-cleansing-powder
+  group: Chems
+  desc: reagent-desc-cleansing-powder
+  physicalDesc: reagent-physical-desc-scouring
+  color: '#163018'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1
+      effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: CleansingPowderAmbient
+        cooldown: 25
+        messageKeys:
+        - drug-ambience-cleansing-powder-1
+        - drug-ambience-cleansing-powder-2
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: -0.5
+      - !type:ModifyFeralization
+        delta: -0.3
+        minimumThreshold: 80
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Add
+
+- type: reagent
+  id: RadX
+  name: reagent-name-rad-x
+  group: Chems
+  desc: reagent-desc-rad-x
+  physicalDesc: reagent-physical-desc-soapy
+  color: '#ba4900'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1
+      effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: RadXAmbient
+        cooldown: 55
+        messageKeys:
+        - drug-ambience-radx-1
+        - drug-ambience-radx-2
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: -1
+      - !type:ModifyFeralization
+        delta: -0.2
+        minimumThreshold: 50
+
+- type: reagent
+  id: Bitterdrink
+  name: reagent-name-bitterdrink
+  group: Chems
+  desc: reagent-desc-bitterdrink
+  physicalDesc: reagent-physical-desc-sticky
+  color: '#ba67f5'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.2
+      effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: BitterdrinkAmbient
+        cooldown: 50
+        messageKeys:
+        - drug-ambience-bitterdrink-1
+        - drug-ambience-bitterdrink-2
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: -0.5
+            Poison: -1
+      - !type:Emote
+        emote: Cough
+        showInChat: true
+        probability: 0.05
+      - !type:Vomit
+        probability: 0.05
+        conditions:
+        - !type:ReagentCondition
+          min: 25
+          reagent: Bitterdrink
+      - !type:ModifyFeralization
+        delta: -0.5
+        minimumThreshold: 80
+
+- type: reagent
+  id: MisfitsX111Compound
+  name: reagent-name-x111-compound
+  group: Medicine
+  desc: reagent-desc-x111-compound
+  physicalDesc: reagent-physical-desc-gleaming
+  flavor: medicine
+  color: '#56d7df'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 1
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: -25
+      - !type:ModifyFeralization
+        delta: -2
+
+- type: reagent
+  id: MisfitsPrussianBlue
+  name: reagent-name-prussian-blue
+  group: Medicine
+  desc: reagent-desc-prussian-blue
+  physicalDesc: reagent-physical-desc-grainy
+  flavor: medicine
+  color: '#003153'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: -1.5
+      - !type:ModifyFeralization
+        delta: -0.75
+
+- type: reagent
+  id: MisfitsPilgrimsRemedy
+  name: reagent-name-pilgrims-remedy
+  group: Medicine
+  desc: reagent-desc-pilgrims-remedy
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: leafy
+  color: '#847a45'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: -0.25
+            Slash: -0.25
+            Piercing: -0.25
+            Heat: -0.18
+            Shock: -0.19
+            Cold: -0.19
+            Caustic: -0.19
+            Poison: -0.5
+            Radiation: -0.25
+      - !type:ModifyBleed
+        amount: 0.1
+      - !type:ModifyFeralization
+        delta: -0.5
+
+- type: reagent
+  id: Promethine
+  name: reagent-name-promethine
+  group: Medicine
+  desc: reagent-desc-promethine
+  physicalDesc: reagent-physical-desc-luminous
+  color: "#d4af37"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+        - !type:ReverseGhoulification
+          conditions:
+            - !type:ReagentCondition
+              reagent: Promethine
+              min: 5
+        - !type:ModifyFeralization
+          delta: -10
+
+- type: reaction
+  id: Promethine
+  reactants:
+    RadAway:
+      amount: 3
+    RadX:
+      amount: 2
+    Epinephrine:
+      amount: 2
+    Phosphorus:
+      amount: 1
+    Silicon:
+      amount: 1
+  minTemp: 320  # Must be heated — roughly body temperature plus margin
+  products:
+    Promethine: 5

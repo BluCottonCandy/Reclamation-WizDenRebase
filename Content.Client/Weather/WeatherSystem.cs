@@ -45,6 +45,7 @@ public sealed partial class WeatherSystem : SharedWeatherSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        UpdatePrivateWeather();
 
         if (!Timing.IsFirstTimePredicted)
             return;

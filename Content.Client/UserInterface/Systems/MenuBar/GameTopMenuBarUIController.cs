@@ -15,6 +15,7 @@ namespace Content.Client.UserInterface.Systems.MenuBar;
 
 public sealed partial class GameTopMenuBarUIController : UIController
 {
+    [Dependency] private Language.LanguageMenuUIController _language = default!;
     [Dependency] private EscapeUIController _escape = default!;
     [Dependency] private AdminUIController _admin = default!;
     [Dependency] private CharacterUIController _character = default!;
@@ -47,6 +48,7 @@ public sealed partial class GameTopMenuBarUIController : UIController
         _action.UnloadButton();
         _sandbox.UnloadButton();
         _emotes.UnloadButton();
+        _language.UnloadButton();
     }
 
     public void LoadButtons()
@@ -60,5 +62,6 @@ public sealed partial class GameTopMenuBarUIController : UIController
         _action.LoadButton();
         _sandbox.LoadButton();
         _emotes.LoadButton();
+        _language.LoadButton();
     }
 }

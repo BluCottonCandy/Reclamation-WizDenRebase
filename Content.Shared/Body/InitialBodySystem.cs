@@ -17,6 +17,10 @@ public sealed partial class InitialBodySystem : EntitySystem
         SubscribeLocalEvent<InitialBodyComponent, MapInitEvent>(OnMapInit);
     }
 
+    /// <summary>Whether the body's starting anatomy includes an organ of this category.</summary>
+    public bool ExpectsOrgan(Entity<InitialBodyComponent> body, ProtoId<OrganCategoryPrototype> category) =>
+        body.Comp.Organs.ContainsKey(category);
+
     private void OnMapInit(Entity<InitialBodyComponent> ent, ref MapInitEvent args)
     {
         if (!TryComp<ContainerManagerComponent>(ent, out var containerComp))

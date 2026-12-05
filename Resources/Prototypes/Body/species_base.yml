@@ -17,6 +17,10 @@
   id: BaseSpeciesMobNoCrawl
   save: false
   components:
+  - type: LanguageSpeaker
+  - type: LanguageKnowledge
+    speaks: [English]
+    understands: [English]
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     targetLayers:
@@ -38,6 +42,8 @@
   - type: RotationVisuals
     defaultRotation: 90
     horizontalRotation: 90
+  - type: Targeting
+  - type: Ungibbable
   - type: HumanoidProfile
   - type: TypingIndicator
   - type: SlowOnDamage
@@ -240,4 +246,5 @@
   id: BaseSpeciesMobOrganic
   save: false
   components:
+  - type: Carriable
   - type: Crawler

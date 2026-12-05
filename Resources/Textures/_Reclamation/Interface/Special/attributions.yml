@@ -1,0 +1,4 @@
+- files: ["strength.png", "perception.png", "endurance.png", "charisma.png", "intelligence.png", "agility.png", "luck.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Original SPECIAL illustrations generated with OpenAI for Reclamation."
+  source: "https://github.com/BluCottonCandy/Reclamation-WizDenRebase"

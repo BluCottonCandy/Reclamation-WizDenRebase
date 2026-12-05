@@ -109,8 +109,6 @@
         type: RingerBoundUserInterface
       enum.InstrumentUiKey.Key:
         type: InstrumentBoundUserInterface
-      enum.HealthAnalyzerUiKey.Key:
-        type: HealthAnalyzerBoundUserInterface
   - type: RemoteStore # PDAs can access uplinks so they need this component.
   - type: Tag
     tags:
@@ -352,6 +350,8 @@
     state: pda-clown
   - type: Slippery # secretly made of bananium
   - type: StepTrigger
+    triggerGroups:
+      types: [SlipEntity]
   - type: CollisionWake
     enabled: false
   - type: Physics
@@ -1616,8 +1616,6 @@
         type: RingerBoundUserInterface
       enum.InstrumentUiKey.Key:
         type: InstrumentBoundUserInterface
-      enum.HealthAnalyzerUiKey.Key:
-        type: HealthAnalyzerBoundUserInterface
       enum.ChameleonUiKey.Key:
         type: ChameleonBoundUserInterface
 

@@ -166,7 +166,8 @@ namespace Content.Client.Viewport
 
             DebugTools.AssertNotNull(_viewport);
 
-            _viewport!.Render();
+            if (!TryRenderLowerLevel())
+                _viewport!.Render();
 
             if (_queuedScreenshots.Count != 0)
             {
@@ -304,6 +305,8 @@ namespace Content.Client.Viewport
 
         private void InvalidateViewport()
         {
+            _mzBlurBuffer?.Dispose();
+            _mzBlurBuffer = null;
             _viewport?.Dispose();
             _viewport = null;
         }

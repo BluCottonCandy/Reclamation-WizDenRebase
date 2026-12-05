@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Misfits.UI;
 using Content.Client.Stylesheets.Fonts;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
@@ -35,8 +36,9 @@ public partial class NanotrasenStylesheet : CommonStylesheet
         (StyleClass.FontLarge, PrimaryFontSize + FontSizeStep),
     };
 
-    public NanotrasenStylesheet(object config, StylesheetManager man) : base(config)
+    public NanotrasenStylesheet(UiThemePrototype theme, StylesheetManager man) : base(theme)
     {
+        PrimaryPalette = CreatePalette(theme);
         BaseFont = new NotoFontFamilyStack(ResCache);
         var rules = new[]
         {
@@ -46,6 +48,7 @@ public partial class NanotrasenStylesheet : CommonStylesheet
             [
                 // Declare the default font.
                 Element().Prop(Label.StylePropertyFont, BaseFont.GetFont(PrimaryFontSize)),
+                Element<Label>().Prop(Label.StylePropertyFontColor, theme.Accent),
                 // Branding.
                 Element<TextureRect>()
                     .Class("NTLogoDark")

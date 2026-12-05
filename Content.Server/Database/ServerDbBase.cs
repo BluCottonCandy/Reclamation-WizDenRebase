@@ -13,6 +13,7 @@ using Content.Shared.Construction.Prototypes;
 using Content.Shared.Database;
 using Content.Shared.Humanoid;
 using Content.Shared.Preferences;
+using Content.Shared._Misfits.Special;
 using Content.Shared.Roles;
 using Microsoft.EntityFrameworkCore;
 using Robust.Shared.Network;
@@ -208,6 +209,15 @@ namespace Content.Server.Database
             profile ??= new Profile();
             var appearance = humanoid.Appearance;
             var dataNode = _serialization.WriteValue(appearance.Markings, alwaysWrite: true, notNullableOverride: true);
+
+            var special = SpecialProfile.EnsureValid(humanoid.Special);
+            profile.SpecialStrength = special.Strength;
+            profile.SpecialPerception = special.Perception;
+            profile.SpecialEndurance = special.Endurance;
+            profile.SpecialCharisma = special.Charisma;
+            profile.SpecialIntelligence = special.Intelligence;
+            profile.SpecialAgility = special.Agility;
+            profile.SpecialLuck = special.Luck;
 
             profile.CharacterName = humanoid.Name;
             profile.FlavorText = humanoid.FlavorText;

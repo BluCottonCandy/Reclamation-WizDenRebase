@@ -211,6 +211,13 @@ public sealed partial class EncryptionKeySystem : EntitySystem
         {
             proto = ProtoMan.Index<RadioChannelPrototype>(id);
 
+            if (proto.KeyCode == '\0' && id != SharedChatSystem.CommonChannel)
+            {
+                examineEvent.PushMarkup(Loc.GetString("examine-encryption-channel-without-shortcut",
+                    ("color", proto.Color), ("id", proto.LocalizedName), ("freq", proto.Frequency)));
+                continue;
+            }
+
             var key = id == SharedChatSystem.CommonChannel
                 ? SharedChatSystem.RadioCommonPrefix.ToString()
                 : $"{SharedChatSystem.RadioChannelPrefix}{proto.KeyCode}";

@@ -17,6 +17,10 @@ public sealed partial class PopupSystem : SharedPopupSystem
         if (string.IsNullOrWhiteSpace(message))
             return;
 
+        if (recipient is {} body &&
+            EntityManager.System<Content.Server._ReclamationProject.Symptoms.SymptomSpeechSystem>().TryReplaceNotification(body, message))
+            return;
+
         if (TryComp(recipient, out ActorComponent? actor))
             RaiseNetworkEvent(new PopupCursorEvent(message, type, Timing.CurTick), actor.PlayerSession);
     }
@@ -24,6 +28,10 @@ public sealed partial class PopupSystem : SharedPopupSystem
     public override void PopupCursor(string? message, ICommonSession recipient, PopupType type = PopupType.Small)
     {
         if (string.IsNullOrWhiteSpace(message))
+            return;
+
+        if (recipient.AttachedEntity is {} body &&
+            EntityManager.System<Content.Server._ReclamationProject.Symptoms.SymptomSpeechSystem>().TryReplaceNotification(body, message))
             return;
 
         RaiseNetworkEvent(new PopupCursorEvent(message, type, Timing.CurTick), recipient);
@@ -52,6 +60,10 @@ public sealed partial class PopupSystem : SharedPopupSystem
         if (string.IsNullOrWhiteSpace(message))
             return;
 
+        if (recipient is {} body &&
+            EntityManager.System<Content.Server._ReclamationProject.Symptoms.SymptomSpeechSystem>().TryReplaceNotification(body, message))
+            return;
+
         if (TryComp(recipient, out ActorComponent? actor))
             RaiseNetworkEvent(new PopupCoordinatesEvent(message, type, Timing.CurTick, GetNetCoordinates(coordinates), predictionKey), actor.PlayerSession);
     }
@@ -59,6 +71,10 @@ public sealed partial class PopupSystem : SharedPopupSystem
     public override void PopupCoordinates(string? message, EntityCoordinates coordinates, ICommonSession recipient, PopupType type = PopupType.Small, int predictionKey = 0)
     {
         if (string.IsNullOrWhiteSpace(message))
+            return;
+
+        if (recipient.AttachedEntity is {} body &&
+            EntityManager.System<Content.Server._ReclamationProject.Symptoms.SymptomSpeechSystem>().TryReplaceNotification(body, message))
             return;
 
         RaiseNetworkEvent(new PopupCoordinatesEvent(message, type, Timing.CurTick, GetNetCoordinates(coordinates), predictionKey), recipient);
@@ -86,6 +102,10 @@ public sealed partial class PopupSystem : SharedPopupSystem
         if (string.IsNullOrWhiteSpace(message))
             return;
 
+        if (recipient is {} body && body == uid &&
+            EntityManager.System<Content.Server._ReclamationProject.Symptoms.SymptomSpeechSystem>().TryReplaceNotification(body, message))
+            return;
+
         if (TryComp(recipient, out ActorComponent? actor))
             RaiseNetworkEvent(new PopupEntityEvent(message, type, Timing.CurTick, GetNetEntity(uid)), actor.PlayerSession);
     }
@@ -93,6 +113,10 @@ public sealed partial class PopupSystem : SharedPopupSystem
     public override void PopupEntity(string? message, EntityUid uid, ICommonSession recipient, PopupType type = PopupType.Small)
     {
         if (string.IsNullOrWhiteSpace(message))
+            return;
+
+        if (recipient.AttachedEntity is {} body && body == uid &&
+            EntityManager.System<Content.Server._ReclamationProject.Symptoms.SymptomSpeechSystem>().TryReplaceNotification(body, message))
             return;
 
         RaiseNetworkEvent(new PopupEntityEvent(message, type, Timing.CurTick, GetNetEntity(uid)), recipient);

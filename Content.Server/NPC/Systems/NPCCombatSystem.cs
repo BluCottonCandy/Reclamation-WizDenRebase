@@ -15,6 +15,7 @@ namespace Content.Server.NPC.Systems;
 /// </summary>
 public sealed partial class NPCCombatSystem : EntitySystem
 {
+    [Dependency] private Content.Server._Misfits.NPC.ProximityNPCSystem _proximity = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private GunSystem _gun = default!;

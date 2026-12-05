@@ -1,0 +1,227 @@
+- type: injectorMode
+  parent: HyposprayInjectMode
+  id: N14ChemicalSyringeInjectMode
+  mobTime: 1
+  selfModifier: 0
+  delayPerVolume: 0
+  transferAmounts:
+  - 20
+  - 30
+
+- type: entity
+  parent: BaseHypoInjector
+  id: N14ChemicalSyringe
+  name: chemical syringe
+  description: A syringe filled with an unknown chemical. Chem junkies would kill you for it.
+  components:
+  - type: Item
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_stimpak.rsi
+    heldPrefix: stimpak
+  - type: Sprite
+    scale: 0.75, 0.75
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_stimpak.rsi
+    layers:
+    - state: stimpakfill1
+      map:
+      - enum.SolutionContainerLayers.Fill
+      visible: false
+    - state: stimpak-empty
+      map:
+      - enum.SolutionContainerLayers.Base
+  - type: Icon
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_stimpak.rsi
+    state: stimpak-empty
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: true
+    fillBaseName: stimpakfill
+    emptySpriteName: stimpak-empty
+    solutionName: hypospray
+  - type: Solution
+    solution:
+      maxVol: 15
+  - type: ExaminableSolution
+    solution: hypospray
+  - type: Injector
+    currentTransferAmount: 30
+    activeModeProtoId: N14ChemicalSyringeInjectMode
+    allowedModes:
+    - N14ChemicalSyringeInjectMode
+  - type: Appearance
+  - type: ToolRefinable
+    refineResult:
+    - id: SheetPlastic1
+  - type: Tag
+    tags:
+    - Syringe
+
+- type: entity
+  parent: N14ChemicalSyringe
+  id: N14RadAwayBloodbag
+  name: RadAway
+  description: A bloodbag filled with an odd oily reagent that cures any radiation you've sustained.
+  components:
+  - type: StaticPrice
+    price: 20
+  - type: Sprite
+    scale: 0.75, 0.75
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_medical_new.rsi
+    layers:
+    - state: ivbagfill1
+      map:
+      - enum.SolutionContainerLayers.Fill
+    - state: ivbag-empty
+      map:
+      - enum.SolutionContainerLayers.Base
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: true
+    fillBaseName: ivbagfill
+    emptySpriteName: ivbag-empty
+    solutionName: hypospray
+  - type: Appearance
+  - type: Injector
+    currentTransferAmount: 20
+    activeModeProtoId: N14ChemicalSyringeInjectMode
+    allowedModes:
+    - N14ChemicalSyringeInjectMode
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: RadAway
+        Quantity: 20
+  - type: UseDelay
+    delay: 1.25
+
+- type: entity
+  name: rad-x pill
+  parent: Pill
+  id: N14RadXPill
+  description: A pill of Rad-X. It makes you more resistant to radiation.
+  components:
+  - type: Pill
+    pillType: 4
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/pills.rsi
+    state: pill5
+  - type: Item
+    sprite: _Nuclear14/Objects/Specific/Medical/pills.rsi
+  - type: Edible
+    forceFeedDelay: 1
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: RadX
+        Quantity: 20
+
+- type: entity
+  name: rad-x canister
+  id: N14RadXCanister
+  parent: PillCanister
+  description: Holds up to 12 pills. Usually contains pills of Rad-X.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/pill_canisters.rsi
+    state: pill_canister_radx
+  - type: Item
+    sprite: _Nuclear14/Objects/Specific/Medical/pill_canisters.rsi
+  - type: Storage
+    whitelist:
+      components:
+      - Pill
+
+- type: entity
+  id: N14RadXCanisterFilled
+  suffix: Filled
+  parent: N14RadXCanister
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: N14RadXPill
+        amount: 6
+
+- type: entity
+  parent: PrefilledSyringe
+  id: PromethineSyringe
+  name: promethine syringe
+  description: A syringe pre loaded with Promethine, an experimental compound that suppresses the FEV radiation markers
+    responsible for ghoulification. Must be administered soon after exposure to be effective.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/syringe.rsi
+    layers:
+    - state: syringe1
+      map:
+      - enum.SolutionContainerLayers.Fill
+      color: '#d4af37'
+    - state: syringe_base0
+      map:
+      - enum.SolutionContainerLayers.Base
+  - type: Solution
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Promethine
+        Quantity: 15
+  - type: Tag
+    tags:
+    - Syringe
+    - Trash
+
+- type: reaction
+  id: RadAwayDiluted
+  reactants:
+    RadAway:
+      amount: 1
+    Water:
+      amount: 2
+  products:
+    RadAwayDiluted: 2
+
+- type: reaction
+  id: RadAwayConversion
+  quantized: true
+  reactants:
+    RadAway:
+      amount: 20
+    Oil:
+      amount: 5
+    Phosphorus:
+      amount: 5
+  effects:
+  - !type:SpawnEntity
+    entity: N14RadAwayBloodbag
+
+- type: entity
+  parent: PrefilledSyringe
+  id: GhoulReversalSyringe
+  name: de-ghoulification syringe
+  suffix: Admin
+  description: An experimental compound that restores a ghoul's human form for the rest of this round.
+  components:
+  - type: GhoulReversal
+  - type: Solution
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Epinephrine
+        Quantity: 15
+
+- type: entity
+  parent: GhoulReversalSyringe
+  id: GhoulReversalSyringeInfinite
+  suffix: Admin, multi-dose
+  components:
+  - type: Injector
+    activeModeProtoId: SyringeInjectMode
+    allowedModes: [SyringeInjectMode]
+    currentTransferAmount: 15
+  - type: Solution
+    solution:
+      maxVol: 150
+      reagents:
+      - ReagentId: Epinephrine
+        Quantity: 150

@@ -60,7 +60,9 @@
   - AllHostile
   - Wizard
   - Xenoborg
-
+  - GeometerOfBlood
+  friendly:
+  - AnimalFriend
 - type: npcFaction
   id: SimpleNeutral
 

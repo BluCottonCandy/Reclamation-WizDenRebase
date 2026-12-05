@@ -159,11 +159,10 @@ public sealed partial class PolymorphSystem : EntitySystem
         if (ent.Comp.Reverted)
             return;
 
-        if (ent.Comp.Configuration.RevertOnDelete)
-            Revert(ent.AsNullable());
+        if (ent.Comp.Configuration.RevertOnDelete && Revert(ent.AsNullable()) != null)
+            return;
 
-        // Remove our original entity too
-        // Note that Revert will set Parent to null, so reverted entities will not be deleted
+        // A transformation that could not revert still owns its parked original body.
         QueueDel(ent.Comp.Parent);
     }
 

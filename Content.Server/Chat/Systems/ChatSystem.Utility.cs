@@ -1,3 +1,7 @@
+using Content.Shared.Language;
+using Content.Shared._Misfits.Hallucinations;
+using Content.Server._ReclamationProject.Blindness;
+using Robust.Shared.Physics;
 using System.Linq;
 using System.Text;
 using Content.Shared.Chat;
@@ -64,15 +68,40 @@ public sealed partial class ChatSystem
     /// <summary>
     ///     Sends a chat message to the given players in range of the source entity.
     /// </summary>
-    private void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null)
+    private void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null,
+        LanguagePrototype? language = null, string? obscured = null, string? wrappedObscured = null, string? speakerName = null)
     {
-        foreach (var (session, data) in GetRecipients(source, VoiceRange))
+        foreach (var (session, data) in GetRecipients(source, VoiceRange,
+                     channel == ChatChannel.Local && language?.SpeechOverride.RequireSpeech != false ? BlindConcentrationSystem.SpeakingRange : 0f))
         {
             var entRange = MessageRangeCheck(session, data, range);
             if (entRange == MessageRangeCheckResult.Disallowed)
                 continue;
             var entHideChat = entRange == MessageRangeCheckResult.HideChat;
-            _chatManager.ChatMessageToOne(channel, message, wrappedMessage, source, entHideChat, session.Channel, author: author);
+            var words = message;
+            var wrapped = wrappedMessage;
+            if (language != null && !data.Observer && session.AttachedEntity is {} listener)
+            {
+                if (!language.SpeechOverride.RequireSpeech && source != listener &&
+                    (TryComp<Content.Shared.Eye.Blinding.Components.BlindableComponent>(listener, out var eyes) && eyes.IsBlind ||
+                     !_examineSystem.InRangeUnOccluded(source, listener, VoiceRange)))
+                    continue;
+
+                if (!_languages.CanUnderstand(listener, language.ID) && obscured != null && wrappedObscured != null)
+                {
+                    words = obscured;
+                    wrapped = wrappedObscured;
+                }
+
+                if (!entHideChat && language.SpeechOverride.RequireSpeech && speakerName != null &&
+                    channel == ChatChannel.Local && TryComp<MisfitsParacusiaComponent>(listener, out var paracusia))
+                {
+                    if (paracusia.Heard.Count == 50)
+                        paracusia.Heard.Dequeue();
+                    paracusia.Heard.Enqueue((speakerName, words));
+                }
+            }
+            _chatManager.ChatMessageToOne(channel, words, wrapped, source, entHideChat, session.Channel, author: author);
         }
 
         _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
@@ -186,7 +215,7 @@ public sealed partial class ChatSystem
     /// <summary>
     ///     Returns list of players and ranges for all players withing some range. Also returns observers with a range of -1.
     /// </summary>
-    private Dictionary<ICommonSession, ICChatRecipientData> GetRecipients(EntityUid source, float voiceGetRange)
+    private Dictionary<ICommonSession, ICChatRecipientData> GetRecipients(EntityUid source, float voiceGetRange, float focusedRange = 0f)
     {
         // TODO proper speech occlusion
 
@@ -195,6 +224,7 @@ public sealed partial class ChatSystem
         var transformSource = Transform(source);
         var sourceMapId = transformSource.MapID;
         var sourceCoords = transformSource.Coordinates;
+        var focusSystem = EntityManager.System<BlindConcentrationSystem>();
 
         foreach (var player in _playerManager.Sessions)
         {
@@ -209,10 +239,15 @@ public sealed partial class ChatSystem
             var observer = _ghostHearingQuery.HasComponent(playerEntity);
 
             // even if they are a ghost hearer, in some situations we still need the range
-            if (sourceCoords.TryDistance(EntityManager, transformEntity.Coordinates, out var distance) && distance < voiceGetRange)
+            if (sourceCoords.TryDistance(EntityManager, transformEntity.Coordinates, out var distance))
             {
-                recipients.Add(player, new ICChatRecipientData(distance, observer));
-                continue;
+                var focused = focusedRange > 0 && distance <= focusedRange && transformSource.GridUid != null &&
+                    focusSystem.HasExtendedHearing(playerEntity) && SharesVoiceGrid(source, playerEntity);
+                if (focused || distance < voiceGetRange)
+                {
+                    recipients.Add(player, new ICChatRecipientData(distance, observer, FocusedHearing: focused));
+                    continue;
+                }
             }
 
             if (observer)
@@ -223,7 +258,15 @@ public sealed partial class ChatSystem
         return recipients;
     }
 
-    public readonly record struct ICChatRecipientData(float Range, bool Observer, bool? HideChatOverride = null)
+    internal bool SharesVoiceGrid(EntityUid source, EntityUid receiver)
+    {
+        var from = Transform(source).GridUid;
+        var to = Transform(receiver).GridUid;
+        return from == to || TryComp<JointComponent>(from, out var a) && TryComp<JointComponent>(to, out var b)
+            && a.GetJoints.Keys.Any(b.GetJoints.ContainsKey);
+    }
+
+    public readonly record struct ICChatRecipientData(float Range, bool Observer, bool? HideChatOverride = null, bool FocusedHearing = false)
     {
     }
 

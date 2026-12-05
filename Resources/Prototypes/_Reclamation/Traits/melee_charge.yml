@@ -1,0 +1,21 @@
+- type: entity
+  id: MisfitsActionMeleeCharge
+  name: action-name-MisfitsActionMeleeCharge
+  description: action-description-MisfitsActionMeleeCharge
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: ActionStaminaCost
+    staminaPercent: 35
+  - type: WorldTargetAction
+    event: !type:MeleeChargeEvent
+      speed: 10
+      range: 3.5
+  - type: Sprite
+    sprite: _Misfits/Interface/Actions/melee_charge.rsi
+    layers:
+    - state: charge
+  - type: TargetAction
+    range: 10
+    checkCanAccess: false
+  parent: BaseAction

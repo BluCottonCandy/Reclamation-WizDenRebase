@@ -5,84 +5,42 @@ using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
+using Content.Shared.PowerCell;
 using Content.Shared.Interaction.Events;
 using Content.Shared.MedicalScanner;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Traits.Assorted;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Containers;
-using Robust.Shared.Timing;
 
 namespace Content.Shared.Medical.HealthAnalyzer;
 
 public abstract partial class HealthAnalyzerSystem : EntitySystem
 {
-    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private PowerCellSystem _cells = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     [Dependency] private EntityQuery<BloodstreamComponent> _bloodstreamQuery;
     [Dependency] private EntityQuery<MobStateComponent> _mobStateQuery;
-    [Dependency] private EntityQuery<TransformComponent> _transformQuery;
     [Dependency] private EntityQuery<UnrevivableComponent> _unrevivableQuery;
 
-    public override void Update(float frameTime)
-    {
-        var analyzerQuery = EntityQueryEnumerator<HealthAnalyzerComponent, TransformComponent>();
-        while (analyzerQuery.MoveNext(out var analyzer, out var component, out var transform))
-        {
-            // Update rate limited to 1 second
-            if (component.NextUpdate > _timing.CurTime || component.ScannedEntity is not { } patient)
-                continue;
-
-            component.NextUpdate = _timing.CurTime + component.UpdateInterval;
-
-            if (Deleted(patient))
-            {
-                StopAnalyzingEntity((analyzer, component));
-                continue;
-            }
-
-            // Get distance between health analyzer and the scanned entity
-            // null is infinite range
-            var patientCoordinates = _transformQuery.Comp(patient).Coordinates;
-            if (component.MaxScanRange != null && !_transform.InRange(patientCoordinates, transform.Coordinates, component.MaxScanRange.Value))
-            {
-                // Range too far, disable updates until they are back in range
-                PauseAnalyzingEntity((analyzer, component));
-                DirtyField(analyzer, component, nameof(component.NextUpdate));
-                continue;
-            }
-
-            component.IsAnalyzerActive = true;
-            DirtyFields(analyzer, component, null, nameof(component.IsAnalyzerActive), nameof(component.NextUpdate));
-            UpdateUi((analyzer, component));
-        }
-    }
-
     [SubscribeLocalEvent]
-    private void OnInsertedIntoContainer(Entity<HealthAnalyzerComponent> analyzer, ref EntGotInsertedIntoContainerMessage args)
+    private void OnUseInHand(Entity<HealthAnalyzerComponent> analyzer, ref UseInHandEvent args)
     {
-        if (_timing.ApplyingState)
+        if (args.Handled || !analyzer.Comp.SelfScanOnUse || !CanScan(analyzer, args.User))
             return;
 
-        StopAnalyzingEntity(analyzer);
+        args.Handled = true;
+        var completed = new HealthAssessmentCompletedEvent(args.User, args.User);
+        RaiseLocalEvent(analyzer.Owner, ref completed);
     }
 
-    [SubscribeLocalEvent]
-    private void OnDropped(Entity<HealthAnalyzerComponent> analyzer, ref DroppedEvent args)
-    {
-        if (_timing.ApplyingState)
-            return;
-
-        StopAnalyzingEntity(analyzer);
-    }
+    public bool CanScan(Entity<HealthAnalyzerComponent> analyzer, EntityUid? user = null) =>
+        !analyzer.Comp.RequiresPower || _cells.HasDrawCharge(analyzer.Owner, user, predicted: true);
 
     /// <summary>
     /// Trigger the doafter for scanning.
@@ -91,6 +49,9 @@ public abstract partial class HealthAnalyzerSystem : EntitySystem
     private void OnAfterInteract(Entity<HealthAnalyzerComponent> analyzer, ref AfterInteractEvent args)
     {
         if (args.Target == null || !args.CanReach || !_mobStateQuery.HasComp(args.Target.Value))
+            return;
+
+        if (!CanScan(analyzer, args.User))
             return;
 
         _audio.PlayPredicted(analyzer.Comp.ScanningBeginSound, analyzer, args.User);
@@ -117,60 +78,9 @@ public abstract partial class HealthAnalyzerSystem : EntitySystem
         if (!analyzer.Comp.Silent)
             _audio.PlayPredicted(analyzer.Comp.ScanningEndSound, analyzer, args.User);
 
-        BeginAnalyzingEntity(analyzer, args.Target.Value);
-        OpenUserInterface(args.User, analyzer);
+        var completed = new HealthAssessmentCompletedEvent(args.User, args.Target.Value);
+        RaiseLocalEvent(analyzer.Owner, ref completed);
         args.Handled = true;
-    }
-
-    private void StopAnalyzingEntity(Entity<HealthAnalyzerComponent> analyzer)
-    {
-        if (analyzer.Comp.ScannedEntity == null && !analyzer.Comp.IsAnalyzerActive)
-            return;
-
-        analyzer.Comp.ScannedEntity = null;
-        analyzer.Comp.IsAnalyzerActive = false;
-        analyzer.Comp.NextUpdate = TimeSpan.Zero;
-        Dirty(analyzer);
-        UpdateUi(analyzer);
-    }
-
-    private void OpenUserInterface(EntityUid user, EntityUid analyzer)
-    {
-        if (!_ui.HasUi(analyzer, HealthAnalyzerUiKey.Key))
-            return;
-
-        _ui.OpenUi(analyzer, HealthAnalyzerUiKey.Key, user);
-    }
-
-    /// <summary>
-    /// Mark the entity as having its health analyzed, and link the analyzer to it.
-    /// </summary>
-    /// <param name="analyzer">The health analyzer that should receive the updates.</param>
-    /// <param name="target">The entity to start analyzing.</param>
-    private void BeginAnalyzingEntity(Entity<HealthAnalyzerComponent> analyzer, EntityUid target)
-    {
-        // Link the health analyzer to the scanned entity
-        analyzer.Comp.ScannedEntity = target;
-        analyzer.Comp.IsAnalyzerActive = true;
-        analyzer.Comp.NextUpdate = _timing.CurTime + analyzer.Comp.UpdateInterval;
-
-        Dirty(analyzer);
-        UpdateUi(analyzer);
-    }
-
-    /// <summary>
-    /// If the scanner is active, sends one last update and sets it to inactive.
-    /// </summary>
-    /// <param name="analyzer">The health analyzer that's receiving the updates.</param>
-    private void PauseAnalyzingEntity(Entity<HealthAnalyzerComponent> analyzer)
-    {
-        if (!analyzer.Comp.IsAnalyzerActive)
-            return;
-
-        analyzer.Comp.IsAnalyzerActive = false;
-
-        DirtyField(analyzer.AsNullable(), nameof(analyzer.Comp.IsAnalyzerActive));
-        UpdateUi(analyzer);
     }
 
     /// <summary>
@@ -209,11 +119,7 @@ public abstract partial class HealthAnalyzerSystem : EntitySystem
         );
     }
 
-    private void UpdateUi(Entity<HealthAnalyzerComponent> analyzer)
-    {
-        // Gather all the information the UI needs.
-        var state = GetHealthAnalyzerUiState(analyzer.Comp.ScannedEntity, analyzer.Comp.IsAnalyzerActive);
-        // Send it to the BUI.
-        _ui.SetUiState(analyzer.Owner, HealthAnalyzerUiKey.Key, state);
-    }
 }
+
+[ByRefEvent]
+public readonly record struct HealthAssessmentCompletedEvent(EntityUid User, EntityUid Patient);

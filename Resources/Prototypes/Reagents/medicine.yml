@@ -129,6 +129,8 @@
   metabolisms:
     Bloodstream:
       effects:
+      - !type:ModifyFeralization
+        delta: -1
       - !type:HealthChange
         damage:
           types:
@@ -404,6 +406,8 @@
   metabolisms:
     Bloodstream:
       effects:
+      - !type:ModifyFeralization
+        delta: -0.5
       - !type:HealthChange
         damage:
           types:

@@ -1,0 +1,5144 @@
+# Medieval weapon art from RogueTown, provided to Reclamation by Chermaity.
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalStoneAxe
+  name: stone axe
+  description: A shaped stone head lashed to a wooden haft.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/stone_axe.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/stone_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/stone_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 17
+        Blunt: 6
+        Structural: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalBoneAxe
+  name: bone axe
+  description: A sharpened slab of bone bound to a handle.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bone_axe.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bone_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bone_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 17
+        Blunt: 6
+        Structural: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalHandAxe
+  name: hand axe
+  description: A plain iron hand axe.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/hand_axe.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/hand_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/hand_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 22
+        Blunt: 7
+        Structural: 9
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalWoodsmansAxe
+  name: woodsman's axe
+  description: A forester's axe with a curved, wrapped haft.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/woodsmans_axe.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/woodsmans_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/woodsmans_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 24
+        Blunt: 8
+        Structural: 10
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalBeardedAxe
+  name: bearded axe
+  description: An axe whose blade hooks down below the head, good for pulling shields aside.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bearded_axe.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bearded_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bearded_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 24
+        Blunt: 8
+        Structural: 10
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalBattleAxe
+  name: battle axe
+  description: A one-handed war axe with a broad crescent blade.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/battle_axe.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/battle_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/battle_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 24
+        Blunt: 8
+        Structural: 10
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalBroadAxe
+  name: broad axe
+  description: A wide-bladed axe on a grip wrapped in green cord.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/broad_axe.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/broad_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/broad_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 26
+        Blunt: 9
+        Structural: 11
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalBlackenedWarAxe
+  name: blackened war axe
+  description: A fire-blackened horseman's war axe.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_war_axe.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_war_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_war_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 29
+        Blunt: 10
+        Structural: 12
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 260
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalHorsemansPick
+  name: horseman's pick
+  description: A war hammer with a long spike on the back for cracking helmets.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/horsemans_pick.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/horsemans_pick_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/horsemans_pick_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Piercing: 26
+        Blunt: 6
+        Structural: 15
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalFrancisca
+  name: francisca
+  description: A Frankish throwing axe with a curved head. Works in the hand too.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/francisca.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/francisca_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/francisca_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 24
+        Blunt: 8
+        Structural: 10
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  abstract: true
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalBaseShield
+  components:
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Shield
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalFlintKnife
+  name: flint knife
+  description: A knapped stone blade lashed to a handle. The oldest tool there is.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flint_knife.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flint_knife_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flint_knife_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.25
+    damage:
+      types:
+        Slash: 10
+        Piercing: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 8
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalHuntingKnife
+  name: hunting knife
+  description: A sturdy fixed-blade knife for dressing game.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/hunting_knife.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/hunting_knife_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/hunting_knife_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.25
+    damage:
+      types:
+        Slash: 14
+        Piercing: 8
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 12
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalBootKnife
+  name: boot knife
+  description: A slim knife made to hide in a boot.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/boot_knife.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/boot_knife_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/boot_knife_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.25
+    damage:
+      types:
+        Slash: 14
+        Piercing: 8
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 12
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalNavaja
+  name: navaja
+  description: A Spanish folding knife with a locking blade. Use it in hand to flick it open or shut. Open, a heavy slash
+    leaves deep, bleeding cuts.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/navaja.rsi
+    layers:
+    - state: icon
+      map:
+      - base
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/navaja_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/navaja_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.25
+    damage:
+      types:
+        Blunt: 2
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: Tag
+    tags:
+    - Knife
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Weapons/Guns/Cock/sf_rifle_cock.ogg
+    soundDeactivate:
+      path: /Audio/Weapons/Guns/Cock/sf_rifle_cock.ogg
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Slash: 14
+        Piercing: 8
+    activatedSoundOnHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: MedievalLook
+    onState: open
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MedievalLookVisuals.State:
+        base:
+          icon:
+            state: icon
+          open:
+            state: open
+  - type: MedievalHeavyAttack
+    bleed: 4
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalStiletto
+  name: stiletto
+  description: A thin, needle-pointed dagger made to slip between armour plates.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/stiletto.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/stiletto_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/stiletto_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.3
+    damage:
+      types:
+        Piercing: 18
+        Slash: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 14
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalRondelDagger
+  name: rondel dagger
+  description: A stiff thrusting dagger with disc-shaped guards. A knight's last resort.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/rondel_dagger.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/rondel_dagger_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/rondel_dagger_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.3
+    damage:
+      types:
+        Piercing: 18
+        Slash: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 14
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalTanto
+  name: tantō
+  description: A short, slightly curved single-edged blade.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/tanto.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/tanto_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/tanto_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.25
+    damage:
+      types:
+        Slash: 15
+        Piercing: 9
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 13
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalWoodsmansMachete
+  name: woodsman's machete
+  description: A long, heavy brush blade for clearing undergrowth and anything else in the way.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/woodsmans_machete.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/woodsmans_machete_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/woodsmans_machete_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.1
+    damage:
+      types:
+        Slash: 24
+        Piercing: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalButchersCleaver
+  name: butcher's cleaver
+  description: A heavy square cleaver for splitting bone.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/butchers_cleaver.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/butchers_cleaver_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/butchers_cleaver_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 20
+        Blunt: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalSkinningKnife
+  name: skinning knife
+  description: A curved knife for separating hide from meat.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/skinning_knife.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/skinning_knife_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/skinning_knife_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.25
+    damage:
+      types:
+        Slash: 14
+        Piercing: 8
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 12
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalMilitaryFlail
+  name: military flail
+  description: 'A threshing flail turned weapon: a hafted bar with a studded iron striker on a chain.'
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/military_flail.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/military_flail_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/military_flail_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.85
+    damage:
+      types:
+        Blunt: 29
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalIronFlail
+  name: iron flail
+  description: A heavy iron flail. The chain lets the head swing around a raised shield.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/iron_flail.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/iron_flail_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/iron_flail_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.85
+    damage:
+      types:
+        Blunt: 29
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalSpikedFlail
+  name: spiked flail
+  description: A short haft, a chain, and a spiked iron ball.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_flail.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_flail_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_flail_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.85
+    damage:
+      types:
+        Blunt: 29
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalSteelFlail
+  name: steel flail
+  description: A well-made steel flail with a flanged striker.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_flail.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_flail_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_flail_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.85
+    damage:
+      types:
+        Blunt: 32
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalScourge
+  name: scourge
+  description: A flail with three weighted chains. Brutal on unarmoured flesh.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/scourge.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/scourge_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/scourge_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.85
+    damage:
+      types:
+        Blunt: 35
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalBullwhip
+  name: bullwhip
+  description: A long braided leather whip. Reaches further than any sword.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bullwhip.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bullwhip_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bullwhip_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.2
+    range: 2.25
+    damage:
+      types:
+        Slash: 14
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalChainWhip
+  name: chain whip
+  description: A whip of linked steel segments. It cuts as much as it lashes.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/chain_whip.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/chain_whip_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/chain_whip_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.2
+    range: 2.25
+    damage:
+      types:
+        Slash: 15
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalPollaxe
+  name: pollaxe
+  description: An axe blade, a hammer back and a spike on a long haft. A knight's favourite.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pollaxe.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pollaxe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pollaxe_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Slash: 13
+        Blunt: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 42
+        Blunt: 11
+        Structural: 44
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalDoubleBittedGreataxe
+  name: double-bitted greataxe
+  description: A greataxe with a blade on both sides of the head.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/double_bitted_greataxe.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/double_bitted_greataxe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/double_bitted_greataxe_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Slash: 12
+        Blunt: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 38
+        Blunt: 10
+        Structural: 40
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalDaneAxe
+  name: Dane axe
+  description: A long-hafted Viking axe with a thin, wide blade.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/dane_axe.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/dane_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/dane_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Slash: 12
+        Blunt: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 38
+        Blunt: 10
+        Structural: 40
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalLabrys
+  name: labrys
+  description: A heavy double-headed axe, very old in design.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/labrys.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/labrys_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/labrys_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Slash: 13
+        Blunt: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 42
+        Blunt: 11
+        Structural: 44
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalLochaberAxe
+  name: Lochaber axe
+  description: A Scottish poleaxe with a long blade and a hook on the back.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/lochaber_axe.rsi
+    scale: 0.619, 0.619
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/lochaber_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/lochaber_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Slash: 11
+        Blunt: 5
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 34
+        Blunt: 9
+        Structural: 36
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalFellingAxe
+  name: felling axe
+  description: A woodcutter's two-handed axe. Made for trees, works on doors.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/felling_axe.rsi
+    scale: 0.634, 0.634
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/felling_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/felling_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Slash: 11
+        Blunt: 5
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 34
+        Blunt: 9
+        Structural: 36
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalBlackenedDaneAxe
+  name: blackened Dane axe
+  description: A fire-blackened Dane axe with a wicked bearded blade.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_dane_axe.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_dane_axe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_dane_axe_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Slash: 14
+        Blunt: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 46
+        Blunt: 12
+        Structural: 48
+  - type: StaticPrice
+    price: 260
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalLongsword
+  name: longsword
+  description: A straight double-edged sword with a long grip for both hands.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/longsword.rsi
+    scale: 0.75, 0.75
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/longsword_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/longsword_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.9
+    range: 1.6
+    damage:
+      types:
+        Slash: 16
+        Piercing: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 26
+        Piercing: 8
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalBastardSword
+  name: bastard sword
+  description: A hand-and-a-half sword. Swing it one-handed or grip it in both for real power.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bastard_sword.rsi
+    scale: 0.75, 0.75
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bastard_sword_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bastard_sword_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.9
+    range: 1.6
+    damage:
+      types:
+        Slash: 16
+        Piercing: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 26
+        Piercing: 8
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalGreatsword
+  name: greatsword
+  description: A huge two-handed sword meant to break up pike blocks.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/greatsword.rsi
+    scale: 0.619, 0.619
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/greatsword_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/greatsword_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 1.75
+    damage:
+      types:
+        Slash: 14
+        Blunt: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 36
+        Piercing: 8
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalZweihander
+  name: zweihänder
+  description: A German two-hander taller than some men, with parrying lugs above the guard.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/zweihander.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/zweihander_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/zweihander_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 1.75
+    damage:
+      types:
+        Slash: 14
+        Blunt: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 36
+        Piercing: 8
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalGreatMesser
+  name: great messer
+  description: A big single-edged knife-sword with a riveted grip.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/great_messer.rsi
+    scale: 0.75, 0.75
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/great_messer_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/great_messer_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.9
+    range: 1.6
+    damage:
+      types:
+        Slash: 18
+        Piercing: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 29
+        Piercing: 9
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalExecutionersSword
+  name: executioner's sword
+  description: A broad, blunt-tipped sword made for one job only.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/executioners_sword.rsi
+    scale: 0.75, 0.75
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/executioners_sword_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/executioners_sword_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 1.75
+    damage:
+      types:
+        Slash: 14
+        Blunt: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 36
+        Piercing: 8
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalEstoc
+  name: estoc
+  description: A long, edgeless thrusting sword for punching through mail.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/estoc.rsi
+    scale: 0.75, 0.75
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/estoc_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/estoc_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.9
+    range: 1.75
+    damage:
+      types:
+        Piercing: 14
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 34
+        Slash: 4
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalBlackenedFlamberge
+  name: blackened flamberge
+  description: A wavy-bladed greatsword, fire-blackened. The waves tear wounds wide.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_flamberge.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_flamberge_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_flamberge_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 1.75
+    damage:
+      types:
+        Slash: 17
+        Blunt: 5
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 43
+        Piercing: 10
+  - type: StaticPrice
+    price: 260
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalFlamberge
+  name: flamberge
+  description: A greatsword with a flame-shaped, wavy blade.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flamberge.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flamberge_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flamberge_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 1.75
+    damage:
+      types:
+        Slash: 15
+        Blunt: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 40
+        Piercing: 9
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalClaymore
+  name: claymore
+  description: A Scottish two-handed broadsword with down-swept guards.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/claymore.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/claymore_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/claymore_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 1.75
+    damage:
+      types:
+        Slash: 14
+        Blunt: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 36
+        Piercing: 8
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalMontante
+  name: montante
+  description: An enormous Iberian two-hander with a slab of a blade.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/montante.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/montante_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/montante_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 1.75
+    damage:
+      types:
+        Slash: 15
+        Blunt: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 40
+        Piercing: 9
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalSwordOfState
+  name: sword of state
+  description: A gilded ceremonial greatsword. Use it in hand to light the oil-soaked blade; wield it while lit to set
+    it fully ablaze. While lit, a heavy swing sets everyone it hits on fire, twice as fiercely when it blazes in both
+    hands.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/sword_of_state.rsi
+    scale: 0.65, 0.65
+    layers:
+    - state: icon
+      map:
+      - base
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/sword_of_state_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/sword_of_state_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 1.75
+    damage:
+      types:
+        Slash: 15
+        Blunt: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 40
+        Piercing: 9
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Items/Lighters/lighter1.ogg
+    soundDeactivate:
+      path: /Audio/Items/Lighters/lighter_off.ogg
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Slash: 15
+        Blunt: 4
+        Heat: 11
+  - type: ComponentToggler
+    components:
+    - type: IgniteOnMeleeHit
+      fireStacks: 1
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 2.5
+    energy: 2
+    color: '#ff9a3c'
+  - type: MedievalLook
+    onState: lit
+    wieldedOnState: blaze
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MedievalLookVisuals.State:
+        base:
+          icon:
+            state: icon
+          lit:
+            state: lit
+          blaze:
+            state: blaze
+  - type: MedievalHeavyAttack
+    igniteStacks: 2
+    wieldedIgniteStacks: 4
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalY0KZweihander
+  name: Y0K's zweihänder
+  description: A blackened two-hander forged for Y0K. Heavy, honest steel for someone who keeps standing back up. Every
+    nick in the edge is a fight they walked away from, and it was never once dropped for good.
+  suffix: Y0K, unique
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/y0_k_zweihander.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/y0_k_zweihander_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/y0_k_zweihander_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 1.75
+    damage:
+      types:
+        Slash: 15
+        Blunt: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 40
+        Piercing: 9
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalPoleMace
+  name: pole mace
+  description: A flanged mace head on a long pole.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pole_mace.rsi
+    scale: 0.605, 0.605
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pole_mace_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pole_mace_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Blunt: 12
+        Piercing: 4
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 34
+        Piercing: 14
+        Structural: 30
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalGoedendag
+  name: goedendag
+  description: A Flemish peasant club with a spike on top. Its name means 'good day'.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/goedendag.rsi
+    scale: 0.667, 0.667
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/goedendag_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/goedendag_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Blunt: 11
+        Piercing: 4
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 31
+        Piercing: 13
+        Structural: 27
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalBecDeCorbin
+  name: bec de corbin
+  description: A polehammer with a crow's-beak spike, made to punch through plate.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bec_de_corbin.rsi
+    scale: 0.65, 0.65
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bec_de_corbin_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bec_de_corbin_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Blunt: 12
+        Piercing: 4
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 34
+        Piercing: 14
+        Structural: 30
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalFlangedGreatMace
+  name: flanged great mace
+  description: A long silvered mace with tall flanges.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flanged_great_mace.rsi
+    scale: 0.722, 0.722
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flanged_great_mace_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flanged_great_mace_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Blunt: 15
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 51
+        Structural: 55
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalGreatMaul
+  name: great maul
+  description: A massive two-handed hammer, red-banded at the head.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/great_maul.rsi
+    scale: 0.605, 0.605
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/great_maul_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/great_maul_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Blunt: 15
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 51
+        Structural: 55
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalSmithsMaul
+  name: smith's maul
+  description: A huge forge hammer. A smith's tool, and a terrifying weapon.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/smiths_maul.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/smiths_maul_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/smiths_maul_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Blunt: 14
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 46
+        Structural: 50
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalKanabo
+  name: kanabō
+  description: A long iron-studded club from Japan.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/kanabo.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/kanabo_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/kanabo_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Blunt: 13
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 41
+        Structural: 45
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalSpikedWarClub
+  name: spiked war club
+  description: A long club ringed with iron spikes.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_war_club.rsi
+    scale: 0.703, 0.703
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_war_club_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_war_club_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Blunt: 13
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 41
+        Structural: 45
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalSledgehammer
+  name: sledgehammer
+  description: A heavy iron sledge on a long handle.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/sledgehammer.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/sledgehammer_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/sledgehammer_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Blunt: 13
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 41
+        Structural: 45
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalSpikedMaul
+  name: spiked maul
+  description: A great hammer with spikes on the striking face.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_maul.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_maul_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_maul_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Blunt: 14
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 46
+        Structural: 50
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalGreatWarhammer
+  name: great warhammer
+  description: A brass-fitted war hammer with a heavy square head.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/great_warhammer.rsi
+    scale: 0.619, 0.619
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/great_warhammer_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/great_warhammer_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Blunt: 15
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 51
+        Structural: 55
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalSpikedClub
+  name: spiked club
+  description: A club with nails driven through the head.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_club.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_club_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/spiked_club_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Blunt: 15
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalStuddedClub
+  name: studded club
+  description: A heavy club bound with iron studs.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/studded_club.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/studded_club_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/studded_club_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Blunt: 15
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalWoodenClub
+  name: wooden club
+  description: A thick stick, thicker at one end.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/wooden_club.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/wooden_club_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/wooden_club_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Blunt: 15
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalHolyWaterSprinkler
+  name: holy water sprinkler
+  description: A spiked club named for the blood it sprinkles. A militia favourite.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/holy_water_sprinkler.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/holy_water_sprinkler_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/holy_water_sprinkler_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 27
+        Structural: 9
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalCudgel
+  name: cudgel
+  description: A short weighted club with a wrist loop.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/cudgel.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/cudgel_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/cudgel_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Blunt: 15
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalIronWarHammer
+  name: iron war hammer
+  description: A one-handed hammer with a spike behind the head.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/iron_war_hammer.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/iron_war_hammer_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/iron_war_hammer_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 27
+        Structural: 9
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalFlangedMace
+  name: flanged mace
+  description: A mace with steel flanges that bite through armour.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flanged_mace.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flanged_mace_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/flanged_mace_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 30
+        Structural: 10
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalMorningStar
+  name: morning star
+  description: A spiked steel ball on a short haft.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/morning_star.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/morning_star_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/morning_star_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 30
+        Structural: 10
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalSteelWarHammer
+  name: steel war hammer
+  description: A steel war hammer with a long spike on the back.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_war_hammer.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_war_hammer_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_war_hammer_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 30
+        Structural: 10
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalShestopyor
+  name: shestopyor
+  description: A Russian six-flanged mace, a symbol of command.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shestopyor.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shestopyor_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shestopyor_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 33
+        Structural: 11
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalBuzdygan
+  name: buzdygan
+  description: A Polish flanged mace with a long haft.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/buzdygan.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/buzdygan_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/buzdygan_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 30
+        Structural: 10
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalPernach
+  name: pernach
+  description: An eastern flanged mace with a hooked pommel.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pernach.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pernach_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pernach_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 30
+        Structural: 10
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalScepter
+  name: ceremonial scepter
+  description: A jewelled scepter. Mostly for show, but it is solid metal.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/scepter.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/scepter_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/scepter_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 33
+        Structural: 11
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalElectrifiedMace
+  name: electrified mace
+  description: A pre-war riot mace rebuilt with a wasteland battery pack. Use it in hand to switch the charge on; charged
+    hits stun. While charged, a heavy swing knocks everyone it hits to the ground.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/electrified_mace.rsi
+    layers:
+    - state: icon
+      map:
+      - base
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/electrified_mace_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/electrified_mace_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 24
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Weapons/egloves.ogg
+    soundDeactivate:
+      path: /Audio/Weapons/egloves.ogg
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Blunt: 20
+        Shock: 6
+    activatedSoundOnHit:
+      path: /Audio/Weapons/egloves.ogg
+  - type: ComponentToggler
+    components:
+    - type: StaminaDamageOnHit
+      damage: 35
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    energy: 1.5
+    color: '#4cff4c'
+  - type: MedievalLook
+    onState: 'on'
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MedievalLookVisuals.State:
+        base:
+          icon:
+            state: icon
+          'on':
+            state: 'on'
+  - type: MedievalHeavyAttack
+    knockdown: 2
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalShears
+  name: sheep shears
+  description: Big spring shears for wool. Sharp enough to be a weapon.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shears.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shears_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shears_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.1
+    damage:
+      types:
+        Slash: 12
+        Piercing: 8
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalThurible
+  name: thurible
+  description: 'A censer on a chain. Use it in hand to light the coals; swing it lit to scorch people. While lit, a heavy
+    swing showers hot coals: targets catch fire and stagger.'
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/thurible.rsi
+    layers:
+    - state: icon
+      map:
+      - base
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/thurible_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/thurible_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 0.9
+    range: 1.5
+    damage:
+      types:
+        Blunt: 18
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Items/Lighters/lighter1.ogg
+    soundDeactivate:
+      path: /Audio/Items/Lighters/lighter_off.ogg
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Blunt: 18
+        Heat: 11
+  - type: ComponentToggler
+    components:
+    - type: IgniteOnMeleeHit
+      fireStacks: 1
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 2.5
+    energy: 2
+    color: '#ff9a3c'
+  - type: MedievalLook
+    onState: lit
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MedievalLookVisuals.State:
+        base:
+          icon:
+            state: icon
+          lit:
+            state: lit
+  - type: MedievalHeavyAttack
+    igniteStacks: 1
+    slow: 2
+    slowMultiplier: 0.7
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalHalberd
+  name: halberd
+  description: An axe blade, a spike and a hook on a long pole. The soldier's tool for everything.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/halberd.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/halberd_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/halberd_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Slash: 10
+        Piercing: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 30
+        Piercing: 14
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalBecDeFaucon
+  name: bec de faucon
+  description: A polehammer with a falcon's-beak spike.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bec_de_faucon.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bec_de_faucon_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bec_de_faucon_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Slash: 10
+        Piercing: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 30
+        Piercing: 14
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalBill
+  name: bill
+  description: 'A farm billhook grown into a polearm: hook, blade and spike.'
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bill.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bill_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bill_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Slash: 9
+        Piercing: 5
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 27
+        Piercing: 13
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalLeister
+  name: leister
+  description: A long fishing spear with barbed prongs.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/leister.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/leister_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/leister_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.85
+    range: 2.0
+    damage:
+      types:
+        Piercing: 12
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 32
+        Slash: 10
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalRhomphaia
+  name: rhomphaia
+  description: A Thracian polearm with a long, slightly curved blade.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/rhomphaia.rsi
+    scale: 0.634, 0.634
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/rhomphaia_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/rhomphaia_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Slash: 10
+        Piercing: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 30
+        Piercing: 14
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalGlaive
+  name: glaive
+  description: A single-edged blade on the end of a pole.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/glaive.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/glaive_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/glaive_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Slash: 10
+        Piercing: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 30
+        Piercing: 14
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalWarScythe
+  name: war scythe
+  description: A scythe blade straightened and fixed to a long pole.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/war_scythe.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/war_scythe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/war_scythe_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Slash: 11
+        Piercing: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 33
+        Piercing: 15
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalPartisan
+  name: partisan
+  description: A broad spear head with flared lugs at the base.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/partisan.rsi
+    scale: 0.65, 0.65
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/partisan_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/partisan_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.85
+    range: 2.0
+    damage:
+      types:
+        Piercing: 12
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 32
+        Slash: 10
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalRanseur
+  name: ranseur
+  description: A three-pronged polearm. This one has a capacitor in the haft; use it in hand to charge the prongs. While
+    charged, a heavy swing jolts targets off their feet.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/ranseur.rsi
+    scale: 0.6, 0.6
+    layers:
+    - state: icon
+      map:
+      - base
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/ranseur_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/ranseur_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.85
+    range: 2.0
+    damage:
+      types:
+        Piercing: 13
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 35
+        Slash: 11
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Weapons/egloves.ogg
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Piercing: 13
+        Shock: 11
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 2
+    energy: 1.5
+    color: '#5ff0ff'
+  - type: MedievalLook
+    onState: 'on'
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MedievalLookVisuals.State:
+        base:
+          icon:
+            state: icon
+          'on':
+            state: 'on'
+  - type: MedievalHeavyAttack
+    knockdown: 1
+    slow: 3
+    slowMultiplier: 0.6
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalScythe
+  name: scythe
+  description: A farmer's scythe. Not made for fighting, but it does.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/scythe.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/scythe_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/scythe_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Slash: 9
+        Piercing: 5
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 27
+        Piercing: 13
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalBlackenedBecDeFaucon
+  name: blackened bec de faucon
+  description: A fire-blackened bec de faucon.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_bec_de_faucon.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_bec_de_faucon_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/blackened_bec_de_faucon_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    range: 2.0
+    damage:
+      types:
+        Slash: 12
+        Piercing: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 36
+        Piercing: 17
+  - type: StaticPrice
+    price: 260
+
+- type: entity
+  parent: RPMedievalBaseShield
+  id: RPMedievalIronRoundShield
+  name: iron round shield
+  description: A round wooden shield faced with an iron boss and rim, the kind steppe riders carried.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/iron_round_shield.rsi
+    state: icon
+  - type: Item
+    size: Huge
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/iron_round_shield_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/iron_round_shield_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 9
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+    activeBlockModifier:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.6
+        Heat: 0.8
+      flatReductions:
+        Blunt: 2
+        Slash: 2
+        Piercing: 2
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseShield
+  id: RPMedievalPavise
+  name: pavise
+  description: A tall rectangular shield big enough to hide behind. Crossbowmen planted these to reload in cover.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pavise.rsi
+    state: icon
+  - type: Item
+    size: Huge
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pavise_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/pavise_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    damage:
+      types:
+        Blunt: 12
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+    activeBlockModifier:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.45
+        Heat: 0.65
+      flatReductions:
+        Blunt: 2
+        Slash: 2
+        Piercing: 2
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseShield
+  id: RPMedievalWoodenRoundShield
+  name: wooden round shield
+  description: Planks pegged together into a simple round shield. Cheap, light, and better than nothing.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/wooden_round_shield.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/wooden_round_shield_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/wooden_round_shield_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Blunt: 6
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95
+    activeBlockModifier:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.75
+        Heat: 0.95
+      flatReductions:
+        Blunt: 2
+        Slash: 2
+        Piercing: 2
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseShield
+  id: RPMedievalBuckler
+  name: buckler
+  description: A small fist shield made for turning blades aside rather than soaking blows.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/buckler.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/buckler_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/buckler_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Blunt: 8
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95
+    activeBlockModifier:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.75
+        Heat: 0.95
+      flatReductions:
+        Blunt: 2
+        Slash: 2
+        Piercing: 2
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseShield
+  id: RPMedievalKiteShield
+  name: kite shield
+  description: A long teardrop shield that covers a man from shoulder to knee.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/kite_shield.rsi
+    state: icon
+  - type: Item
+    size: Huge
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/kite_shield_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/kite_shield_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 10
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+    activeBlockModifier:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.6
+        Heat: 0.8
+      flatReductions:
+        Blunt: 2
+        Slash: 2
+        Piercing: 2
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseShield
+  id: RPMedievalHeaterShield
+  name: heater shield
+  description: 'The classic knight''s shield: flat-topped, pointed at the bottom, painted with a house''s colours.'
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/heater_shield.rsi
+    state: icon
+  - type: Item
+    size: Huge
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/heater_shield_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/heater_shield_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Blunt: 10
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+    activeBlockModifier:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.6
+        Heat: 0.8
+      flatReductions:
+        Blunt: 2
+        Slash: 2
+        Piercing: 2
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseShield
+  id: RPMedievalParadeShield
+  name: silvered parade shield
+  description: An ornate shield chased with silver. Built for show, but the steel under the silver is real.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/parade_shield.rsi
+    state: icon
+  - type: Item
+    size: Huge
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/parade_shield_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/parade_shield_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.8
+    damage:
+      types:
+        Blunt: 13
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+    activeBlockModifier:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.45
+        Heat: 0.65
+      flatReductions:
+        Blunt: 2
+        Slash: 2
+        Piercing: 2
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalSteelSpear
+  name: steel spear
+  description: A leaf-bladed steel spear on an ash shaft.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_spear.rsi
+    scale: 0.65, 0.65
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_spear_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_spear_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.0
+    range: 2.0
+    damage:
+      types:
+        Piercing: 14
+        Slash: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 26
+        Slash: 6
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 30
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 225
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalStoneSpear
+  name: stone-tipped spear
+  description: A knapped stone point bound to a wooden shaft.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/stone_spear.rsi
+    scale: 0.812, 0.812
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/stone_spear_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/stone_spear_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.0
+    range: 2.0
+    damage:
+      types:
+        Piercing: 10
+        Slash: 3
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 18
+        Slash: 4
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 21
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 225
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalBoneSpear
+  name: bone-tipped spear
+  description: A sharpened bone point bound to a wooden shaft.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bone_spear.rsi
+    scale: 0.743, 0.743
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bone_spear_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/bone_spear_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.0
+    range: 2.0
+    damage:
+      types:
+        Piercing: 10
+        Slash: 3
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 18
+        Slash: 4
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 21
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 225
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalFireLance
+  name: fire lance
+  description: A spear with a bundle of oil-soaked straw tied below the head. Use it in hand to light it. While lit,
+    a heavy swing sets everyone it hits on fire.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/fire_lance.rsi
+    scale: 0.619, 0.619
+    layers:
+    - state: icon
+      map:
+      - base
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/fire_lance_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/fire_lance_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.0
+    range: 2.0
+    damage:
+      types:
+        Piercing: 13
+        Slash: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 23
+        Slash: 5
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 23
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 225
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Items/Lighters/lighter1.ogg
+    soundDeactivate:
+      path: /Audio/Items/Lighters/lighter_off.ogg
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Piercing: 13
+        Slash: 4
+        Heat: 11
+  - type: ComponentToggler
+    components:
+    - type: IgniteOnMeleeHit
+      fireStacks: 1
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 2.5
+    energy: 2
+    color: '#ff9a3c'
+  - type: MedievalLook
+    onState: lit
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MedievalLookVisuals.State:
+        base:
+          icon:
+            state: icon
+          lit:
+            state: lit
+  - type: MedievalHeavyAttack
+    igniteStacks: 2
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalJoustingLance
+  name: jousting lance
+  description: A long cavalry lance with a pennant. Unwieldy on foot.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/jousting_lance.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/jousting_lance_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/jousting_lance_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 0.6
+    range: 2.5
+    damage:
+      types:
+        Piercing: 12
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 40
+  - type: Wieldable
+  - type: StaticPrice
+    price: 100
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.85
+    sprintModifier: 0.85
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalWalkingStaff
+  name: knobbed walking staff
+  description: A sturdy knobbed staff for walking, and for hitting things.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/walking_staff.rsi
+    scale: 0.684, 0.684
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/walking_staff_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/walking_staff_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.3
+    range: 1.75
+    damage:
+      types:
+        Blunt: 8
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 11
+  - type: StaminaDamageOnHit
+    damage: 10
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalQuarterstaff
+  name: quarterstaff
+  description: A long hardwood staff. Simple, fast and surprisingly dangerous.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/quarterstaff.rsi
+    scale: 0.667, 0.667
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/quarterstaff_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/quarterstaff_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.3
+    range: 1.75
+    damage:
+      types:
+        Blunt: 8
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 11
+  - type: StaminaDamageOnHit
+    damage: 10
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalSteelShodQuarterstaff
+  name: steel-shod quarterstaff
+  description: A quarterstaff with steel caps on both ends.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_shod_quarterstaff.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_shod_quarterstaff_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/steel_shod_quarterstaff_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.3
+    range: 1.75
+    damage:
+      types:
+        Blunt: 12
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 16
+  - type: StaminaDamageOnHit
+    damage: 10
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalHalfPike
+  name: half-pike
+  description: A short pike with a bladed head, light enough to use like a staff.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/half_pike.rsi
+    scale: 0.619, 0.619
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/half_pike_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/half_pike_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.1
+    range: 1.9
+    damage:
+      types:
+        Blunt: 9
+        Slash: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 22
+        Piercing: 9
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalMonksSpade
+  name: monk's spade
+  description: A staff with a spade blade on one end, carried by travelling monks.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/monks_spade.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/monks_spade_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/monks_spade_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.1
+    range: 1.9
+    damage:
+      types:
+        Blunt: 8
+        Slash: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 20
+        Piercing: 8
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseTwoHanded
+  id: RPMedievalGnarledStaff
+  name: gnarled staff
+  description: A crooked staff cut from a gnarled branch.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/gnarled_staff.rsi
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/gnarled_staff_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/gnarled_staff_held.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.3
+    range: 1.75
+    damage:
+      types:
+        Blunt: 8
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 11
+  - type: StaminaDamageOnHit
+    damage: 10
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalY0KRapier
+  name: Y0K's rapier
+  description: A slim blacksteel rapier, companion to Y0K's zweihänder. Light in the hand, for the days the big sword
+    feels too heavy. Bent a hundred times, it always springs back true, just like the one who carries it.
+  suffix: Y0K, unique
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/y0_k_rapier.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/y0_k_rapier_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/y0_k_rapier_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.15
+    range: 1.6
+    damage:
+      types:
+        Piercing: 31
+        Slash: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalRapier
+  name: rapier
+  description: A long, slender thrusting sword for duellists.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/rapier.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/rapier_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/rapier_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.15
+    range: 1.6
+    damage:
+      types:
+        Piercing: 28
+        Slash: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalSweptHiltRapier
+  name: swept-hilt rapier
+  description: A rapier with an elaborate swept guard of looping bars.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/swept_hilt_rapier.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/swept_hilt_rapier_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/swept_hilt_rapier_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.15
+    range: 1.6
+    damage:
+      types:
+        Piercing: 31
+        Slash: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalCourtRapier
+  name: jeweled court rapier
+  description: A noble's rapier, hilt set with stones. Still very sharp.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/court_rapier.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/court_rapier_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/court_rapier_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.15
+    range: 1.6
+    damage:
+      types:
+        Piercing: 31
+        Slash: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalCupHiltRapier
+  name: cup-hilt rapier
+  description: A rapier with a solid steel cup guarding the hand.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/cup_hilt_rapier.rsi
+    scale: 0.6, 0.6
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/cup_hilt_rapier_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/cup_hilt_rapier_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.15
+    range: 1.6
+    damage:
+      types:
+        Piercing: 28
+        Slash: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalWaster
+  name: wooden waster
+  description: A wooden practice sword. Hurts, but won't cut.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/waster.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/waster_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/waster_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.1
+    damage:
+      types:
+        Blunt: 10
+    soundHit:
+      path: /Audio/Weapons/genhit3.ogg
+  - type: StaminaDamageOnHit
+    damage: 10
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalMacuahuitl
+  name: macuahuitl
+  description: A wooden club edged with sharp stone chips. Crude, and it still takes heads.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/macuahuitl.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/macuahuitl_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/macuahuitl_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 21
+        Piercing: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalFalchion
+  name: falchion
+  description: A heavy single-edged sword with a broad, cleaver-like tip.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/falchion.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/falchion_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/falchion_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 30
+        Piercing: 8
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalFalx
+  name: falx
+  description: A sickle-curved blade with the edge on the inside.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/falx.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/falx_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/falx_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 30
+        Piercing: 8
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalKatana
+  name: katana
+  description: A curved, single-edged sword with a long grip. Swing it one-handed, or wield it in both hands for heavier
+    cuts.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/katana.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/katana_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/katana_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 33
+        Piercing: 9
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 13
+        Piercing: 2
+  - type: Wieldable
+  - type: StaticPrice
+    price: 200
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.95
+    sprintModifier: 0.95
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalShashka
+  name: shashka
+  description: A guardless Cossack sabre, quick out of the scabbard.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shashka.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shashka_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shashka_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 30
+        Piercing: 8
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalCavalrySabre
+  name: cavalry sabre
+  description: A curved trooper's sabre. This one has a coolant line run up the spine; use it in hand to frost the blade.
+    While frosted, a heavy swing chills targets to half speed for a few seconds.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/cavalry_sabre.rsi
+    layers:
+    - state: icon
+      map:
+      - base
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/cavalry_sabre_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/cavalry_sabre_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 33
+        Piercing: 7
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Effects/spray2.ogg
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Slash: 29
+        Piercing: 4
+        Cold: 13
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    energy: 1
+    color: '#9fdcff'
+  - type: MedievalLook
+    onState: frost
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MedievalLookVisuals.State:
+        base:
+          icon:
+            state: icon
+          frost:
+            state: frost
+  - type: MedievalHeavyAttack
+    slow: 4
+    slowMultiplier: 0.5
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalArmingSword
+  name: heirloom arming sword
+  description: A knight's one-handed sword, handed down for generations.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/arming_sword.rsi
+    scale: 0.75, 0.75
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/arming_sword_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/arming_sword_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 33
+        Piercing: 9
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalTachi
+  name: tachi
+  description: An older, deeply curved sword worn edge-down.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/tachi.rsi
+    scale: 0.75, 0.75
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/tachi_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/tachi_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 33
+        Piercing: 9
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalSideSword
+  name: side-sword
+  description: A light cut-and-thrust sword, the ancestor of the rapier.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/side_sword.rsi
+    scale: 0.75, 0.75
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/side_sword_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/side_sword_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 30
+        Piercing: 8
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalHurlbat
+  name: hurlbat
+  description: An all-metal throwing axe, spiked on every end so something sharp always lands first.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/hurlbat.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/hurlbat_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/hurlbat_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 12
+        Blunt: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 26
+        Piercing: 8
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalThrowingKnifeIron
+  name: iron throwing knife
+  description: A balanced iron knife meant to be thrown, not held.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/throwing_knife_iron.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/throwing_knife_iron_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/throwing_knife_iron_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.2
+    damage:
+      types:
+        Slash: 5
+        Piercing: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 20
+        Slash: 7
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalThrowingKnifeSteel
+  name: steel throwing knife
+  description: A balanced steel knife meant to be thrown, not held.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/throwing_knife_steel.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/throwing_knife_steel_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/throwing_knife_steel_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.2
+    damage:
+      types:
+        Slash: 6
+        Piercing: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 22
+        Slash: 8
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalThrowingKnifeBlued
+  name: blued-steel throwing knife
+  description: A heat-blued throwing knife. The finish keeps rust off and glare down.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/throwing_knife_blued.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/throwing_knife_blued_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/throwing_knife_blued_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.2
+    damage:
+      types:
+        Slash: 7
+        Piercing: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 24
+        Slash: 9
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalShuriken
+  name: shuriken
+  description: A four-pointed throwing star. Small, quick, and hard to see coming.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shuriken.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/shuriken_held.rsi
+  - type: MedievalHiRes
+  - type: MeleeWeapon
+    attackRate: 1.2
+    damage:
+      types:
+        Slash: 3
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 12
+        Piercing: 8
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: ThrowingAngle
+    angle: 45
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: ClothingHandsBase
+  id: RPMedievalKnuckledusters
+  name: steel knuckledusters
+  description: A steel grip that turns a punch into a bone-breaker. Worn on the hands.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/knuckledusters.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/knuckledusters_held.rsi
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/knuckledusters_held.rsi
+    slots:
+    - gloves
+  - type: MeleeWeapon
+    soundHit:
+      collection: MetalThud
+    range: 1.3
+    attackRate: 1.1
+    damage:
+      types:
+        Blunt: 20
+    animation: WeaponArcFist
+    wideAnimation: WeaponArcFist
+    mustBeEquippedToUse: true
+  - type: StaminaDamageOnHit
+    damage: 8
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: ClothingHandsBase
+  id: RPMedievalTekkoKagi
+  name: tekko-kagi
+  description: A pair of iron hand claws strapped over the knuckles. Worn on the hands.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/tekko_kagi.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/tekko_kagi_held.rsi
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/tekko_kagi_held.rsi
+    slots:
+    - gloves
+  - type: MeleeWeapon
+    soundHit:
+      collection: MetalThud
+    range: 1.3
+    attackRate: 1.2
+    damage:
+      types:
+        Slash: 20
+        Piercing: 6
+    animation: WeaponArcFist
+    wideAnimation: WeaponArcFist
+    mustBeEquippedToUse: true
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: RPMedievalBaseWeapon
+  id: RPMedievalPushDagger
+  name: push dagger
+  description: A short blade with a T-shaped grip, held in the fist and punched home.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/push_dagger.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/push_dagger_held.rsi
+  - type: MedievalHiRes
+  - type: Clothing
+    sprite: _ReclamationProject/Objects/Weapons/Medieval/push_dagger_held.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.4
+    damage:
+      types:
+        Piercing: 14
+        Slash: 6
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: Tag
+    tags:
+    - Knife
+  - type: StaticPrice
+    price: 100

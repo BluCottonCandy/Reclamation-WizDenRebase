@@ -8,6 +8,7 @@ using Content.Server.Destructible.Thresholds.Behaviors;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Stack;
+using Content.Shared._Misfits.Traits;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
@@ -76,6 +77,9 @@ public sealed partial class DestructibleSystem : SharedDestructibleSystem
     {
         var (uid, comp) = entity;
 
+        if (HasComp<UngibbableComponent>(uid) && (!TryComp<GibModifierComponent>(uid, out var modifier) || modifier.Ungibbable))
+            return;
+
         comp.IsBroken = false;
 
         foreach (var threshold in comp.Thresholds)
@@ -139,11 +143,11 @@ public sealed partial class DestructibleSystem : SharedDestructibleSystem
 
         if (threshold.OldTriggered)
         {
-            threshold.OldTriggered = threshold.Trigger.Reached(owner, this);
+            threshold.OldTriggered = Reached(threshold, owner);
             return false;
         }
 
-        if (!threshold.Trigger.Reached(owner, this))
+        if (!Reached(threshold, owner))
             return false;
 
         threshold.OldTriggered = true;
@@ -157,6 +161,9 @@ public sealed partial class DestructibleSystem : SharedDestructibleSystem
     {
         if (threshold.Trigger == null)
             return false;
+
+        if (threshold.Trigger is DamageTypeTrigger typed && TryComp<GibModifierComponent>(owner, out var modifier))
+            return typed.Reached(owner, this, (int) (typed.Damage * modifier.GibThresholdMultiplier));
 
         return threshold.Trigger.Reached(owner, this);
     }

@@ -1,0 +1,210 @@
+- type: material
+  id: Lead
+  stackEntity: N14IngotLead1
+  name: materials-lead
+  unit: materials-unit-bar
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: ingot_lead
+  color: '#C0C0C0'
+  price: 0.04
+
+- type: material
+  id: N14Gunpowder
+  stackEntity: N14Gunpowder1
+  name: materials-gunpowder
+  unit: materials-unit-piece
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: powder_lead
+  color: '#3E201D'
+  price: 0.075
+
+- type: material
+  id: RawLead
+  stackEntity: N14LeadOre1
+  name: materials-raw-lead
+  unit: materials-unit-chunk
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: lead
+  price: 0.05
+
+- type: stack
+  id: N14Gunpowder
+  name: materials-gunpowder
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: powder_lead
+  spawn: N14Gunpowder1
+  maxCount: 10
+
+- type: stack
+  id: N14LeadOre
+  name: stack-n14-lead-ore
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: lead
+  spawn: N14LeadOre1
+  maxCount: 10
+
+- type: stack
+  id: Lead
+  name: materials-lead
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: ingot_lead
+  spawn: N14IngotLead1
+  maxCount: 30
+
+- type: entity
+  parent: IngotBase
+  id: N14IngotLead
+  name: lead bar
+  suffix: Full, 30
+  components:
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      Lead: 100
+  - type: Stack
+    stackType: Lead
+    baseLayer: base
+    layerStates:
+    - ingot_lead
+    - ingot_lead
+    - ingot_lead
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: ingot_lead
+    layers:
+    - state: ingot_lead
+      map:
+      - base
+  - type: MeleeWeapon
+    attackRate: 0.6
+    damage:
+      types:
+        Blunt: 9
+    soundHit:
+      path: /Audio/Weapons/smash.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 14
+  - type: Item
+    heldPrefix: ingot_lead
+  - type: Appearance
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Lead
+        Quantity: 10
+
+- type: entity
+  parent: N14IngotLead
+  id: N14IngotLead1
+  name: lead bar
+  suffix: Single
+  components:
+  - type: Sprite
+    state: ingot_lead
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: OreBase
+  id: N14LeadOre
+  name: lead ore
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: N14LeadOre
+    count: 10
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: lead
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      RawLead: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Lead
+        Quantity: 10
+
+- type: entity
+  id: N14LeadOre1
+  parent: N14LeadOre
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: N14MaterialBase
+  id: N14MaterialBasePowder
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: powder_lead
+  - type: ExaminableSolution
+    solution: solution
+
+- type: entity
+  parent: N14MaterialBasePowder
+  id: N14Gunpowder
+  name: gunpowder
+  description: Explosive.
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      N14Gunpowder: 100
+  - type: Stack
+    stackType: N14Gunpowder
+    baseLayer: powder_lead
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: powder_lead
+    layers:
+    - state: powder_lead
+      map:
+      - base
+  - type: Item
+    heldPrefix: powder_lead
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: N14Gunpowder
+        Quantity: 10
+  - type: StaticPrice
+    price: 1
+
+- type: entity
+  parent: N14Gunpowder
+  id: N14Gunpowder1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: reagent
+  id: N14Gunpowder
+  name: reagent-name-gunpowder
+  desc: reagent-desc-gunpowder
+  physicalDesc: reagent-physical-desc-powdery
+  color: '#3E201D'
+  boilingPoint: 673.0
+  meltingPoint: 607.0
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.05
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.25

@@ -1,3 +1,4 @@
+using Content.Shared.Language;
 using System.Collections.Frozen;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -102,6 +103,7 @@ public abstract partial class SharedChatSystem : EntitySystem
     private void CacheRadios()
     {
         _keyCodes = ProtoMan.EnumeratePrototypes<RadioChannelPrototype>()
+            .Where(channel => channel.KeyCode != '\0')
             .ToFrozenDictionary(x => x.KeyCode);
     }
 
@@ -463,7 +465,8 @@ public abstract partial class SharedChatSystem : EntitySystem
         ICommonSession? player = null,
         string? nameOverride = null,
         bool checkRadioPrefix = true,
-        bool ignoreActionBlocker = false
+        bool ignoreActionBlocker = false,
+        LanguagePrototype? languageOverride = null
         )
     { }
 

@@ -5,6 +5,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.EntityEffects.Effects;
 using Content.Shared.GameTicking;
+using Content.Shared._Misfits.Special;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences.Loadouts;
@@ -130,6 +131,9 @@ namespace Content.Shared.Preferences
         public PreferenceUnavailableMode PreferenceUnavailable { get; private set; } =
             PreferenceUnavailableMode.SpawnAsOverflow;
 
+        [DataField]
+        public SpecialProfile Special { get; private set; } = SpecialProfile.Default();
+
         public HumanoidCharacterProfile(
             string name,
             string flavortext,
@@ -159,6 +163,7 @@ namespace Content.Shared.Preferences
             PreferenceUnavailable = preferenceUnavailable;
             _antagPreferences = antagPreferences;
             _traitPreferences = traitPreferences;
+            MigrateTraitPreferences();
             _loadouts = loadouts;
 
             var hasHighPrority = false;
@@ -193,6 +198,7 @@ namespace Content.Shared.Preferences
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
                 new Dictionary<string, RoleLoadout>(other.Loadouts))
         {
+            Special = SpecialProfile.EnsureValid(other.Special);
         }
 
         /// <summary>
@@ -389,6 +395,9 @@ namespace Content.Shared.Preferences
             );
         }
 
+        public HumanoidCharacterProfile WithSpecial(SpecialProfile special) =>
+            new(this) { Special = SpecialProfile.EnsureValid(special) };
+
         public HumanoidCharacterProfile WithName(string name)
         {
             return new(this) { Name = name };
@@ -560,6 +569,10 @@ namespace Content.Shared.Preferences
 
             var list = new HashSet<ProtoId<TraitPrototype>>(_traitPreferences) { traitId };
 
+            if (traitProto.Reclamation != null &&
+                !ReclamationPerk.Valid(this, list, protoManager, ReclamationPerk.PreferredJob(this), null))
+                return new(this);
+
             if (traitCategory == null || traitCategory.MaxTraitPoints < 0)
             {
                 return new(this)
@@ -596,6 +609,21 @@ namespace Content.Shared.Preferences
         {
             var list = new HashSet<ProtoId<TraitPrototype>>(_traitPreferences);
             list.Remove(traitId);
+            if (protoManager.TryIndex(traitId, out var trait) && trait.Reclamation != null)
+            {
+                // A purchased upgrade may depend on a perk we just refunded.
+                var selectedJob = ReclamationPerk.PreferredJob(this);
+                int removed;
+                do
+                {
+                    var ids = list.Select(id => id.Id).ToHashSet();
+                    removed = list.RemoveWhere(id => protoManager.TryIndex(id, out var other) &&
+                        other.Reclamation is { } perk &&
+                        !perk.Requirements.All(r => r.Matches(this, ids, selectedJob, null, protoManager)));
+                } while (removed > 0);
+                if (!ReclamationPerk.Valid(this, list, protoManager, selectedJob, null))
+                    return new(this);
+            }
 
             return new(this)
             {
@@ -616,6 +644,7 @@ namespace Content.Shared.Preferences
             if (Name != other.Name) return false;
             if (Age != other.Age) return false;
             if (Sex != other.Sex) return false;
+            if (!Special.Equals(other.Special)) return false;
             if (Voice != other.Voice) return false;
             if (Gender != other.Gender) return false;
             if (Species != other.Species) return false;
@@ -631,6 +660,7 @@ namespace Content.Shared.Preferences
 
         public void EnsureValid(ICommonSession session, IDependencyCollection collection)
         {
+            Special = SpecialProfile.EnsureValid(Special);
             var configManager = collection.Resolve<IConfigurationManager>();
             var prototypeManager = collection.Resolve<IPrototypeManager>();
 
@@ -753,6 +783,7 @@ namespace Content.Shared.Preferences
                 .Where(id => prototypeManager.TryIndex(id, out var antag) && antag.SetPreference)
                 .ToList();
 
+            MigrateTraitPreferences();
             var traits = TraitPreferences
                          .Where(prototypeManager.HasIndex)
                          .ToList();
@@ -833,14 +864,25 @@ namespace Content.Shared.Preferences
                 existing += traitProto.Cost;
 
                 // Too expensive.
-                if (existing > category.MaxTraitPoints)
+                if (category.MaxTraitPoints >= 0 && existing > category.MaxTraitPoints)
                     continue;
 
                 groups[category.ID] = existing;
                 result.Add(trait);
             }
 
+            if (!ReclamationPerk.Valid(this, result, protoManager, ReclamationPerk.PreferredJob(this), null))
+                result.RemoveAll(id => protoManager.Index(id).Reclamation != null);
+
             return result;
+        }
+
+        private void MigrateTraitPreferences()
+        {
+            if (_traitPreferences.Remove("Paracusia"))
+                _traitPreferences.Add("TraitParacusiaAuditory");
+            if (_traitPreferences.Remove("N14BalloonPilotPerk"))
+                _traitPreferences.Add("N14VertibirdPilotPerk");
         }
 
         public HumanoidCharacterProfile Validated(ICommonSession session, IDependencyCollection collection)
@@ -883,6 +925,7 @@ namespace Content.Shared.Preferences
             hashCode.Add(Age);
             hashCode.Add((int)Sex);
             hashCode.Add(Voice);
+            hashCode.Add(Special);
             hashCode.Add((int)Gender);
             hashCode.Add(Appearance);
             hashCode.Add((int)SpawnPriority);

@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._NC.Radio;
 using Content.Shared.Chat;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
@@ -26,7 +27,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
 
     // Used to prevent a shitter from using a bunch of radios to spam chat.
-    private readonly HashSet<(string, EntityUid, RadioChannelPrototype)> _recentlySent = [];
+    private readonly HashSet<(string, EntityUid, RadioChannelPrototype, int)> _recentlySent = [];
 
     /// <inheritdoc/>
     public override void Update(float frameTime)
@@ -218,13 +219,15 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             return;
 
         var proto = ProtoMan.Index(ent.Comp.BroadcastChannel);
+        var frequency = TryComp<TunableRadioComponent>(ent, out var dial)
+            ? dial.Frequency.ToString() : proto.Frequency.ToString();
 
         using (args.PushGroup(nameof(RadioMicrophoneComponent)))
         {
             args.PushMarkup(Loc.GetString("radio-microphone-component-examine",
                 ("color", proto.Color),
                 ("channel", proto.LocalizedName),
-                ("frequency", proto.Frequency)));
+                ("frequency", frequency)));
         }
     }
 
@@ -235,8 +238,10 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             return; // no feedback loops please.
 
         var channel = ProtoMan.Index(ent.Comp.BroadcastChannel);
-        if (_recentlySent.Add((args.Message, args.Source, channel)))
-            _radio.SendRadioMessage(args.Source, args.Message, channel, ent.Owner);
+        var frequency = channel.ID == TunableRadioComponent.PublicChannel && TryComp<TunableRadioComponent>(ent, out var dial)
+            ? dial.Frequency : TunableRadioComponent.DefaultFrequency;
+        if (_recentlySent.Add((args.Message, args.Source, channel, frequency)))
+            _radio.SendRadioMessage(args.Source, args.Message, channel, ent.Owner, language: args.Language);
     }
 
     [SubscribeLocalEvent]
@@ -268,7 +273,8 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             InGameICChatType.Whisper,
             ChatTransmitRange.GhostRangeLimit,
             nameOverride: name,
-            checkRadioPrefix: false);
+            checkRadioPrefix: false,
+            languageOverride: args.Language);
     }
 
     [SubscribeLocalEvent]

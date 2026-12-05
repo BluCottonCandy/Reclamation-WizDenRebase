@@ -1,0 +1,199 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// From BluCottonCandy/Reclamation-Project, Content.Shared/_Misfits/Special/SpecialProfile.cs
+using Robust.Shared.Serialization;
+
+namespace Content.Shared._Misfits.Special;
+
+/// <summary>
+/// Serializable character-profile copy of base SPECIAL values.
+/// Runtime modifiers live on <see cref="Components.SpecialComponent"/>.
+/// </summary>
+[DataDefinition]
+[Serializable, NetSerializable]
+public sealed partial class SpecialProfile
+{
+    // SPECIAL uses Fallout-style 1-10 stats with 5 as the neutral midpoint.
+    public const int Minimum = 1;
+    public const int Maximum = 10;
+    public const int SecondaryMaximum = 9;
+    public const int DefaultValue = 5;
+
+    // Players start at the default total and may distribute a small bonus pool.
+    public const int BonusPoints = 5;
+    public const int ActiveStatCount = 7;
+    public const int DefaultTotal = DefaultValue * ActiveStatCount;
+    public const int MaxTotal = DefaultTotal + BonusPoints;
+
+    [DataField]
+    public int Strength = DefaultValue;
+
+    [DataField]
+    public int Perception = DefaultValue;
+
+    [DataField]
+    public int Endurance = DefaultValue;
+
+    [DataField]
+    public int Charisma = DefaultValue;
+
+    [DataField]
+    public int Intelligence = DefaultValue;
+
+    [DataField]
+    public int Agility = DefaultValue;
+
+    [DataField]
+    public int Luck = DefaultValue;
+
+    public SpecialProfile()
+    {
+    }
+
+    public SpecialProfile(SpecialProfile other)
+    {
+        Strength = other.Strength;
+        Perception = other.Perception;
+        Endurance = other.Endurance;
+        Charisma = other.Charisma;
+        Intelligence = other.Intelligence;
+        Agility = other.Agility;
+        Luck = other.Luck;
+    }
+
+    public static SpecialProfile Default() => new();
+
+    public SpecialProfile Clone() => new(this);
+
+    public int Total => Strength + Perception + Endurance + Charisma + Intelligence + Agility + Luck;
+
+    public int AvailablePoints => MaxTotal - Total;
+
+    public int MaxedStatCount
+    {
+        get
+        {
+            var count = 0;
+            foreach (var stat in SpecialStats.All)
+                if (Get(stat) == Maximum)
+                    count++;
+            return count;
+        }
+    }
+
+    /// <summary>Only one allocated stat may reach ten; lowering it unlocks the others.</summary>
+    public int GetMaximum(SpecialStat stat) =>
+        Get(stat) == Maximum || MaxedStatCount == 0 ? Maximum : SecondaryMaximum;
+
+    public bool IsValid => ValuesAndBudgetAreValid && MaxedStatCount <= 1;
+
+    private bool ValuesAndBudgetAreValid =>
+        IsWithinBounds(Strength) &&
+        IsWithinBounds(Perception) &&
+        IsWithinBounds(Endurance) &&
+        IsWithinBounds(Charisma) &&
+        IsWithinBounds(Intelligence) &&
+        IsWithinBounds(Agility) &&
+        IsWithinBounds(Luck) &&
+        Total <= MaxTotal;
+
+    public static bool IsWithinBounds(int value) => value is >= Minimum and <= Maximum;
+
+    public static SpecialProfile EnsureValid(SpecialProfile? profile)
+    {
+        // Preserve the existing fallback for malformed/over-budget data. Legacy
+        // profiles with multiple tens are migrated without resetting unrelated stats.
+        if (profile == null)
+            return Default();
+
+        var clone = profile.Clone();
+
+        if (!clone.ValuesAndBudgetAreValid)
+            return Default();
+
+        if (clone.MaxedStatCount > 1)
+        {
+            // Refund one point per former ten. With no ten selected, players can
+            // spend one of those points on their preferred capstone in Customize.
+            foreach (var stat in SpecialStats.All)
+                if (clone.Get(stat) == Maximum)
+                    clone.Set(stat, SecondaryMaximum);
+        }
+        return clone;
+    }
+
+    public int Get(SpecialStat stat)
+    {
+        return stat switch
+        {
+            SpecialStat.Strength => Strength,
+            SpecialStat.Perception => Perception,
+            SpecialStat.Endurance => Endurance,
+            SpecialStat.Charisma => Charisma,
+            SpecialStat.Intelligence => Intelligence,
+            SpecialStat.Agility => Agility,
+            SpecialStat.Luck => Luck,
+            _ => DefaultValue,
+        };
+    }
+
+    public void Set(SpecialStat stat, int value)
+    {
+        // Setters clamp individual values, but full-profile budget validation
+        // remains the caller's responsibility through IsValid/EnsureValid.
+        value = Math.Clamp(value, Minimum, Maximum);
+
+        switch (stat)
+        {
+            case SpecialStat.Strength:
+                Strength = value;
+                break;
+            case SpecialStat.Perception:
+                Perception = value;
+                break;
+            case SpecialStat.Endurance:
+                Endurance = value;
+                break;
+            case SpecialStat.Charisma:
+                Charisma = value;
+                break;
+            case SpecialStat.Intelligence:
+                Intelligence = value;
+                break;
+            case SpecialStat.Agility:
+                Agility = value;
+                break;
+            case SpecialStat.Luck:
+                Luck = value;
+                break;
+        }
+    }
+
+    public SpecialProfile With(SpecialStat stat, int value)
+    {
+        var clone = Clone();
+        clone.Set(stat, value);
+        return clone;
+    }
+
+    public bool MemberwiseEquals(SpecialProfile other) =>
+        Strength == other.Strength &&
+        Perception == other.Perception &&
+        Endurance == other.Endurance &&
+        Charisma == other.Charisma &&
+        Intelligence == other.Intelligence &&
+        Agility == other.Agility &&
+        Luck == other.Luck;
+
+    public override bool Equals(object? obj)
+    {
+        return ReferenceEquals(this, obj) || obj is SpecialProfile other && MemberwiseEquals(other);
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(Strength, Perception, Endurance, Charisma, Intelligence, Agility, Luck);
+    }
+
+    public string ToCompactString() =>
+        $"S{Strength} P{Perception} E{Endurance} C{Charisma} I{Intelligence} A{Agility} L{Luck}";
+}

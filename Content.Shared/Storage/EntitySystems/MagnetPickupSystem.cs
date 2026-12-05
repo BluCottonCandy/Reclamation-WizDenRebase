@@ -52,7 +52,7 @@ public sealed partial class MagnetPickupSystem : EntitySystem
             if (comp.NextScan > currentTime)
                 continue;
 
-            comp.NextScan += ScanDelay;
+            comp.NextScan = currentTime + ScanDelay;
             Dirty(uid, comp);
 
             var parentUid = xform.ParentUid;
@@ -82,7 +82,7 @@ public sealed partial class MagnetPickupSystem : EntitySystem
 
             foreach (var near in _nearby)
             {
-                if (_whitelistSystem.IsWhitelistFail(storage.Whitelist, near))
+                if (_whitelistSystem.IsWhitelistFail(comp.Whitelist ?? storage.Whitelist, near))
                     continue;
 
                 if (!_physicsQuery.TryGetComponent(near, out var physics) || physics.BodyStatus != BodyStatus.OnGround)

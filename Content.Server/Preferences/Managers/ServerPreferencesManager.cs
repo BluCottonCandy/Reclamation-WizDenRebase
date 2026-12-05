@@ -13,6 +13,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
+using Content.Shared._Misfits.Special;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
 using Content.Shared.Traits;
@@ -197,7 +198,16 @@ namespace Content.Server.Preferences.Managers
                 antags.ToHashSet(),
                 traits.ToHashSet(),
                 loadouts
-            );
+            ).WithSpecial(new SpecialProfile
+            {
+                Strength = profile.SpecialStrength,
+                Perception = profile.SpecialPerception,
+                Endurance = profile.SpecialEndurance,
+                Charisma = profile.SpecialCharisma,
+                Intelligence = profile.SpecialIntelligence,
+                Agility = profile.SpecialAgility,
+                Luck = profile.SpecialLuck,
+            });
         }
 
         private async void HandleSelectCharacterMessage(MsgSelectCharacter message)

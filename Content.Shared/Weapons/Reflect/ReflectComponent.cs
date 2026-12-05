@@ -43,6 +43,10 @@ public sealed partial class ReflectComponent : Component
     [DataField, AutoNetworkedField]
     public float ReflectProb = 0.25f;
 
+    /// <summary>Overrides the usual chance for matching projectile categories.</summary>
+    [DataField]
+    public Dictionary<ReflectType, float>? ReflectProbByType;
+
     /// <summary>
     /// Projectile spread. The projectile will be randomly rotated within this angle upon being reflected.
     /// </summary>
@@ -66,4 +70,6 @@ public enum ReflectType : byte
     None = 0,
     NonEnergy = 1 << 0,
     Energy = 1 << 1,
+    SmallCaliber = 1 << 2,
+    MediumCaliber = 1 << 3,
 }

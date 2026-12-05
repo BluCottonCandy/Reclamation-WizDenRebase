@@ -1,0 +1,355 @@
+- type: entity
+  id: N14JunkPileBase
+  suffix: Mapping
+  abstract: true
+  components:
+  - type: Appearance
+  - type: JunkPileSearchable
+    searchDuration: 0.2
+    cooldownSeconds: 3600
+    bonusContents:
+    - id: N14MagazinePistol22lr
+      orGroup: luck
+      prob: 100
+    - id: N14MagazinePistol9mm
+      orGroup: luck
+      prob: 100
+    - id: N14MagazinePistol10mm
+      orGroup: luck
+      prob: 100
+    - id: N14MagazineShotgun20
+      orGroup: luck
+      prob: 100
+    - id: N14MagazineSMG10mm
+      orGroup: luck
+      prob: 45
+    - id: Magazine45SubMachineGun
+      orGroup: luck
+      prob: 45
+    - id: N14MagazinePistol12mm
+      orGroup: luck
+      prob: 45
+    - id: N14MagazineSMG12mm
+      orGroup: luck
+      prob: 45
+    - id: N14MagazineShotgun12
+      orGroup: luck
+      prob: 45
+    - id: N14MagazinePistol45
+      orGroup: luck
+      prob: 45
+    - id: Magazine556Rifle
+      orGroup: luck
+      prob: 45
+    - id: LongMagazine556Rifle
+      orGroup: luck
+      prob: 45
+    - id: Magazine762Rifle
+      orGroup: luck
+      prob: 45
+    - orGroup: luck
+      prob: 2389
+    contents:
+    - id: Matchbox
+      prob: 0.05
+    - id: Pen
+      prob: 0.04
+    - id: JugWeldingFuel
+      prob: 0.025
+      orGroup: Tools
+    - id: PaperOffice
+      prob: 0.04
+      amount: 1
+      maxAmount: 3
+    - id: Bloodpack
+      prob: 0.05
+      orGroup: Consumables
+    - id: Magazine762Rifle
+      prob: 0.07
+      orGroup: Ammunition
+    - id: N14MagazinePistol9mm
+      prob: 0.1
+      orGroup: Ammunition
+    - id: N14MagazinePistol10mm
+      prob: 0.1
+      orGroup: Ammunition
+    - id: N14MagazineSMG10mm
+      prob: 0.07
+      orGroup: Ammunition
+    - id: N14MagazinePistol12mm
+      prob: 0.07
+      orGroup: Ammunition
+    - id: N14MagazineSMG12mm
+      prob: 0.07
+      orGroup: Ammunition
+    - id: N14MagazineShotgun12
+      prob: 0.07
+      orGroup: Ammunition
+    - id: N14MagazineShotgun20
+      prob: 0.07
+      orGroup: Ammunition
+    - id: N14MagazinePistol22lr
+      prob: 0.07
+      orGroup: Ammunition
+    - id: N14MagazinePistol45
+      prob: 0.07
+      orGroup: Ammunition
+    - id: LongMagazine556Rifle
+      prob: 0.07
+      orGroup: Ammunition
+    - id: Magazine556Rifle
+      prob: 0.07
+      orGroup: Ammunition
+    - id: Magazine45SubMachineGun
+      prob: 0.09
+      orGroup: Ammunition
+    - id: GrenadeShrapnel
+      prob: 0.005
+      orGroup: Ammunition
+    - id: N14Junk8Ball
+      prob: 0.05
+      orGroup: Junk
+    - id: N14JunkBaseball
+      prob: 0.05
+      orGroup: Junk
+    - id: N14JunkComponentBoard1
+      prob: 0.08
+      orGroup: Junk
+    - id: N14JunkComponentBoard2
+      orGroup: Junk
+      prob: 0.08
+    - id: N14JunkComponentBoard3
+      prob: 0.08
+      orGroup: Junk
+    - id: N14JunkComponentBulb1
+      prob: 0.08
+      orGroup: Junk
+    - id: N14JunkComponentBulb2
+      prob: 0.08
+      orGroup: Junk
+    - id: N14JunkComponentBulb3
+      prob: 0.08
+      orGroup: Junk
+    - id: N14JunkComponentBuzzer
+      prob: 0.08
+      orGroup: Junk
+    - id: N14JunkComponentGearLarge
+      prob: 0.05
+      orGroup: Junk
+    - id: N14JunkComponentGearSmall
+      prob: 0.05
+      orGroup: Junk
+    - id: N14JunkComponentIgniter
+      prob: 0.08
+      orGroup: Junk
+    - id: N14JunkComponentScrew
+      prob: 0.05
+      orGroup: Junk
+    - id: N14JunkDuctTape
+      prob: 0.05
+      orGroup: Junk
+    - id: N14JunkGunpartsAction
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsBarrel
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsBolt
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsFrame
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsFramePistol
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsReceiver
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsRecoilComp
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsRifleFrame
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsRifleScope
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsRifleStock
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsStock
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsStockWood
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsTrigger
+      prob: 0.03
+      orGroup: Junk
+    - id: N14JunkGunpartsWeaponParts1
+      prob: 0.01
+      orGroup: Junk
+    - id: N14JunkGunpartsWeaponParts2
+      prob: 0.01
+      orGroup: Junk
+    - orGroup: Tools
+      prob: 0.96
+    - orGroup: Consumables
+      prob: 1.065
+    - orGroup: Ammunition
+      prob: 0.785
+    - orGroup: Junk
+      prob: 3.0
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/crafting_junk.rsi
+    snapCardinals: true
+    noRot: true
+    scale: 0.8, 0.8
+    drawdepth: Items
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Static
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Tag
+    tags:
+    - JunkPile
+  - type: Injurable
+    damageContainer: Inorganic
+- type: entity
+  parent: N14JunkPileBase
+  id: N14JunkPile1
+  name: junk pile
+  description: Could be something useful in here.
+  components:
+  - type: Sprite
+    state: Junk_1
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile2
+  components:
+  - type: Sprite
+    state: Junk_2
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile3
+  components:
+  - type: Sprite
+    state: Junk_3
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile4
+  components:
+  - type: Sprite
+    state: Junk_4
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile5
+  components:
+  - type: Sprite
+    state: Junk_5
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile6
+  components:
+  - type: Sprite
+    state: Junk_6
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile7
+  components:
+  - type: Sprite
+    state: Junk_7
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile8
+  components:
+  - type: Sprite
+    state: Junk_8
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile9
+  components:
+  - type: Sprite
+    state: Junk_9
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile10
+  components:
+  - type: Sprite
+    state: Junk_10
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile11
+  components:
+  - type: Sprite
+    state: Junk_11
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile12
+  components:
+  - type: Sprite
+    state: Junk_12
+- type: entity
+  parent: N14JunkPile1
+  id: N14JunkPile1Refilling1
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile2
+  id: N14JunkPile1Refilling2
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile3
+  id: N14JunkPile1Refilling3
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile4
+  id: N14JunkPile1Refilling4
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile5
+  id: N14JunkPile1Refilling5
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile6
+  id: N14JunkPile1Refilling6
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile7
+  id: N14JunkPile1Refilling7
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile8
+  id: N14JunkPile1Refilling8
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile9
+  id: N14JunkPile1Refilling9
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile10
+  id: N14JunkPile1Refilling10
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile11
+  id: N14JunkPile1Refilling11
+  suffix: Loot,Random
+- type: entity
+  parent: N14JunkPile12
+  id: N14JunkPile1Refilling12
+  suffix: Loot,Random

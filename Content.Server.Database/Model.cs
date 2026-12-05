@@ -168,6 +168,14 @@ namespace Content.Server.Database
             modelBuilder.Entity<ConnectionLog>()
                 .HasIndex(p => p.Time);
 
+            modelBuilder.Entity<Profile>().Property(p => p.SpecialStrength).HasDefaultValue(5);
+            modelBuilder.Entity<Profile>().Property(p => p.SpecialPerception).HasDefaultValue(5);
+            modelBuilder.Entity<Profile>().Property(p => p.SpecialEndurance).HasDefaultValue(5);
+            modelBuilder.Entity<Profile>().Property(p => p.SpecialCharisma).HasDefaultValue(5);
+            modelBuilder.Entity<Profile>().Property(p => p.SpecialIntelligence).HasDefaultValue(5);
+            modelBuilder.Entity<Profile>().Property(p => p.SpecialAgility).HasDefaultValue(5);
+            modelBuilder.Entity<Profile>().Property(p => p.SpecialLuck).HasDefaultValue(5);
+
             modelBuilder.Entity<ConnectionLog>()
                 .Property(p => p.ServerId)
                 .HasDefaultValue(0);
@@ -344,6 +352,13 @@ namespace Content.Server.Database
         public string EyeColor { get; set; } = null!;
         public string SkinColor { get; set; } = null!;
         public int SpawnPriority { get; set; } = 0;
+        public int SpecialStrength { get; set; } = 5;
+        public int SpecialPerception { get; set; } = 5;
+        public int SpecialEndurance { get; set; } = 5;
+        public int SpecialCharisma { get; set; } = 5;
+        public int SpecialIntelligence { get; set; } = 5;
+        public int SpecialAgility { get; set; } = 5;
+        public int SpecialLuck { get; set; } = 5;
         public List<Job> Jobs { get; } = new();
         public List<Antag> Antags { get; } = new();
         public List<Trait> Traits { get; } = new();

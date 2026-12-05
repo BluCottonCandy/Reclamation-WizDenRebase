@@ -1,0 +1,978 @@
+- type: entity
+  id: Magazine762Rifle
+  name: magazine (7.62mm)
+  parent: BaseMagazine762Rifle
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14Cartridge762Rifle
+- type: entity
+  id: N14MagazinePistol9mm
+  name: pistol magazine (9mm)
+  parent: N14BaseMagazine9mmPistol
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14CartridgePistol9
+- type: entity
+  id: N14MagazinePistol10mm
+  name: pistol magazine (10mm)
+  parent: N14BaseMagazine10mmPistol
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14CartridgePistol10
+- type: entity
+  id: N14MagazineSMG10mm
+  name: SMG magazine (10mm)
+  parent: N14BaseMagazine10mmSubMachineGun
+  components:
+  - type: Sprite
+    scale: 0.70, 0.70
+  - type: BallisticAmmoProvider
+    proto: N14CartridgePistol10
+- type: entity
+  id: N14MagazinePistol12mm
+  name: pistol magazine (12.7mm)
+  parent: N14BaseMagazine127Pistol
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14CartridgePistol127
+- type: entity
+  id: N14MagazineSMG12mm
+  name: SMG magazine (12.7mm)
+  parent: N14BaseMagazine127SubMachineGun
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14CartridgePistol127
+- type: entity
+  id: N14MagazineShotgun12
+  name: ammo drum (12 gauge shells)
+  parent: N14BaseMagazineShotgun12
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14ShellShotgun12
+  - type: Sprite
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+- type: entity
+  id: N14MagazineShotgun20
+  name: ammo drum (20 gauge shells)
+  parent: N14BaseMagazineShotgun20
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14ShellShotgun20
+  - type: Sprite
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+- type: entity
+  id: N14MagazinePistol22lr
+  name: pistol magazine (.22lr)
+  parent: N14BaseMagazine22Pistol
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14CartridgePistol22
+- type: entity
+  id: N14MagazinePistol45
+  name: pistol magazine (45. auto)
+  parent: N14BaseMagazine45Pistol
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14CartridgePistol45
+- type: entity
+  id: LongMagazine556Rifle
+  name: carbine magazine (5.56mm)
+  parent: BaseMagazine556Rifle
+  components:
+  - type: Tag
+    tags:
+    - LongMagazine556Rifle
+  - type: BallisticAmmoProvider
+    proto: N14Cartridge556Rifle
+    capacity: 35
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/5.56/mag2.rsi
+- type: entity
+  id: Magazine556Rifle
+  name: magazine (5.56mm)
+  parent: BaseMagazine556Rifle
+  components:
+  - type: BallisticAmmoProvider
+    proto: N14Cartridge556Rifle
+- type: entity
+  id: Magazine45SubMachineGun
+  name: SMG magazine (45. auto)
+  parent: BaseItem
+  components:
+  - type: Tag
+    tags:
+    - Magazine45SubMachineGun
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14CartridgePistol45
+    capacity: 25
+    proto: N14CartridgePistol45
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/45/smgmag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: BaseMagazine762Rifle
+  name: magazine (7.62mm)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - N14Magazine762Rifle
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14Cartridge762Rifle
+    proto: N14Cartridge762Rifle
+    capacity: 30
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/7.62/mag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14Cartridge762Rifle
+  name: cartridge (7.62mm)
+  parent: BaseCartridgeLightRifle
+  components:
+  - type: CartridgeAmmo
+    proto: N14Bullet762
+    soundEject:
+      collection: N14RifleCasingEject
+  - type: Tag
+    tags:
+    - Cartridge
+    - N14Cartridge762Rifle
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14RifleCasingEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14RifleCasingEject
+      params:
+        volume: -1
+- type: entity
+  id: N14BaseMagazine9mmPistol
+  name: pistol magazine (9mm)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - N14MagazinePistol9mm
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14CartridgePistol9
+    capacity: 14
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/9mm/pistolmag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14CartridgePistol9
+  name: cartridge (9mm)
+  parent: BaseCartridgePistol
+  components:
+  - type: CartridgeAmmo
+    proto: N14Bullet9mm
+    soundEject:
+      collection: N14PistolCasingEject
+  - type: Tag
+    tags:
+    - Cartridge
+    - N14CartridgePistol9
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14PistolCasingEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14PistolCasingEject
+      params:
+        volume: -1
+- type: entity
+  id: N14BaseMagazine10mmPistol
+  name: pistol magazine (10mm)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - N14MagazinePistol10mm
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14CartridgePistol10
+    capacity: 12
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/10mm/pistolmag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14CartridgePistol10
+  name: cartridge (10mm)
+  parent: BaseCartridgePistol
+  components:
+  - type: CartridgeAmmo
+    proto: N14Bullet10mm
+    soundEject:
+      collection: N14PistolCasingEject
+  - type: Tag
+    tags:
+    - Cartridge
+    - N14CartridgePistol10
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14PistolCasingEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14PistolCasingEject
+      params:
+        volume: -1
+- type: entity
+  id: N14BaseMagazine10mmSubMachineGun
+  name: SMG magazine (10mm)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - N14MagazineSMG10mm
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14CartridgePistol10
+    capacity: 35
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/10mm/smgmag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14BaseMagazine127Pistol
+  name: pistol magazine (12.7mm)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - N14MagazinePistol12mm
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14CartridgePistol127
+    capacity: 10
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/12.7/pistolmag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14CartridgePistol127
+  name: cartridge (12.7mm)
+  parent: BaseCartridgePistol
+  components:
+  - type: CartridgeAmmo
+    proto: N14Bullet127
+    soundEject:
+      collection: N14PistolCasingEject
+  - type: Tag
+    tags:
+    - Cartridge
+    - N14CartridgePistol127
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14PistolCasingEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14PistolCasingEject
+      params:
+        volume: -1
+- type: entity
+  id: N14BaseMagazine127SubMachineGun
+  name: SMG magazine (12.7mm)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - N14MagazineSMG12mm
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14CartridgePistol127
+    capacity: 28
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/12.7/smgmag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14BaseMagazineShotgun12
+  name: ammo drum (12 gauge shells)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - N14MagazineShotgun12
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14ShellShotgun12
+    capacity: 8
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/smg_cock.ogg
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/12gauge/mag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14ShellShotgun12
+  name: shell (12 gauge)
+  parent: N14BaseShell12Shotgun
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+      map:
+      - enum.AmmoVisualLayers.Base
+  - type: CartridgeAmmo
+    proto: PelletShotgun12Spread
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14ShellEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14ShellEject
+      params:
+        volume: -1
+- type: entity
+  id: N14BaseMagazineShotgun20
+  name: ammo drum (20 gauge shells)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - N14MagazineShotgun20
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14ShellShotgun20
+    capacity: 10
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/smg_cock.ogg
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/20gauge/mag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14ShellShotgun20
+  name: shell (20 gauge)
+  parent: N14BaseShell20Shotgun
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+      map:
+      - enum.AmmoVisualLayers.Base
+  - type: CartridgeAmmo
+    proto: PelletShotgun20Spread
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14ShellEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14ShellEject
+      params:
+        volume: -1
+- type: entity
+  id: N14BaseMagazine22Pistol
+  name: pistol magazine (.22lr)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - N14MagazinePistol22lr
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14CartridgePistol22
+    capacity: 18
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/22lr/pistolmag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14CartridgePistol22
+  name: cartridge (.22lr)
+  parent: BaseCartridgePistol
+  components:
+  - type: CartridgeAmmo
+    proto: N14Bullet22
+    soundEject:
+      collection: N14PistolCasingEject
+  - type: Tag
+    tags:
+    - Cartridge
+    - N14CartridgePistol22
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14PistolCasingEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14PistolCasingEject
+      params:
+        volume: -1
+- type: entity
+  id: N14BaseMagazine45Pistol
+  name: pistol magazine (45. auto)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - N14MagazinePistol45
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14CartridgePistol45
+    capacity: 8
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/45/pistolmag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14CartridgePistol45
+  name: cartridge (.45 auto)
+  parent: BaseCartridgePistol
+  components:
+  - type: CartridgeAmmo
+    proto: N14Bullet45
+    soundEject:
+      collection: N14PistolCasingEject
+  - type: Tag
+    tags:
+    - Cartridge
+    - N14CartridgePistol45
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14PistolCasingEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14PistolCasingEject
+      params:
+        volume: -1
+- type: entity
+  id: BaseMagazine556Rifle
+  name: magazine (5.56mm)
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Magazine556Rifle
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - N14Cartridge556Rifle
+    proto: N14Cartridge556Rifle
+    capacity: 25
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container {}
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Magazines/5.56/mag.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-1
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+- type: entity
+  id: N14Cartridge556Rifle
+  name: cartridge (5.56mm)
+  parent: BaseCartridgeLightRifle
+  components:
+  - type: CartridgeAmmo
+    proto: N14Bullet556
+    soundEject:
+      collection: N14RifleCasingEject
+  - type: Tag
+    tags:
+    - Cartridge
+    - N14Cartridge556Rifle
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14RifleCasingEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14RifleCasingEject
+      params:
+        volume: -1
+- type: entity
+  id: N14Bullet762
+  name: bullet (7.62mm)
+  parent: BaseBullet
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: BulletEmbedChance
+    chance: 0.15
+    fragment: ReclamationBulletFragmentRifle
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 24
+  - type: BallisticDamageFalloff
+    falloffStartTiles: 10.0
+    maxFalloffTiles: 20.0
+    minDamageMultiplier: 0.62
+  - type: Reflective
+    reflective: MediumCaliber
+- type: entity
+  id: N14Bullet9mm
+  name: bullet (9mm)
+  parent: BaseBullet
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: BulletEmbedChance
+    chance: 0.2
+    fragment: ReclamationBulletFragmentPistol
+  - type: Reflective
+    reflective:
+    - SmallCaliber
+    - NonEnergy
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 13
+  - type: BallisticDamageFalloff
+    falloffStartTiles: 6.0
+    maxFalloffTiles: 12.0
+    minDamageMultiplier: 0.45
+- type: entity
+  id: N14Bullet10mm
+  name: bullet (10mm)
+  parent: BaseBullet
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: BulletEmbedChance
+    chance: 0.2
+    fragment: ReclamationBulletFragmentPistol
+  - type: Reflective
+    reflective:
+    - SmallCaliber
+    - NonEnergy
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 15
+  - type: BallisticDamageFalloff
+    falloffStartTiles: 7.0
+    maxFalloffTiles: 14.0
+    minDamageMultiplier: 0.5
+- type: entity
+  id: N14Bullet127
+  name: bullet (12.7mm)
+  parent: BaseBullet
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: BulletEmbedChance
+    chance: 0.15
+    fragment: ReclamationBulletFragmentRifle
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 12
+        Blunt: 5
+  - type: BallisticDamageFalloff
+    falloffStartTiles: 8.0
+    maxFalloffTiles: 18.0
+    minDamageMultiplier: 0.65
+  - type: Reflective
+    reflective: MediumCaliber
+- type: entity
+  id: N14BaseShell12Shotgun
+  name: shell (12 gauge)
+  parent: BaseCartridge
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - N14ShellShotgun12
+  - type: CartridgeAmmo
+    proto: PelletShotgun12Spread
+    soundEject:
+      collection: N14ShellEject
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/shotgun_shell.rsi
+    layers:
+    - state: base
+      map:
+      - enum.AmmoVisualLayers.Base
+  - type: Appearance
+  - type: SpentAmmoVisuals
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14ShellEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14ShellEject
+      params:
+        volume: -1
+- type: entity
+  id: PelletShotgun12Spread
+  categories:
+  - HideSpawnMenu
+  parent: PelletShotgun12
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgun12
+    count: 6
+    spread: 15
+- type: entity
+  id: N14BaseShell20Shotgun
+  name: shell (20 gauge)
+  parent: BaseCartridge
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - N14ShellShotgun20
+  - type: CartridgeAmmo
+    proto: PelletShotgun20Spread
+    soundEject:
+      collection: N14ShellEject
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/shotgun_shell.rsi
+    layers:
+    - state: base
+      map:
+      - enum.AmmoVisualLayers.Base
+  - type: Appearance
+  - type: SpentAmmoVisuals
+  - type: EmitSoundOnLand
+    sound:
+      collection: N14ShellEject
+      params:
+        volume: -1
+  - type: EmitSoundOnCollide
+    sound:
+      collection: N14ShellEject
+      params:
+        volume: -1
+- type: entity
+  id: PelletShotgun20Spread
+  categories:
+  - HideSpawnMenu
+  parent: PelletShotgun20
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgun20
+    count: 6
+    spread: 15
+- type: entity
+  id: N14Bullet22
+  name: bullet (.22lr)
+  parent: BaseBullet
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: BulletEmbedChance
+    chance: 0.2
+    fragment: ReclamationBulletFragmentPistol
+  - type: Reflective
+    reflective:
+    - SmallCaliber
+    - NonEnergy
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 10
+  - type: BallisticDamageFalloff
+    falloffStartTiles: 5.0
+    maxFalloffTiles: 10.0
+    minDamageMultiplier: 0.45
+- type: entity
+  id: N14Bullet45
+  name: bullet (.45 auto)
+  parent: BaseBullet
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: BulletEmbedChance
+    chance: 0.2
+    fragment: ReclamationBulletFragmentPistol
+  - type: Reflective
+    reflective:
+    - SmallCaliber
+    - NonEnergy
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 17
+  - type: BallisticDamageFalloff
+    falloffStartTiles: 6.0
+    maxFalloffTiles: 12.0
+    minDamageMultiplier: 0.45
+- type: entity
+  id: N14Bullet556
+  name: bullet (5.56mm)
+  parent: BaseBullet
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: BulletEmbedChance
+    chance: 0.15
+    fragment: ReclamationBulletFragmentRifle
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 20
+  - type: BallisticDamageFalloff
+    falloffStartTiles: 9.0
+    maxFalloffTiles: 18.0
+    minDamageMultiplier: 0.57
+  - type: Reflective
+    reflective: MediumCaliber
+- type: entity
+  id: PelletShotgun12
+  name: pellet (12 gauge)
+  categories:
+  - HideSpawnMenu
+  parent: BaseBullet
+  components:
+  - type: BulletEmbedChance
+    chance: 0.25
+    fragment: ReclamationBulletFragmentPellet
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    state: buckshot
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 10
+  - type: BallisticDamageFalloff
+    falloffStartTiles: 4.0
+    maxFalloffTiles: 8.0
+    minDamageMultiplier: 0.3
+- type: entity
+  id: PelletShotgun20
+  name: pellet (20 gauge)
+  categories:
+  - HideSpawnMenu
+  parent: BaseBullet
+  components:
+  - type: BulletEmbedChance
+    chance: 0.25
+    fragment: ReclamationBulletFragmentPellet
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    state: buckshot
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 8
+  - type: BallisticDamageFalloff
+    falloffStartTiles: 4.0
+    maxFalloffTiles: 8.0
+    minDamageMultiplier: 0.3

@@ -1,0 +1,372 @@
+- type: entity
+  parent: BaseItem
+  id: N14JunkItemBase
+  name: junk
+  description: It's junk!
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/crafting_junk.rsi
+  - type: Material
+  - type: Tag
+    tags:
+    - JunkItem
+    - Trash
+    - RawMaterial
+- type: entity
+  parent: N14JunkItemBase
+  id: N14JunkItemBaseGlass
+  abstract: true
+  components:
+  - type: ToolRefinable
+    refineResult:
+    - id: SheetGlass1
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 50
+- type: entity
+  parent: N14JunkItemBase
+  id: N14JunkItemBaseWood
+  abstract: true
+  components:
+  - type: ToolRefinable
+    refineResult:
+    - id: MaterialWoodPlank1
+  - type: PhysicalComposition
+    materialComposition:
+      Wood: 50
+- type: entity
+  parent: N14JunkItemBase
+  id: N14JunkItemBasePlastic
+  abstract: true
+  components:
+  - type: ToolRefinable
+    refineResult:
+    - id: SheetPlastic1
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 50
+  - type: Item
+    storedRotation: 90
+- type: entity
+  parent: N14JunkItemBase
+  id: N14JunkItemBaseMetal
+  abstract: true
+  components:
+  - type: ToolRefinable
+    refineResult:
+    - id: SheetSteel1
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 50
+- type: entity
+  parent: N14JunkItemBasePlastic
+  id: N14Junk8Ball
+  name: 8 Ball
+  description: A pool eight-ball.
+  components:
+  - type: Sprite
+    state: 8_ball
+    scale: 0.5, 0.5
+- type: entity
+  parent: N14Junk8Ball
+  id: N14JunkBaseball
+  name: baseball
+  description: A worn baseball.
+  components:
+  - type: Sprite
+    state: baseball
+  - type: Tag
+    tags:
+    - Baseball
+- type: entity
+  parent: N14JunkItemBasePlastic
+  id: N14JunkDuctTape
+  name: duct tape
+  description: A roll of sticky duct tape.
+  components:
+  - type: Sprite
+    state: duct_tape
+  - type: Tag
+    tags:
+    - JunkItem
+    - Trash
+    - DuctTape
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsAction
+  name: gun action (part)
+  description: An action from a bolt action gun.
+  components:
+  - type: Sprite
+    state: action
+  - type: Tag
+    tags:
+    - Action
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsBarrel
+  name: gun barrel (part)
+  description: An gun barrel.
+  components:
+  - type: Sprite
+    state: barrel
+  - type: Tag
+    tags:
+    - Barrel
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsBolt
+  name: gun bolt(part)
+  description: A bolt for a gun.
+  components:
+  - type: Sprite
+    state: bolt
+  - type: Tag
+    tags:
+    - Bolt
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsFrame
+  name: gun frame(part)
+  description: A frame for a gun.
+  components:
+  - type: Sprite
+    state: gunframe
+  - type: Tag
+    tags:
+    - GunFrame
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsFramePistol
+  name: pistol frame(part)
+  description: A frame for a pistol.
+  components:
+  - type: Sprite
+    state: pistolframe
+  - type: Tag
+    tags:
+    - PistolFrame
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsReceiver
+  name: receiver(part)
+  description: A receiver for a gun.
+  components:
+  - type: Sprite
+    state: receiver
+  - type: Tag
+    tags:
+    - Receiver
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsRecoilComp
+  name: recoil compensator(part)
+  description: A recoil compensator for a gun.
+  components:
+  - type: Sprite
+    state: recoilcomp
+  - type: Tag
+    tags:
+    - RecoilComp
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsRifleFrame
+  name: rifle frame(part)
+  description: A frame for a rifle.
+  components:
+  - type: Sprite
+    state: rifleframe
+  - type: Tag
+    tags:
+    - RifleFrame
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsRifleStock
+  name: rifle stock(part)
+  description: A stock for a rifle.
+  components:
+  - type: Sprite
+    state: riflestock
+  - type: Tag
+    tags:
+    - RifleStock1
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsRifleScope
+  name: rifle scope(part)
+  description: A scope for a rifle.
+  components:
+  - type: Sprite
+    state: scope
+  - type: Tag
+    tags:
+    - RifleScope
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsStock
+  name: stock(part)
+  description: A metal stock for a gun.
+  components:
+  - type: Sprite
+    state: stock
+  - type: Tag
+    tags:
+    - Stock
+- type: entity
+  parent: N14JunkItemBase
+  id: N14JunkGunpartsStockWood
+  name: stock(part)
+  description: A wooden stock for a gun.
+  components:
+  - type: Sprite
+    state: stockwood
+  - type: Tag
+    tags:
+    - StockWood
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsTrigger
+  name: trigger(part)
+  description: A trigger mechanism for a gun.
+  components:
+  - type: Sprite
+    state: trigger
+  - type: Tag
+    tags:
+    - Trigger
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsWeaponParts1
+  name: energy weapon parts
+  description: A collection of broken weapon parts.
+  components:
+  - type: Sprite
+    state: weapon_parts_1
+  - type: Tag
+    tags:
+    - WeaponParts1
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkGunpartsWeaponParts2
+  name: energy weapon parts
+  description: A collection of broken weapon parts.
+  components:
+  - type: Sprite
+    state: weapon_parts_2
+  - type: Tag
+    tags:
+    - WeaponParts2
+- type: entity
+  parent: N14JunkItemBasePlastic
+  id: N14JunkComponentBoard1
+  name: circuit board
+  description: A silver looking circuit board.
+  components:
+  - type: Tag
+    tags:
+    - N14Board
+    - JunkItem
+    - Trash
+  - type: Sprite
+    state: board_1
+- type: entity
+  parent: N14JunkComponentBoard1
+  id: N14JunkComponentBoard2
+  name: circuit board
+  description: A gold looking circuit board.
+  components:
+  - type: Sprite
+    state: board_2
+- type: entity
+  parent: N14JunkComponentBoard1
+  id: N14JunkComponentBoard3
+  name: circuit board
+  description: A green looking circuit board.
+  components:
+  - type: Sprite
+    state: board_3
+- type: entity
+  parent: N14JunkItemBaseGlass
+  id: N14JunkComponentBulb1
+  name: bulb
+  description: A tiny bulb.
+  components:
+  - type: Sprite
+    state: bulb_1
+- type: entity
+  parent: N14JunkItemBaseGlass
+  id: N14JunkComponentBulb2
+  name: bulb
+  description: A double bulb.
+  components:
+  - type: Sprite
+    state: bulb_2
+- type: entity
+  parent: N14JunkItemBaseGlass
+  id: N14JunkComponentBulb3
+  name: bulb
+  description: A large bulb.
+  components:
+  - type: Sprite
+    state: bulb_3
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkComponentBuzzer
+  name: buzzer
+  description: An electronic buzzer.
+  components:
+  - type: Sprite
+    state: buzzer
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkComponentGearLarge
+  name: large gear
+  description: A large mechanical gear.
+  components:
+  - type: Sprite
+    state: gear_large
+  - type: Tag
+    tags:
+    - JunkItem
+    - Trash
+    - Gear
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkComponentGearSmall
+  name: small gear
+  description: A small mechanical gear.
+  components:
+  - type: Sprite
+    state: gear_small
+  - type: Tag
+    tags:
+    - JunkItem
+    - Trash
+    - GearSmall
+- type: entity
+  parent: N14JunkItemBaseGlass
+  id: N14JunkComponentIgniter
+  name: igniter
+  description: A small ignition device. Apply power for a spark.
+  components:
+  - type: Sprite
+    state: igniter
+  - type: Tag
+    tags:
+    - N14Igniter
+- type: entity
+  parent: N14JunkItemBaseMetal
+  id: N14JunkComponentScrew
+  name: screw
+  description: Aw screw it!
+  components:
+  - type: Sprite
+    state: screw
+  - type: Tag
+    tags:
+    - JunkItem
+    - Trash
+    - Screw
+  - type: Item
+    size: Tiny

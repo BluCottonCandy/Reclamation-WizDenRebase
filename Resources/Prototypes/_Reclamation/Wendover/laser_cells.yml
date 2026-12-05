@@ -1,0 +1,88 @@
+- type: entity
+  id: N14MFLaserRed
+  name: red microfusion beam
+  parent: LaserHitscanBase
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Heat: 24
+  - type: HitscanBasicVisuals
+    muzzleFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: muzzle_laser
+    travelFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: beam
+    impactFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: impact_laser
+
+- type: entity
+  id: N14MFLaserBlue
+  name: blue microfusion beam
+  parent: LaserHitscanBase
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Heat: 28
+  - type: HitscanBasicVisuals
+    muzzleFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: muzzle_blue
+    travelFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: beam_blue
+    impactFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: impact_blue
+
+- type: entity
+  id: N14MFLaserGreen
+  name: green microfusion beam
+  parent: LaserHitscanBase
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Heat: 24
+  - type: HitscanBasicVisuals
+    muzzleFlash:
+      sprite: _Misfits/Objects/Weapons/Guns/Projectiles/green_laser.rsi
+      state: muzzle_green_laser
+    travelFlash:
+      sprite: _Misfits/Objects/Weapons/Guns/Projectiles/green_laser.rsi
+      state: beam_green
+    impactFlash:
+      sprite: _Misfits/Objects/Weapons/Guns/Projectiles/green_laser.rsi
+      state: impact_green_laser
+
+- type: entity
+  id: N14MFLaserViolet
+  name: violet microfusion beam
+  parent: LaserHitscanBase
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Heat: 25
+        Shock: 5
+  - type: HitscanBasicVisuals
+    muzzleFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: muzzle_u_laser
+    travelFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: u_laser
+    impactFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: impact_u_laser

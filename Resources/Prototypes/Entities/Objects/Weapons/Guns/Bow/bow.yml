@@ -5,6 +5,7 @@
   description: The original rooty tooty point and shooty.
   abstract: true
   components:
+  - type: QuiverFedBow
   - type: Sprite
     sprite: Objects/Weapons/Guns/Bow/bow.rsi
   - type: Item

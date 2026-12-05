@@ -64,6 +64,9 @@ public sealed partial class GameMapPrototype : IPrototype
             ID = ID,
             MapName = MapName,
             MapPath = mapPath,
+            MapsAbove = MapsAbove,
+            MapsBelow = MapsBelow,
+            ZLevelsComponentOverrides = ZLevelsComponentOverrides,
             JobWeights = JobWeights,
             _stations = _stations
         };

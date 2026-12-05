@@ -176,6 +176,8 @@
     - state: syndie-soaplet
   - type: Slippery
   - type: StepTrigger
+    triggerGroups:
+      types: [SlipEntity]
     intersectRatio: 0.04
   - type: TriggerOnStepTrigger
   - type: Item

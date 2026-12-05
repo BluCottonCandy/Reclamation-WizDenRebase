@@ -1,0 +1,38 @@
+# #Misfits Add: Localized Fallout ambience hooks and supporting sound collections for N14.
+
+- type: soundCollection
+  id: N14TerminalKeyboard
+  files:
+    - /Audio/_Misfits/N14/Machines/terminalkeytap01.ogg
+    - /Audio/_Misfits/N14/Machines/terminalmenuenter.ogg
+    - /Audio/_Misfits/N14/Machines/terminalmenucancel.ogg
+
+- type: soundCollection
+  id: N14AmbienceWastelandLocalized
+  files:
+    - /Audio/_Misfits/N14/Ambience/wasteland.ogg
+    - /Audio/_Misfits/N14/Ambience/bird_1.ogg
+    - /Audio/_Misfits/N14/Ambience/bird_2.ogg
+    - /Audio/_Misfits/N14/Ambience/bird_3.ogg
+    - /Audio/_Misfits/N14/Ambience/bird_4.ogg
+    - /Audio/_Misfits/N14/Ambience/bird_5.ogg
+    - /Audio/_Misfits/N14/Ambience/bird_6.ogg
+    - /Audio/_Misfits/N14/Ambience/bird_7.ogg
+    - /Audio/_Misfits/N14/Ambience/bird_8.ogg
+
+- type: soundCollection
+  id: N14AmbienceShackLocalized
+  files:
+    - /Audio/_Misfits/N14/Ambience/shack.ogg
+    - /Audio/_Misfits/N14/Ambience/building.ogg
+
+- type: soundCollection
+  id: N14AmbienceCaveLocalized
+  files:
+    - /Audio/_Misfits/N14/Ambience/cave.ogg
+
+- type: soundCollection
+  id: N14AmbienceVaultLocalized
+  files:
+    - /Audio/_Misfits/N14/Ambience/enclave_vault.ogg
+    - /Audio/_Misfits/N14/Ambience/vaulttec_vault.ogg

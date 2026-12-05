@@ -1,0 +1,68 @@
+# #Misfits Add - Co-pilot turret actions.
+- type: entity
+  id: ActionVertibirdEnterTurret
+  name: action-name-vertibird-enter-turret
+  description: action-description-vertibird-enter-turret
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    useDelay: 2
+  - type: Sprite
+    sprite: _MultiZ/Actions/misc.rsi
+    state: z_down
+  - type: InstantAction
+    event: !type:VertibirdEnterTurretActionEvent {}
+
+- type: entity
+  id: ActionVertibirdExitTurret
+  name: action-name-vertibird-exit-turret
+  description: action-description-vertibird-exit-turret
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    useDelay: 1
+  - type: Sprite
+    sprite: _MultiZ/Actions/misc.rsi
+    state: z_up
+  - type: InstantAction
+    event: !type:VertibirdExitTurretActionEvent {}
+
+- type: entity
+  id: ActionVertibirdFireTurret
+  name: action-name-vertibird-fire-turret
+  description: action-description-vertibird-fire-turret
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    useDelay: 4
+  - type: Sprite
+    sprite: Interface/Actions/flight.rsi
+    state: flight_on
+  - type: TargetAction
+    checkCanAccess: false
+    range: 32
+  - type: WorldTargetAction
+    event: !type:VertibirdFireTurretActionEvent {}
+
+# #Misfits Add - Power armour combat drop.
+- type: entity
+  id: ActionVertibirdCombatDrop
+  name: action-name-vertibird-combat-drop
+  description: action-description-vertibird-combat-drop
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    useDelay: 5
+  - type: Sprite
+    sprite: _MultiZ/Actions/misc.rsi
+    state: z_down
+  - type: InstantAction
+    event: !type:VertibirdCombatDropActionEvent {}

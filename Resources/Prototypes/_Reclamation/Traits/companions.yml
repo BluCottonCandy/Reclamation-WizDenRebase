@@ -1,0 +1,528 @@
+- type: inventoryTemplate
+  id: cat_pet
+  slots:
+  - name: id
+    slotTexture: id
+    fullTextureName: template_small
+    slotFlags: IDCARD
+    slotGroup: SecondHotbar
+    stripTime: 6
+    uiWindowPos: 2,1
+    strippingWindowPos: 2,4
+    displayName: ID
+- type: entity
+  parent: ClothingNeckBase
+  id: N14BellCollar
+  name: bell collar
+  description: A tagged collar for a companion animal.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/Misc/bellcollar.rsi
+  - type: Clothing
+    sprite: Clothing/Neck/Misc/bellcollar.rsi
+    slots:
+    - idcard
+  - type: Item
+    size: Small
+    heldPrefix: default
+  - type: Access
+  - type: PetCollar
+  - type: IdCard
+    nameLocId: n14-id-bell-collar-name
+    fullNameLocId: n14-id-bell-collar-full-name
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+- type: htnCompound
+  id: HoldPositionCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:RandomOperator
+        targetKey: IdleTime
+        minKey: MinimumIdleTime
+        maxKey: MaximumIdleTime
+    - !type:HTNPrimitiveTask
+      preconditions:
+      - !type:KeyExistsPrecondition
+        key: IdleTime
+      operator: !type:WaitOperator
+        key: IdleTime
+- type: entity
+  id: MisfitsPetSpawnerBase
+  name: pet spawner
+  abstract: true
+  components:
+  - type: Transform
+  - type: Sprite
+    drawdepth: Overdoors
+    sprite: Markers/cross.rsi
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCat
+  name: companion cat spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCat
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatBlack
+  name: black cat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-black-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatBlack
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatBrownTabby
+  name: brown tabby cat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-browntabby-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatBrownTabby
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatCalico
+  name: calico cat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-calico-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatCalico
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatGingerTabby
+  name: ginger tabby cat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-gingertabby-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatGingerTabby
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatGrayTabby
+  name: gray tabby cat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-graytabby-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatGrayTabby
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatMela
+  name: mela cat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-mela-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatMela
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatOcicat
+  name: ocicat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-ocicat-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatOcicat
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatSiamese
+  name: siamese cat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-siamese-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatSiamese
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatSphinx
+  name: sphinx cat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-sphinx-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatSphinx
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatTortoiseshell
+  name: tortoiseshell cat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-tortie-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatTortoiseshell
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerCatWhite
+  name: white cat companion spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-white-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetCatWhite
+- type: entity
+  name: cat
+  id: N14MobPetCat
+  parent: MobCat
+  description: A basic wasteland cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: GhostTakeoverAvailable
+  - type: Emoting
+  - type: MobThresholds
+    allowRevives: true
+  - type: Inventory
+    speciesId: cat
+    templateId: cat_pet
+  - type: Puller
+    needsHands: false
+  - type: Hands
+    startingHands:
+      hand_right:
+        location: Right
+  - type: ComplexInteraction
+  - type: MisfitsPetNoPickup
+  - type: PetCollarHolder
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FelinidEmotes
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    damage:
+      types:
+        Blunt: -0.16
+        Slash: -0.17
+        Piercing: -0.17
+        Heat: -0.12
+        Shock: -0.12
+        Cold: -0.13
+        Caustic: -0.13
+        Poison: -0.25
+        Radiation: -0.25
+        Asphyxiation: -1.5
+        Bloodloss: -1.5
+  - type: ReclamationCompanion
+- type: entity
+  name: black cat
+  id: N14MobPetCatBlack
+  parent: N14MobPetCat
+  description: A black cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-black-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: black
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: black
+      Critical:
+        Base: black_dead
+      Dead:
+        Base: black_dead
+- type: entity
+  name: brown tabby cat
+  id: N14MobPetCatBrownTabby
+  parent: N14MobPetCat
+  description: A brown tabby cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-browntabby-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: browntabby
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: browntabby
+      Critical:
+        Base: browntabby_dead
+      Dead:
+        Base: browntabby_dead
+- type: entity
+  name: calico cat
+  id: N14MobPetCatCalico
+  parent: N14MobPetCat
+  description: A calico cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-calico-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: calico
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: calico
+      Critical:
+        Base: calico_dead
+      Dead:
+        Base: calico_dead
+- type: entity
+  name: ginger tabby cat
+  id: N14MobPetCatGingerTabby
+  parent: N14MobPetCat
+  description: A ginger tabby cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-gingertabby-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: gingertabby
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: gingertabby
+      Critical:
+        Base: gingertabby_dead
+      Dead:
+        Base: gingertabby_dead
+- type: entity
+  name: gray tabby cat
+  id: N14MobPetCatGrayTabby
+  parent: N14MobPetCat
+  description: A gray tabby cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-graytabby-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: graytabby
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: graytabby
+      Critical:
+        Base: graytabby_dead
+      Dead:
+        Base: graytabby_dead
+- type: entity
+  name: mela cat
+  id: N14MobPetCatMela
+  parent: N14MobPetCat
+  description: A melanistic cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-mela-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: mela
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: mela
+      Critical:
+        Base: mela_dead
+      Dead:
+        Base: mela_dead
+- type: entity
+  name: ocicat
+  id: N14MobPetCatOcicat
+  parent: N14MobPetCat
+  description: An ocicat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-ocicat-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: ocicat
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: ocicat
+      Critical:
+        Base: ocicat_dead
+      Dead:
+        Base: ocicat_dead
+- type: entity
+  name: siamese cat
+  id: N14MobPetCatSiamese
+  parent: N14MobPetCat
+  description: A siamese cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-siamese-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: siamese
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: siamese
+      Critical:
+        Base: siamese_dead
+      Dead:
+        Base: siamese_dead
+- type: entity
+  name: sphinx cat
+  id: N14MobPetCatSphinx
+  parent: N14MobPetCat
+  description: A sphinx cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-sphinx-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: sphinx
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: sphinx
+      Critical:
+        Base: sphinx_dead
+      Dead:
+        Base: sphinx_dead
+- type: entity
+  name: tortoiseshell cat
+  id: N14MobPetCatTortoiseshell
+  parent: N14MobPetCat
+  description: A tortoiseshell cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-tortie-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: tortie
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: tortie
+      Critical:
+        Base: tortie_dead
+      Dead:
+        Base: tortie_dead
+- type: entity
+  name: white cat
+  id: N14MobPetCatWhite
+  parent: N14MobPetCat
+  description: A white cat, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-cat-white-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: Sprite
+    sprite: _Misfits/Mobs/Pets/cat.rsi
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: white
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: white
+      Critical:
+        Base: white_dead
+      Dead:
+        Base: white_dead

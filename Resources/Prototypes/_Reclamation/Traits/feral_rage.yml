@@ -1,0 +1,191 @@
+- type: damageModifierSet
+  id: GhoulNPC
+  coefficients:
+    Blunt: 1
+    Slash: 1
+    Piercing: 1
+    Cold: 1
+    Poison: 0.25
+    Cellular: 0.2
+    Radiation: 0
+    Asphyxiation: 0.1
+    Bloodloss: 0
+
+- type: damageContainer
+  id: MisfitsNPCBiological
+  supportedGroups:
+  - Brute
+  - Burn
+  - Toxin
+  - Airloss
+  - Genetic
+
+- type: entity
+  id: StatusEffectClumsyFeralGhoul
+  parent: [StatusEffectClumsyAll, MobStatusEffectBase]
+  components:
+  - type: ClumsyCatchStatusEffect
+    clumsySound:
+      collection: BodyFall
+  - type: ClumsyDefibStatusEffect
+    clumsySound:
+      collection: BodyFall
+  - type: ClumsyGunStatusEffect
+    clumsySound:
+      collection: BodyFall
+  - type: ClumsyInjectorStatusEffect
+    clumsySound:
+      collection: BodyFall
+  - type: ClumsyVaultStatusEffect
+    clumsySound:
+      collection: BodyFall
+
+- type: entity
+  name: feral ghoul
+  abstract: true
+  id: N14MobBaseHostileFeral
+  parent: SimpleSpaceMobBase
+  description: A mean looking ghoul.
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Feral
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+      Critical:
+        Base: alive
+      Dead:
+        Base: dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.75
+    baseSprintSpeed: 5.5
+  - type: Puller
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      60: 0.8
+      80: 0.6
+  - type: LanguageKnowledge
+    speaks:
+    - English
+    understands:
+    - English
+  - type: Appearance
+  - type: StatusEffectContainer
+  - type: PermanentStatusEffects
+    statusEffects:
+    - StatusEffectClumsyFeralGhoul
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 100
+    damage:
+      types:
+        Radiation: -5
+  - type: Injurable
+    damageContainer: MisfitsNPCBiological
+  - type: Damageable
+    damageModifierSet: GhoulNPC
+  - type: Hands
+    startingHands:
+      hand_right:
+        location: Right
+      hand_left:
+        location: Left
+  - type: LanguageSpeaker
+  - type: ProximityNPC
+  - type: NPCRetaliation
+    attackMemoryLength: 30
+  - type: HTN
+    rootTask:
+      task: N14MeleeCombatCompound
+    blackboard:
+      NavClimb: !type:Bool true
+      NavSmash: !type:Bool true
+      MeleeRange: !type:Single 1.5
+  - type: MovementAlwaysTouching
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+
+- type: entity
+  name: Feral Ghoul
+  id: N14MobGhoulFeral
+  parent: N14MobBaseHostileFeral
+  description: Humans who have lost all capacity for thought, driven only by instinct with an increased level of aggression
+    and appetite. They cannot be saved.
+  components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead
+  - type: MeleeWeapon
+    hidden: true
+    soundHit:
+      collection: N14GhoulAttack
+    angle: 0
+    animation: WeaponArcFist
+    damage:
+      types:
+        Slash: 7
+    range: 1
+    attackRate: 2
+  - type: IdleSound
+  - type: SpamEmitSound
+    minInterval: 10
+    maxInterval: 60
+    sound:
+      collection: N14GhoulIdle
+      params:
+        volume: -15
+        maxDistance: 5
+  - type: AggroSound
+    sound:
+      collection: N14GhoulAggro
+      params:
+        volume: -12
+        maxDistance: 10
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: alive
+      sprite: _Nuclear14/Mobs/Ghouls/ghoul-feral.rsi
+
+- type: polymorph
+  id: GhoulFeralPolymorph
+  configuration:
+    entity: N14MobGhoulFeral
+    forced: true
+    inventory: None
+    transferName: true
+    transferDamage: true
+    allowRepeatedMorphs: false
+    revertOnCrit: false
+    revertOnDeath: false
+    revertOnDelete: true
+
+- type: trait
+  id: MisfitsFeralRage
+  name: trait-name-MisfitsFeralRage
+  description: trait-description-MisfitsFeralRage
+  category: Physical
+  cost: -4
+  reclamation:
+    requirements:
+    - kind: Species
+      values:
+      - Ghoul
+      - GhoulGlowing
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: FeralGhoulifyOverTime

@@ -1,47 +1,29 @@
 using Content.Shared.Medical.Cryogenics;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Medical.HealthAnalyzer;
 
 /// <summary>
 /// After scanning, retrieves the target Uid to use with its related UI.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true), AutoGenerateComponentPause]
+[RegisterComponent, NetworkedComponent]
 [Access(typeof(HealthAnalyzerSystem), typeof(SharedCryoPodSystem))]
 public sealed partial class HealthAnalyzerComponent : Component
 {
-    /// <summary>
-    /// When should the next update be sent for the patient.
-    /// </summary>
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
-    [AutoPausedField, AutoNetworkedField]
-    public TimeSpan NextUpdate = TimeSpan.Zero;
-
-    /// <summary>
-    /// The delay between patient health updates.
-    /// </summary>
+    /// <summary>Whether the monitor must draw power from a cell while open.</summary>
     [DataField]
-    public TimeSpan UpdateInterval = TimeSpan.FromSeconds(1);
+    public bool RequiresPower;
 
-    /// <summary>
-    /// If the last state of the health analyzer was active (e.g. they are in range of the patient).
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public bool IsAnalyzerActive;
+    /// <summary>Standalone analyzers can be used in-hand to inspect their holder.</summary>
+    [DataField]
+    public bool SelfScanOnUse;
 
     /// <summary>
     /// How long it takes to scan someone.
     /// </summary>
     [DataField]
     public TimeSpan ScanDelay = TimeSpan.FromSeconds(0.8);
-
-    /// <summary>
-    /// Which entity has been scanned, for continuous updates.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public EntityUid? ScannedEntity;
 
     /// <summary>
     /// The maximum range in tiles at which the analyzer can receive continuous updates, a value of null will be infinite range.

@@ -60,6 +60,8 @@
   - type: Damageable
     damageModifierSet: Glass
   - type: StepTrigger
+    triggerGroups:
+      types: [Shard]
     intersectRatio: 0.2
   - type: PreventableStepTrigger
   - type: Slippery

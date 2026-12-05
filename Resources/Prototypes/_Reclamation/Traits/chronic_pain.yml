@@ -1,0 +1,44 @@
+- type: localizedDataset
+  id: PainEffects
+  values:
+    prefix: chronic-pain-
+    count: 10
+- type: reagent
+  id: ReclamationSoothingPowder
+  name: reagent-name-reclamation-soothing-powder
+  desc: reagent-desc-reclamation-soothing-powder
+  group: Medicine
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: bitter
+  color: '#A2AF79'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.05
+      effects:
+      - !type:SuppressChronicPainReagent
+        suppressionTime: 3
+      - !type:Vomit
+        conditions:
+        - !type:ReagentCondition
+          reagent: ReclamationSoothingPowder
+          min: 20
+- type: entity
+  parent: Pill
+  id: ReclamationSoothingPowder
+  name: herbal pain reliever
+  description: A bitter herbal pain reliever made from xander root, broc flower and wild agave. Slowly metabolizes
+    to temporarily relieve chronic pain and the wavering vision caused by old injuries. Taking too much causes vomiting.
+  components:
+  - type: Sprite
+    layers:
+    - state: healingpowder
+      color: '#A2AF79'
+    sprite: _Nuclear14/Objects/Specific/Medical/drugs.rsi
+  - type: Solution
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: ReclamationSoothingPowder
+        Quantity: 10
+  - type: Item
+    size: Small

@@ -1,3 +1,5 @@
+using Content.Shared._ReclamationProject.Blindness;
+using Robust.Shared.Timing;
 using Content.Client.Movement.Systems;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -12,26 +14,27 @@ namespace Content.Client.Eye.Blinding
 {
     public sealed partial class BlindOverlay : Overlay
     {
-        private static readonly ProtoId<ShaderPrototype> GreyscaleShader = "GreyscaleFullscreen";
-        private static readonly ProtoId<ShaderPrototype> CircleShader = "CircleMask";
+        internal static readonly Color AwarenessTint = Color.FromHex("#FF3038");
 
-        [Dependency] private IPrototypeManager _prototypeManager = default!;
-        [Dependency] private IPlayerManager _playerManager = default!;
-        [Dependency] private IEntityManager _entityManager = default!;
-        [Dependency] private ILightManager _lightManager = default!;
+        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+        [Dependency] private readonly IPlayerManager _playerManager = default!;
+        [Dependency] private readonly IEntityManager _entityManager = default!;
+        [Dependency] private readonly IGameTiming _timing = default!;
 
         public override bool RequestScreenTexture => true;
         public override OverlaySpace Space => OverlaySpace.WorldSpace;
         private readonly ShaderInstance _greyscaleShader;
         private readonly ShaderInstance _circleMaskShader;
+        private readonly ShaderInstance _concentrationShader;
 
         private BlindableComponent _blindableComponent = default!;
 
         public BlindOverlay()
         {
             IoCManager.InjectDependencies(this);
-            _greyscaleShader = _prototypeManager.Index(GreyscaleShader).InstanceUnique();
-            _circleMaskShader = _prototypeManager.Index(CircleShader).InstanceUnique();
+            _greyscaleShader = _prototypeManager.Index<ShaderPrototype>("GreyscaleFullscreen").InstanceUnique();
+            _circleMaskShader = _prototypeManager.Index<ShaderPrototype>("CircleMask").InstanceUnique();
+            _concentrationShader = _prototypeManager.Index<ShaderPrototype>("ReclamationBlindConcentration").InstanceUnique();
         }
         protected override bool BeforeDraw(in OverlayDrawArgs args)
         {
@@ -53,14 +56,6 @@ namespace Content.Client.Eye.Blinding
 
             var blind = _blindableComponent.IsBlind;
 
-            if (!blind && _blindableComponent.LightSetup) // Turn FOV back on if we can see again
-            {
-                _lightManager.Enabled = true;
-                _blindableComponent.LightSetup = false;
-                _blindableComponent.GraceFrame = true;
-                return true;
-            }
-
             return blind;
         }
 
@@ -74,15 +69,6 @@ namespace Content.Client.Eye.Blinding
             if (playerEntity == null)
                 return;
 
-            if (!_blindableComponent.GraceFrame)
-            {
-                _blindableComponent.LightSetup = true; // Ok we touched the lights
-                _lightManager.Enabled = false;
-            } else
-            {
-                _blindableComponent.GraceFrame = false;
-            }
-
             if (_entityManager.TryGetComponent<EyeComponent>(playerEntity, out var content))
             {
                 _circleMaskShader?.SetParameter("Zoom", content.Zoom.X);
@@ -92,10 +78,32 @@ namespace Content.Client.Eye.Blinding
 
             var worldHandle = args.WorldHandle;
             var viewport = args.WorldBounds;
+            var hasFocus = _entityManager.TryGetComponent<BlindConcentrationComponent>(playerEntity, out var focus);
+            var tint = hasFocus ? AwarenessTint : Color.White;
             worldHandle.UseShader(_greyscaleShader);
-            worldHandle.DrawRect(viewport, Color.White);
-            worldHandle.UseShader(_circleMaskShader);
-            worldHandle.DrawRect(viewport, Color.White);
+            worldHandle.DrawRect(viewport, tint);
+            var mask = _circleMaskShader;
+            if (focus != null)
+            {
+                var progress = _entityManager.System<BlindAwarenessSystem>().GetVisualProgress(playerEntity.Value, focus, _timing.CurTime);
+                if (focus.Concentrating || progress > 0f ||
+                    _entityManager.System<BlindAwarenessSystem>().EyesClosed(playerEntity.Value))
+                {
+                    _concentrationShader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
+                    _concentrationShader.SetParameter("Focus", progress);
+                    _concentrationShader.SetParameter("MaximumRadiusMultiplier", focus.MaximumRadiusMultiplier);
+                    _concentrationShader.SetParameter("Radius", 30f);
+                    _concentrationShader.SetParameter("MaskPower", 0.2f);
+                    _concentrationShader.SetParameter("MaskMax", 8f);
+                    _concentrationShader.SetParameter("MaskMult", 0.75f);
+                    _concentrationShader.SetParameter("Pulse", (float) _timing.CurTime.TotalSeconds * 2f);
+                    _concentrationShader.SetParameter("Zoom", content?.Zoom.X ?? 1f);
+                    mask = _concentrationShader;
+                }
+            }
+            worldHandle.UseShader(mask);
+            worldHandle.DrawRect(viewport, tint);
+            worldHandle.UseShader(null);
         }
     }
 }

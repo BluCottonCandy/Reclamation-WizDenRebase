@@ -1,0 +1,86 @@
+- type: Tag
+  id: N14Workbench
+
+- type: entity
+  parent: BaseStructure
+  id: N14WorkbenchBase
+  description: A workbench with metal working tools for crafting.
+  name: workbench
+  abstract: true
+  components:
+  - type: Appearance
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,0,1.25,0.3"
+        density: 3000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/workbenches.rsi
+    state: workbench
+    # Misfit Remove: Fix the offset issue with construction benches
+    offset: 0.5, 0
+  - type: Lathe
+  - type: MaterialStorage
+  - type: ActivatableUI
+    key: enum.LatheUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.LatheUiKey.Key:
+        type: LatheBoundUserInterface
+  - type: Anchorable
+  - type: Rotatable
+  - type: Tag
+    tags:
+    - N14Workbench
+
+- type: entity
+  parent: N14WorkbenchBase
+  id: N14WorkbenchForge
+  description: A forge made from pieces of scrap. Looks hot.
+  name: forge
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/forgeworkbench.rsi
+    state: forge
+  - type: PointLight
+    offset: "-0.13, 0"
+    color: "#f05e1b"
+    radius: 3
+    energy: 3
+  - type: MaterialStorage
+    whitelist:
+      components: [Material]
+  - type: BlacksmithLathe
+  - type: Lathe
+    staticPacks:
+    - ReclamationForgeSmelting
+    - ReclamationBlacksmithWeapons
+
+- type: entity
+  id: ReclamationHeavySwingSlowdown
+  parent: StatusEffectSlowdown
+  categories: [HideSpawnMenu]
+
+- type: Tag
+  id: N14AmmoCell
+
+- type: Tag
+  id: N14Bandage
+
+- type: Tag
+  id: N14TribalMedicine
+
+- type: Tag
+  id: N14Welder
+
+- type: Tag
+  id: Phial
+
+- type: Tag
+  id: WeldingGoggles

@@ -70,6 +70,8 @@ namespace Content.Shared.Lathe
         [ViewVariables]
         public ProtoId<LatheRecipePrototype>? CurrentRecipe;
 
+        public float CurrentOperatorTimeMultiplier = 1f;
+
         #region MachineUpgrading
         /// <summary>
         /// A modifier that changes how long it takes to print a recipe
@@ -105,11 +107,13 @@ namespace Content.Shared.Lathe
     public sealed partial class LatheRecipeBatch
     {
         public ProtoId<LatheRecipePrototype> Recipe;
+        public float OperatorTimeMultiplier = 1f;
         public int ItemsPrinted;
         public int ItemsRequested;
 
-        public LatheRecipeBatch(ProtoId<LatheRecipePrototype> recipe, int itemsPrinted, int itemsRequested)
+        public LatheRecipeBatch(ProtoId<LatheRecipePrototype> recipe, int itemsPrinted, int itemsRequested, float operatorTimeMultiplier = 1f)
         {
+            OperatorTimeMultiplier = operatorTimeMultiplier;
             Recipe = recipe;
             ItemsPrinted = itemsPrinted;
             ItemsRequested = itemsRequested;

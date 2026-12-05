@@ -284,11 +284,14 @@ namespace Content.Client.Lobby.UI
 
             TabContainer.SetTabTitle(2, Loc.GetString("humanoid-profile-editor-antags-tab"));
 
+            PerkTreeContainer.AddChild(_perkTree);
             RefreshTraits();
 
             #region Markings
 
             TabContainer.SetTabTitle(4, Loc.GetString("humanoid-profile-editor-markings-tab"));
+            InitializeSpecial();
+            _perkTree.NodePressed += OnPerkPressed;
 
             _markingsModel.MarkingsChanged += (_, _) => OnMarkingChange();
             _markingsModel.MarkingsReset += OnMarkingChange;
@@ -392,6 +395,7 @@ namespace Content.Client.Lobby.UI
             RefreshLoadouts();
             RefreshSpecies();
             RefreshTraits();
+            RefreshSpecial();
             RefreshFlavorText();
             ReloadPreview();
 

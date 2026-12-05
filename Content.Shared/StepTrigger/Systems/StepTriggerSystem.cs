@@ -1,3 +1,4 @@
+using Content.Shared.Traits.Assorted.Components;
 using Content.Shared.Gravity;
 using Content.Shared.StepTrigger.Components;
 using Content.Shared.Whitelist;
@@ -108,7 +109,11 @@ public sealed partial class StepTriggerSystem : EntitySystem
         // this is hard to explain
         var intersect = Box2.Area(otherAabb.Intersect(ourAabb));
         var ratio = Math.Max(intersect / Box2.Area(otherAabb), intersect / Box2.Area(ourAabb));
-        if (otherPhysics.LinearVelocity.Length() < component.RequiredTriggeredSpeed
+        var requiredSpeed = component.RequiredTriggeredSpeed;
+        if (TryComp<TraitSpeedModifierComponent>(otherUid, out var modifier))
+            requiredSpeed *= modifier.RequiredTriggeredSpeedModifier;
+
+        if (otherPhysics.LinearVelocity.Length() < requiredSpeed
             || component.CurrentlySteppedOn.Contains(otherUid)
             || ratio < component.IntersectRatio
             || !CanTrigger(uid, otherUid, component))
@@ -134,6 +139,9 @@ public sealed partial class StepTriggerSystem : EntitySystem
     private bool CanTrigger(EntityUid uid, EntityUid otherUid, StepTriggerComponent component)
     {
         if (!component.Active || component.CurrentlySteppedOn.Contains(otherUid))
+            return false;
+
+        if (component.TriggerGroups is {} groups && TryComp<StepTriggerImmuneComponent>(otherUid, out var immunity) && groups.IsValid(immunity.Whitelist))
             return false;
 
         // Can't trigger if we don't ignore weightless entities

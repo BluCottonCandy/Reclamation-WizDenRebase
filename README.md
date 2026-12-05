@@ -60,7 +60,9 @@ Build the server using `dotnet build`.
 
 ## License
 
-All code for the content repository is licensed under the [MIT license](https://github.com/space-wizards/space-station-14/blob/master/LICENSE.TXT).  
+The SPECIAL system, Pip-Boy themes, character traits, faction definitions, and Fallout art and sounds come from Reclamation. Imported material retains its original licenses and attribution. Reclamation identifies the February 2024 Einstein Engines licensing change as the boundary between its inherited MIT code and subsequent AGPLv3 code, subject to individual file notices. See the [Reclamation source and license notices](https://github.com/BluCottonCandy/Reclamation-Project/blob/4158e81b3d149e85d182acb795597c47318e176c/LEGAL.md) and the [GNU AGPLv3](./LICENSE-AGPLv3.txt).
+
+Upstream WizDen content code is licensed under the [MIT license](https://github.com/space-wizards/space-station-14/blob/master/LICENSE.TXT).
 
 Most assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. Assets have their license and copyright specified in the metadata file. For example, see the [metadata for a crowbar](https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).  
 

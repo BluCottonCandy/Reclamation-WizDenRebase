@@ -53,6 +53,7 @@
   components:
   - type: Organ
     category: Torso
+  - type: LimbIntegrity
   - type: Sprite
     state: torso
   - type: VisualOrgan
@@ -81,6 +82,9 @@
   components:
   - type: Organ
     category: Head
+  - type: LimbIntegrity
+    severDamage: 200
+    normallySeverable: false
   - type: Sprite
     state: head
   - type: VisualOrgan
@@ -114,6 +118,7 @@
   components:
   - type: Organ
     category: ArmLeft
+  - type: LimbIntegrity
   - type: Sprite
     state: l_arm
   - type: VisualOrgan
@@ -136,6 +141,7 @@
   components:
   - type: Organ
     category: ArmRight
+  - type: LimbIntegrity
   - type: Sprite
     state: r_arm
   - type: VisualOrgan
@@ -157,6 +163,7 @@
   components:
   - type: Organ
     category: HandLeft
+  - type: LimbIntegrity
   - type: HandOrgan
     handID: left
     data:
@@ -182,6 +189,7 @@
   components:
   - type: Organ
     category: HandRight
+  - type: LimbIntegrity
   - type: HandOrgan
     handID: right
     data:
@@ -208,6 +216,7 @@
   components:
   - type: Organ
     category: LegLeft
+  - type: LimbIntegrity
   - type: Sprite
     state: l_leg
   - type: VisualOrgan
@@ -230,6 +239,7 @@
   components:
   - type: Organ
     category: LegRight
+  - type: LimbIntegrity
   - type: Sprite
     state: r_leg
   - type: VisualOrgan
@@ -251,6 +261,7 @@
   components:
   - type: Organ
     category: FootLeft
+  - type: LimbIntegrity
   - type: Sprite
     state: l_foot
   - type: VisualOrgan
@@ -272,6 +283,7 @@
   components:
   - type: Organ
     category: FootRight
+  - type: LimbIntegrity
   - type: Sprite
     state: r_foot
   - type: VisualOrgan

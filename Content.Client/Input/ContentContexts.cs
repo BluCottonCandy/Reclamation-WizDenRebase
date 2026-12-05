@@ -82,6 +82,7 @@ namespace Content.Client.Input
                 ContentKeyFunctions.Drop,
                 ContentKeyFunctions.UseItemInHand,
                 ContentKeyFunctions.AltUseItemInHand,
+                ContentKeyFunctions.OpenLanguageMenu,
                 ContentKeyFunctions.OpenCharacterMenu,
                 ContentKeyFunctions.ActivateItemInWorld,
                 ContentKeyFunctions.ThrowItemInHand,

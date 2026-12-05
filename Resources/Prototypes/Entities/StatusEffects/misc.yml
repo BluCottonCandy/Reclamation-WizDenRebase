@@ -125,6 +125,10 @@
   id: StatusEffectSeeingRainbow
   name: hallucinations
   components:
+  - type: StatusEffect
+    blacklist:
+      components:
+      - DrugHallucinationResistance
   - type: SeeingRainbowsStatusEffect
   - type: ExaminableStatusEffect
     messageId: status-effect-examine-seeing-rainbow

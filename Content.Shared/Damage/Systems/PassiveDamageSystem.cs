@@ -50,8 +50,11 @@ public sealed partial class PassiveDamageSystem : EntitySystem
                 continue;
 
             // Set the next time they can take damage
-            comp.NextDamage = curTime + TimeSpan.FromSeconds(1f);
+            comp.NextDamage = curTime + comp.Interval;
             Dirty(uid, comp);
+
+            if (comp.DamageCap > 0 && _damageable.GetTotalDamage((uid, damage)) >= comp.DamageCap)
+                continue;
 
             // Damage them
             foreach (var allowedState in comp.AllowedStates)

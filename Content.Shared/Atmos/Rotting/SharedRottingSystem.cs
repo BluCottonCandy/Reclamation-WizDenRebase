@@ -30,6 +30,15 @@ public abstract partial class SharedRottingSystem : EntitySystem
         SubscribeLocalEvent<RottingComponent, ExaminedEvent>(OnExamined);
     }
 
+    public void SetRotDelay(Entity<PerishableComponent?> ent, TimeSpan delay)
+    {
+        if (!Resolve(ent, ref ent.Comp, false) || ent.Comp.RotAfter == delay)
+            return;
+
+        ent.Comp.RotAfter = delay;
+        DirtyField(ent, ent.Comp, nameof(PerishableComponent.RotAfter));
+    }
+
     private void OnPerishableMapInit(Entity<PerishableComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.RotNextUpdate = _timing.CurTime + ent.Comp.PerishUpdateRate;

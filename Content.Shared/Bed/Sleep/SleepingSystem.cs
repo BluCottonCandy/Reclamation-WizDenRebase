@@ -150,7 +150,9 @@ public sealed partial class SleepingSystem : EntitySystem
         var ev = new SleepStateChangedEvent(true);
         RaiseLocalEvent(ent, ref ev);
         _blindableSystem.UpdateIsBlind(ent.Owner);
-        _actionsSystem.AddAction(ent, ref ent.Comp.WakeAction, WakeActionId, ent);
+        // A sleeping entity entering view already receives its wake action from the server.
+        if (!_gameTiming.ApplyingState)
+            _actionsSystem.AddAction(ent, ref ent.Comp.WakeAction, WakeActionId, ent);
     }
 
     private void OnComponentRemoved(Entity<SleepingComponent> ent, ref ComponentRemove args)

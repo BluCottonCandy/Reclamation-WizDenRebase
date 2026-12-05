@@ -1,3 +1,6 @@
+using System.Linq;
+using Content.Server.Players.PlayTimeTracking;
+using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -9,6 +12,7 @@ namespace Content.Server.Traits;
 
 public sealed partial class TraitSystem : EntitySystem
 {
+    [Dependency] private PlayTimeTrackingManager _time = default!;
     [Dependency] private SharedHandsSystem _sharedHandsSystem = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 
@@ -30,7 +34,17 @@ public sealed partial class TraitSystem : EntitySystem
             return;
         }
 
-        foreach (var traitId in args.Profile.TraitPreferences)
+        // Re-check against the assigned role and the server's playtime, including late joins.
+        var traits = args.Profile.TraitPreferences.Where(ProtoMan.HasIndex).ToHashSet();
+        var played = _time.TryGetTrackerTime(args.Player, PlayTimeTrackingShared.TrackerOverall, out var time)
+            ? time.Value : TimeSpan.Zero;
+        var ids = traits.Select(id => id.Id).ToHashSet();
+        traits.RemoveWhere(id => ProtoMan.Index(id).Reclamation is { } perk &&
+            !perk.Requirements.All(r => r.Matches(args.Profile, ids, args.JobId, played, ProtoMan)));
+        if (!ReclamationPerk.Valid(args.Profile, traits, ProtoMan, args.JobId, played))
+            traits.RemoveWhere(id => ProtoMan.Index(id).Reclamation != null);
+
+        foreach (var traitId in traits)
         {
             if (!ProtoMan.TryIndex<TraitPrototype>(traitId, out var traitPrototype))
             {

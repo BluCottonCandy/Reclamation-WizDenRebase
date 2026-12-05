@@ -1,7 +1,11 @@
+using Content.Server.Language;
+using Content.Shared._MultiZ.Core.Components;
+using Content.Shared.Language;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
 using Content.Shared.Chat;
+using Content.Shared._NC.Radio;
 using Content.Shared.Database;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
@@ -23,6 +27,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
     [Dependency] private IReplayRecordingManager _replay = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private LanguageSystem _languages = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private EntityQuery<TelecomExemptComponent> _exemptQuery = default!;
 
@@ -40,7 +45,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
     {
         if (args.Channel != null && component.Channels.Contains(args.Channel.ID))
         {
-            SendRadioMessage(uid, args.Message, args.Channel, uid);
+            SendRadioMessage(uid, args.Message, args.Channel, uid, language: args.Language);
             args.Channel = null; // prevent duplicate messages from other listeners.
         }
     }
@@ -48,12 +53,20 @@ public sealed partial class RadioSystem : SharedRadioSystem
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)
     {
         if (TryComp(uid, out ActorComponent? actor))
-            _netMan.ServerSendMessage(args.ChatMsg, actor.PlayerSession.Channel);
+            _netMan.ServerSendMessage(GetMessageFor(uid, args), actor.PlayerSession.Channel);
     }
 
+    public MsgChatMessage GetMessageFor(EntityUid listener, in RadioReceiveEvent ev) =>
+        ev.Language != null && ev.ObscuredChat != null && !_languages.CanUnderstand(listener, ev.Language.ID)
+            ? ev.ObscuredChat : ev.ChatMsg;
+
     /// <inheritdoc/>
-    public override void SendRadioMessage(EntityUid messageSource, string message, RadioChannelPrototype channel, EntityUid radioSource, bool escapeMarkup = true)
+    public override void SendRadioMessage(EntityUid messageSource, string message, RadioChannelPrototype channel, EntityUid radioSource, bool escapeMarkup = true, LanguagePrototype? language = null)
     {
+        language ??= _languages.GetLanguage(messageSource);
+        if (!language.SpeechOverride.AllowRadio)
+            return;
+
         // TODO if radios ever garble / modify messages, feedback-prevention needs to be handled better than this.
         if (!_messages.Add(message))
             return;
@@ -74,33 +87,48 @@ public sealed partial class RadioSystem : SharedRadioSystem
             ? FormattedMessage.EscapeText(message)
             : message;
 
-        var wrappedMessage = Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
+        var verb = Loc.GetString(_random.Pick(speech.SpeechVerbStrings));
+        var publicDial = channel.ID == TunableRadioComponent.PublicChannel;
+        var dial = publicDial ? CompOrNull<TunableRadioComponent>(radioSource) : null;
+        var frequency = dial?.Frequency ?? TunableRadioComponent.DefaultFrequency;
+        var channelName = dial == null ? channel.LocalizedName : $"{channel.LocalizedName} {frequency}";
+        string Wrap(string text) => Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
             ("color", channel.Color),
             ("fontType", speech.FontId),
             ("fontSize", speech.FontSize),
-            ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
-            ("channel", $"\\[{channel.LocalizedName}\\]"),
+            ("verb", verb),
+            ("channel", $"\\[{channelName}\\]"),
             ("name", name),
-            ("message", content));
+            ("message", text));
 
         // most radios are relayed to chat, so lets parse the chat message beforehand
         var chat = new ChatMessage(
             ChatChannel.Radio,
             message,
-            wrappedMessage,
+            Wrap(content),
             NetEntity.Invalid,
             null);
         var chatMsg = new MsgChatMessage { Message = chat };
-        var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg);
+        var obscured = _languages.ObfuscateSpeech(message, language);
+        var obscuredChat = new MsgChatMessage
+        {
+            Message = new ChatMessage(ChatChannel.Radio, obscured, Wrap(FormattedMessage.EscapeText(obscured)), NetEntity.Invalid, null)
+        };
+        var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg, language, obscuredChat);
 
         var sendAttemptEv = new RadioSendAttemptEvent(channel, radioSource);
         RaiseLocalEvent(ref sendAttemptEv);
         RaiseLocalEvent(radioSource, ref sendAttemptEv);
         var canSend = !sendAttemptEv.Cancelled;
 
-        var sourceMapId = Transform(radioSource).MapID;
-        var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
-        var sourceServerExempt = _exemptQuery.HasComp(radioSource);
+        var source = Transform(radioSource);
+        MZNetworkComponent? linkedLevels = null;
+        if (TryComp<MZMapComponent>(source.MapUid, out var level) && level.NetworkUid.IsValid() &&
+            !TerminatingOrDeleted(level.NetworkUid))
+            TryComp(level.NetworkUid, out linkedLevels);
+
+        var hasCoverage = channel.LongRange || _exemptQuery.HasComp(radioSource) ||
+            HasActiveServer(source.MapID, linkedLevels, channel.ID);
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
         while (canSend && radioQuery.MoveNext(out var receiver, out var radio, out var transform))
@@ -110,14 +138,13 @@ public sealed partial class RadioSystem : SharedRadioSystem
                 if (!radio.Channels.Contains(channel.ID) || (TryComp<IntercomComponent>(receiver, out var intercom) &&
                                                              !intercom.SupportedChannels.Contains(channel.ID)))
                     continue;
+                if (publicDial && frequency != (TryComp<TunableRadioComponent>(receiver, out var receiverDial)
+                        ? receiverDial.Frequency : TunableRadioComponent.DefaultFrequency))
+                    continue;
             }
 
-            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive)
-                continue;
-
-            // don't need telecom server for long range channels or handheld radios and intercoms
-            var needServer = !channel.LongRange && !sourceServerExempt;
-            if (needServer && !hasActiveServer)
+            if (!hasCoverage || (!channel.LongRange && !radio.GlobalReceive &&
+                !InRadioArea(source.MapID, linkedLevels, transform)))
                 continue;
 
             // check if message can be sent to specific receiver
@@ -140,15 +167,16 @@ public sealed partial class RadioSystem : SharedRadioSystem
         _messages.Remove(message);
     }
 
+    private static bool InRadioArea(MapId mapId, MZNetworkComponent? linkedLevels, TransformComponent other) =>
+        other.MapID == mapId || (other.MapUid is {} map && linkedLevels?.ZLevelByEntity.ContainsKey(map) == true);
+
     /// <inheritdoc cref="TelecomServerComponent"/>
-    private bool HasActiveServer(MapId mapId, string channelId)
+    private bool HasActiveServer(MapId mapId, MZNetworkComponent? linkedLevels, string channelId)
     {
         var servers = EntityQuery<TelecomServerComponent, EncryptionKeyHolderComponent, ApcPowerReceiverComponent, TransformComponent>();
         foreach (var (_, keys, power, transform) in servers)
         {
-            if (transform.MapID == mapId &&
-                power.Powered &&
-                keys.Channels.Contains(channelId))
+            if (power.Powered && keys.Channels.Contains(channelId) && InRadioArea(mapId, linkedLevels, transform))
             {
                 return true;
             }

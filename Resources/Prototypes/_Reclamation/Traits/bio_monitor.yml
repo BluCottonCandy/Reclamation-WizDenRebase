@@ -1,0 +1,81 @@
+- type: entity
+  id: ActionReclamationBioMonitor
+  name: Bio-monitor
+  description: Open your Pip-Boy health screen. Needs a Pip-Boy worn or in hand, a med scanner in hand, INT 10,
+    the Field Medic perk, or a synth body.
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Action
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/pipboy.rsi
+    layers:
+    - state: pda
+  - type: InstantAction
+    event: !type:OpenBioMonitorActionEvent {}
+- type: entity
+  parent: BaseItem
+  id: ReclamationBulletFragmentBase
+  abstract: true
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Materials/Shards/shrapnel.rsi
+    state: shrapnelsmall
+  - type: BulletFragment
+    removalTime: 3
+    damage:
+      types:
+        Piercing: 0.05
+- type: entity
+  parent: ReclamationBulletFragmentBase
+  id: ReclamationBulletFragmentPistol
+  name: bullet fragment
+  description: A flattened pistol slug. It used to be inside somebody.
+  components:
+  - type: Sprite
+    state: shrapnelmedium
+- type: entity
+  parent: ReclamationBulletFragmentBase
+  id: ReclamationBulletFragmentPellet
+  name: buckshot pellet
+  description: A small lead ball from a shotgun shell.
+  components:
+  - type: Sprite
+    state: shrapnelsmall
+  - type: BulletFragment
+    removalTime: 2
+    damage:
+      types:
+        Piercing: 0.03
+- type: entity
+  parent: ReclamationBulletFragmentBase
+  id: ReclamationBulletFragmentRifle
+  name: rifle round
+  description: A rifle bullet that went in deep. Getting it out needs a hemostat.
+  components:
+  - type: Sprite
+    state: shrapnellarge
+  - type: BulletFragment
+    deep: true
+    removalTime: 4
+    damage:
+      types:
+        Piercing: 0.08
+- type: entity
+  parent: ReclamationBulletFragmentBase
+  id: ReclamationShrapnelFragment
+  name: shrapnel
+  description: A jagged bit of metal from an explosion.
+  components:
+  - type: Sprite
+    state: shrapnelmedium
+  - type: BulletFragment
+    removalTime: 3
+    damage:
+      types:
+        Piercing: 0.05
+        Slash: 0.02
+- type: Tag
+  id: MisfitsPipBoy

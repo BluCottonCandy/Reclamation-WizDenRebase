@@ -1,0 +1,43 @@
+- type: entity
+  parent: BaseItem
+  id: ReclamationMedicalSplint
+  name: medical splint
+  description: Restores one disabled leg to 10% health or mends one fracture.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: brutepack
+  - type: Item
+    size: Small
+  - type: TraumaSplint
+  - type: Construction
+    graph: ReclamationMedicalSplint
+    node: splint
+
+- type: construction
+  id: ReclamationMedicalSplint
+  graph: ReclamationMedicalSplint
+  startNode: start
+  targetNode: splint
+  category: construction-category-medical
+  hide: false
+  objectType: Item
+  icon:
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: brutepack
+
+- type: constructionGraph
+  id: ReclamationMedicalSplint
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: splint
+      steps:
+      - material: WoodPlank
+        amount: 2
+      - material: Cloth
+        amount: 2
+        doAfter: 5
+  - node: splint
+    entity: ReclamationMedicalSplint

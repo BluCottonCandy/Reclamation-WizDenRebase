@@ -267,6 +267,10 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         }
 
         id = new DoAfterId(args.User, comp.NextId++);
+        var actionSpeed = EntityManager.System<Content.Shared._Misfits.Talents.CombatTalentSystem>().ActionSpeed(args.User);
+        if (actionSpeed != 1f)
+            args = args.WithActionSpeed(actionSpeed);
+
         var doAfter = new DoAfter(id.Value.Index, args, GameTiming.CurTime);
 
         // Networking yay

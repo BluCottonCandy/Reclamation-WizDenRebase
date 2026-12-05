@@ -14,6 +14,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Mind;
 using Content.Shared.PDA;
 using Content.Shared.Preferences;
+using Content.Shared._Misfits.Special;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
 using Content.Shared.Station.Components;
@@ -364,6 +365,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
         {
             _visualBody.ApplyProfileTo(entity.Value, profile);
             _humanoidProfile.ApplyProfileTo(entity.Value, profile);
+            EntityManager.System<SharedSpecialSystem>().TryApplyProfileBaseValues(entity.Value, profile);
             _metadata.SetEntityName(entity.Value, profile.Name);
 
             if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))

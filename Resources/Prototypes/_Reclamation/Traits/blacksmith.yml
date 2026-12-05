@@ -1,0 +1,11 @@
+- type: trait
+  id: ReclamationBlacksmith
+  name: trait-name-ReclamationBlacksmith
+  description: trait-description-ReclamationBlacksmith
+  category: Mental
+  cost: 15
+  reclamation: {}
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: Blacksmith

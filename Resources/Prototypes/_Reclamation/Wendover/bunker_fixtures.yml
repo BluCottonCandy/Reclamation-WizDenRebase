@@ -1,0 +1,788 @@
+- type: entity
+  parent: ClosetBase2
+  id: ClosetCabinetWood
+  name: cabinet
+  description: An old pre-war wooden cabinet.
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/Closets/cabinet.rsi
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Tag
+    tags:
+    - Wooden
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  parent: N14Bed
+  id: N14BedWood
+  name: wooden bed
+  description: A bed with a wooden frame.
+  components:
+  - type: Sprite
+    state: bed_wood
+
+- type: entity
+  parent: N14Bed
+  id: N14BedWoodBunk
+  name: wooden bunk bed
+  description: A bunk bed with a wooden frame.
+  components:
+  - type: Sprite
+    state: bed_wood_bunk
+    drawdepth: OverMobs
+  - type: Strap
+    position: Down
+    rotation: -270
+    buckleOffset: 0,0.3
+
+- type: entity
+  parent: N14ChairMetalGreen
+  id: N14ChairMetalBlue
+  suffix: blue
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: metal_chair_blue
+
+- type: entity
+  parent: N14ChairMetalGreen
+  id: N14ChairMetalBlueBroken
+  suffix: blue, broken
+  components:
+  - type: Sprite
+    state: metal_chair_blue_broken
+
+- type: entity
+  parent: N14ClosetBase
+  id: N14ClosetCabinetWood
+  name: cabinet
+  description: An old pre-war wooden cabinet.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/cabinet.rsi
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 0
+            max: 1
+          N14ScrapBrass1:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Tag
+    tags:
+    - Wooden
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  parent: N14DecorFloorBookPile1
+  id: N14DecorFloorBookPile3
+  components:
+  - type: Sprite
+    state: bookpile_3
+
+- type: entity
+  parent: N14DecorFloorBookPile1
+  id: N14DecorFloorBookPile4
+  components:
+  - type: Sprite
+    state: bookpile_4
+
+- type: entity
+  parent: N14DecorFloorBookPile1
+  id: N14DecorFloorBookPile5
+  components:
+  - type: Sprite
+    state: bookpile_5
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorBookstack1
+  name: book stack
+  description: So much knowledge, lost to time.
+  components:
+  - type: Sprite
+    state: bookstack_1
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorTrashbags1
+  name: trash bags
+  description: A good place to put your hopes and dreams if you had any left, and the future home of your corpse.
+  components:
+  - type: Sprite
+    state: trashbags_1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.2
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  parent: N14DecorFloorTrashbags1
+  id: N14DecorFloorTrashbags3
+  components:
+  - type: Sprite
+    state: trashbags_3
+
+- type: entity
+  parent: N14DecorStreetTrashbin
+  id: N14DecorStreetTrashbinDamaged
+  suffix: damaged, random
+  components:
+  - type: Sprite
+    layers:
+    - state: trashbin-1
+      map:
+      - body
+  - type: RandomSprite
+    available:
+    - body:
+        trashbin-1: ''
+        trashbin-2: ''
+        trashbin-3: ''
+
+- type: entity
+  parent: N14DoorBunker
+  id: N14DoorBunkerLockedBoSMidwest
+  suffix: BoSMidwest, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board:
+      - DoorElectronicsBOSMidwestGeneral
+  - type: Wires
+    layoutId: HighSec
+
+- type: entity
+  parent: HospitalCurtains
+  id: N14JunkCurtain
+  name: curtains
+  suffix: closed
+  description: No privacy guaranteed.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/Curtains/junkcurtain.rsi
+    layers:
+    - state: closed
+      map:
+      - enum.DoorVisualLayers.Base
+
+- type: entity
+  parent: N14RugMatRubberSingle
+  id: N14RugMatRubber1
+  components:
+  - type: Sprite
+    state: rubber_1
+
+- type: entity
+  parent: N14RugMatRubberSingle
+  id: N14RugMatRubber2
+  components:
+  - type: Sprite
+    state: rubber_2
+
+- type: entity
+  parent: N14RugMatRubberSingle
+  id: N14RugMatRubber3
+  components:
+  - type: Sprite
+    state: rubber_3
+
+- type: entity
+  parent: N14RugBlue
+  id: N14RugMatRubberLarge
+  name: rubber mat
+  description: A large rubber mat.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    state: rug_rubber
+
+- type: entity
+  parent: N14RugMat
+  id: N14RugMatRubberSingle
+  name: rubber mat
+  description: A rubber protective floor mat.
+  components:
+  - type: Sprite
+    state: rubber_single
+
+- type: entity
+  parent: N14TableWoodSquare
+  id: N14TableWoodCabledrum
+  name: cable drum
+  description: A wooden cable drum, has some cracks in it.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
+    state: cable_reel
+
+- type: entity
+  parent: N14TableWoodSquare
+  id: N14TableWoodLow
+  name: low wooden table
+  description: A low wooden square table.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
+    state: table_wood_low
+
+- type: entity
+  parent:
+  - N14WallBunkerSlantedIndestructible
+  - N14BaseWallSlantedMetalStrong
+  id: N14WallBunkerSlanted
+  name: bunker wall
+  suffix: slanted
+
+- type: entity
+  parent: BaseWallIndestructible
+  id: N14WallBunkerSlantedIndestructible
+  name: bunker wall
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/bunker.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/bunker.rsi
+  - type: IconSmooth
+    key: walls
+    base: slantedbunker
+
+- type: entity
+  parent:
+  - N14WallRoughScrapSlantedIndestructible
+  - N14BaseWallSlantedMetalWeak
+  id: N14WallRoughScrapSlanted
+  name: rough scrap wall
+  suffix: slanted
+  components: []
+
+- type: entity
+  parent: ClosetBase
+  id: ClosetBase2
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/Closets/closet.rsi
+    layers:
+    - state: closet
+      map:
+      - enum.StorageVisualLayers.Base
+    - state: closet_door
+      map:
+      - enum.StorageVisualLayers.Door
+  - type: EntityStorageVisuals
+    stateBaseClosed: closet
+    stateDoorOpen: closet_open
+    stateDoorClosed: closet_door
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Anchorable
+    delay: 3600
+
+- type: entity
+  parent: Bed
+  id: N14Bed
+  name: Bed
+  description: A clean mattress for sleeping on.
+  components:
+  - type: Sprite
+    noRot: false
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    state: bed
+  - type: Transform
+    anchored: false
+    noRot: false
+
+- type: entity
+  parent: Chair
+  id: N14ChairMetalGreen
+  description: A metal chair for sitting on.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: metal_chair
+
+- type: entity
+  parent: ClosetBase
+  id: N14ClosetBase
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/closet.rsi
+    layers:
+    - state: closet
+      map:
+      - enum.StorageVisualLayers.Base
+    - state: closet_door
+      map:
+      - enum.StorageVisualLayers.Door
+  - type: Physics
+    bodyType: Static
+  - type: EntityStorageVisuals
+    stateBaseClosed: closet
+    stateDoorOpen: closet_open
+    stateDoorClosed: closet_door
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+    delay: 3600
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorBookPile1
+  name: book pile
+  description: Once valuable, they now fall apart at the touch.
+  components:
+  - type: Sprite
+    state: bookpile_1
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorWorldBase
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    snapCardinals: false
+
+- type: entity
+  parent: N14DecorStreetMailbox
+  id: N14DecorStreetTrashbin
+  name: trash bin
+  description: You get the feeling it hasn't been changed in awhile.
+  components:
+  - type: Sprite
+    state: trashbin
+
+- type: entity
+  parent: N14Airlock
+  id: N14DoorBunker
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/bunkerdoor.rsi
+
+- type: entity
+  parent: DoorElectronics
+  id: DoorElectronicsBOSMidwestGeneral
+  suffix: BOSM General, Locked
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: AccessReader
+    access:
+    - - BOS
+
+- type: entity
+  parent: N14CarpetSingleBase
+  id: N14RugBlue
+  name: rug
+  description: A modern looking blue rug.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    state: rug_blue
+
+- type: entity
+  parent: N14CarpetSingleBase
+  id: N14RugMat
+  name: mat
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs.rsi
+    state: mat_blank
+
+- type: entity
+  parent: N14TableDeskSchool
+  id: N14TableWoodSquare
+  name: square wooden table
+  description: A wooden square table.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
+    state: table_wood_square
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: -0.35,-0.15,0.35,0.45
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: N14BaseWallSlanted
+  id: N14BaseWallSlantedMetalStrong
+  abstract: true
+  components:
+  - type: Damageable
+    damageModifierSet: StructuralMetallicStrong
+  - type: RadiationBlocker
+    resistance: 10
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: BaseWallIndestructible
+  name: wall
+  description: You will struggle to break this.
+  suffix: indestructible
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wall
+  components:
+  - type: RangedDamageSound
+    soundGroups:
+      Brute:
+        collection: MetalBulletImpact
+    soundTypes:
+      Heat:
+        collection: MetalLaserImpact
+  - type: Tag
+    tags:
+    - Wall
+  - type: Sprite
+    drawdepth: Walls
+  - type: Icon
+    state: full
+  - type: PlacementReplacement
+    key: walls
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: -0.5,-0.5,0.5,0.5
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        density: 1000
+  - type: Occluder
+  - type: Airtight
+  - type: RadiationBlocker
+    resistance: 2
+  - type: BlockWeather
+
+- type: entity
+  parent: BaseWallIndestructible
+  id: N14WallRoughScrapSlantedIndestructible
+  name: rough scrap wall
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/roughscrap.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/roughscrap.rsi
+  - type: IconSmooth
+    key: walls
+    base: slantedroughscrap
+
+- type: entity
+  parent: N14BaseWallSlanted
+  id: N14BaseWallSlantedMetalWeak
+  abstract: true
+  components:
+  - type: Damageable
+    damageModifierSet: PerforatedMetallic
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  id: N14DecorFloorBase
+  suffix: Mapping
+  abstract: true
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/cave_decor.rsi
+    snapCardinals: true
+    netsync: false
+    noRot: true
+    drawdepth: FloorObjects
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Transform
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Clickable
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  parent: N14DecorStreetPayphone
+  id: N14DecorStreetMailbox
+  name: mailbox
+  description: An old mailbox
+  components:
+  - type: Sprite
+    netsync: false
+    state: mailbox_old
+  - type: Storage
+    grid:
+    - 0,0,3,3
+    maxItemSize: Large
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container {}
+  - type: InteractionOutline
+
+- type: entity
+  id: N14Airlock
+  parent: Airlock
+  name: bunker door
+  description: It opens, it closes, it might crush you, and there might be only radiation and monsters behind it.
+    Has to be manually activated.
+  abstract: true
+  components:
+  - type: Door
+    bumpOpen: false
+    crushDamage:
+      types:
+        Blunt: 30
+    openSound:
+      path: /Audio/Machines/airlock_ext_open.ogg
+    closeSound:
+      path: /Audio/Machines/airlock_ext_close.ogg
+    denySound:
+      path: /Audio/Machines/airlock_deny.ogg
+
+- type: entity
+  id: N14CarpetSingleBase
+  parent: BaseStructure
+  description: Better than the floor.
+  suffix: Mapping
+  abstract: true
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+  - type: Physics
+    canCollide: false
+  - type: Fixtures
+  - type: Damageable
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  id: N14TableDeskSchool
+  parent: N14FreeTableBase
+  name: school desk
+  description: A wooden desk for studying at.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/schooldesk.rsi
+    state: desk_1
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  parent: BaseWallIndestructible
+  id: N14BaseWallSlanted
+  suffix: slanted
+  abstract: true
+  components:
+  - type: Damageable
+    damageModifierSet: Rock
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: Tag
+  id: Wall
+
+- type: entity
+  parent: BaseStructure
+  id: N14DecorStreetPayphone
+  name: payphone
+  description: An old payphone
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    snapCardinals: false
+    state: payphone
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+    - trigger: !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+  - type: Pullable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: -0.2,-0.4,0.2,0.2
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
+  id: N14FreeTableBase
+  parent: BaseStructure
+  name: table
+  description: A square piece of metal standing on four metal legs.
+  abstract: true
+  components:
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: PlaceableSurface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: -0.45,-0.45,0.45,0.45
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Sprite
+    netsync: false
+  - type: Climbable
+  - type: Bonkable
+    bonkDamage:
+      types:
+        Blunt: 4
+  - type: Clickable
+  - type: Injurable
+    damageContainer: Inorganic

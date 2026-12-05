@@ -10,6 +10,10 @@ namespace Content.Shared.Chemistry.Events;
 [Serializable, NetSerializable]
 public sealed partial class InjectorDoAfterEvent : SimpleDoAfterEvent;
 
+/// <summary>Raised on the injector after a dose has actually entered a body.</summary>
+[ByRefEvent]
+public readonly record struct BodyInjectedEvent(EntityUid User, EntityUid Target);
+
 /// <summary>
 /// The base injection attempt event. It'll be raised on the user and target when attempting to inject the target.
 /// </summary>

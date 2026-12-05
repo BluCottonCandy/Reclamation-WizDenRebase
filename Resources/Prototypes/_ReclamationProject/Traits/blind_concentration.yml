@@ -1,0 +1,25 @@
+- type: entity
+  parent: BaseAction
+  id: ReclamationActionBlindConcentrate
+  name: Listen closely
+  description: Stand still to expand your awareness, hear whispers up to 7 tiles away, and hear speech up to 14. Moving makes your focus fade. A yell ending in !! within 7 tiles or a scream within 3 breaks your focus immediately.
+  categories: [HideSpawnMenu]
+  components:
+  - type: Action
+    temporary: true
+  - type: Sprite
+    layers:
+    - texture: Interface/Actions/ghostHearingToggled.png
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:BlindConcentrateActionEvent
+
+- type: shader
+  id: ReclamationBlindConcentration
+  kind: source
+  path: /Textures/Shaders/_ReclamationProject/blind_concentration.swsl
+
+- type: shader
+  id: ReclamationQuietAwareness
+  kind: source
+  path: /Textures/Shaders/_ReclamationProject/quiet_awareness.swsl

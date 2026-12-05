@@ -1,0 +1,642 @@
+- type: metabolizerType
+  id: SuperMutant
+  name: reclamation-metabolizer-supermutant
+- type: metabolizerType
+  id: Nightkin
+  name: reclamation-metabolizer-nightkin
+- type: reagent
+  id: N14UncookedAnimalProteinsRad
+  name: reagent-name-uncooked-animal-proteins-rad
+  desc: reagent-desc-uncooked-animal-proteins-rad
+  physicalDesc: reagent-physical-desc-clumpy
+  color: '#FFFFE5'
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type:
+          - Human
+        damage:
+          types:
+            Poison: 2
+            Radiation: 1
+      - !type:AdjustReagent
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type:
+          - Animal
+        reagent: Protein
+        amount: 0.5
+      - !type:AdjustReagent
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type:
+          - SuperMutant
+        reagent: Protein
+        amount: 0.5
+      - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type:
+          - Nightkin
+        damage:
+          types:
+            Blunt: -0.5
+            Slash: -0.5
+            Piercing: -0.5
+            Heat: -0.5
+- type: reagent
+  id: N14RadParticleFood
+  name: reagent-name-rad-particle-food
+  desc: reagent-desc-rad-particle-food
+  physicalDesc: reagent-physical-desc-metallic
+  color: '#FFFFE5'
+  parent: Uranium
+- type: constructionGraph
+  id: MeatSteakRadchicken
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: SteakCooked
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 305
+  - node: SteakCooked
+    entity: N14FoodMeatRadchickenCooked
+- type: constructionGraph
+  id: MeatSteakPigrat
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: SteakCooked
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 305
+  - node: SteakCooked
+    entity: N14FoodMeatPigratCooked
+- type: constructionGraph
+  id: MeatRadroach
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: MeatCooked
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 305
+  - node: MeatCooked
+    entity: N14FoodMeatRadroachFilletCooked
+- type: constructionGraph
+  id: MeatSteakBrahmin
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: SteakCooked
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 305
+  - node: SteakCooked
+    entity: N14FoodMeatBrahminCooked
+- type: constructionGraph
+  id: FoodMeatRad
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: MeatCooked
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 305
+  - node: MeatCooked
+    entity: N14FoodMeatCooked
+- type: constructionGraph
+  id: MeatRadchickenCutlet
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: CutletCooked
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 305
+  - node: CutletCooked
+    entity: N14FoodMeatRadchickenCutletCooked
+- type: constructionGraph
+  id: MeatBrahminCutlet
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: CutletCooked
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 305
+  - node: CutletCooked
+    entity: N14FoodMeatBrahminCutletCooked
+- type: constructionGraph
+  id: MeatRadCutlet
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: CutletCooked
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 305
+  - node: CutletCooked
+    entity: N14FoodMeatRadCutletCooked
+- type: entity
+  name: raw radchicken meat
+  parent:
+  - N14FoodMeatRadRaw
+  - BaseSlicingRefinableFood
+  id: N14FoodMeatRadchicken
+  description: A raw piece of radchicken. Slimy and pale.
+  components:
+  - type: ToolRefinable
+    refineResult:
+    - id: N14FoodMeatRadchickenCutlet
+      amount: 3
+  - type: Sprite
+    sprite: Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: bird
+  - type: Construction
+    graph: MeatSteakRadchicken
+    node: start
+    defaultTarget: SteakCooked
+  - type: StaticPrice
+    price: 1
+- type: entity
+  parent: N14FoodMeatBrahmin
+  id: N14FoodMeatPigrat
+  name: raw pigrat meat
+  description: Raw morsels of pigrat meat.
+  components:
+  - type: Sprite
+    state: morsels
+  - type: Construction
+    graph: MeatSteakPigrat
+    node: start
+    defaultTarget: SteakCooked
+  - type: StaticPrice
+    price: 10
+- type: entity
+  name: raw radroach fillet
+  parent: N14FoodMeatRadRaw
+  id: N14FoodMeatRadroachFillet
+  description: radroach fillet
+  components:
+  - type: Sprite
+    state: radroachfillet
+  - type: Construction
+    graph: MeatRadroach
+    node: start
+    defaultTarget: MeatCooked
+  - type: StaticPrice
+    price: 1
+- type: entity
+  name: raw brahmin steak
+  parent:
+  - N14FoodMeatRadRaw
+  - BaseSlicingRefinableFood
+  id: N14FoodMeatBrahmin
+  description: A raw piece of rump brahmin.
+  components:
+  - type: Sprite
+    state: brahminmeat
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: N14UncookedAnimalProteinsRad
+        Quantity: 9
+  - type: ToolRefinable
+    refineResult:
+    - id: N14FoodMeatBrahminCutlet
+      amount: 3
+  - type: Construction
+    graph: MeatSteakBrahmin
+    node: start
+    defaultTarget: SteakCooked
+  - type: StaticPrice
+    price: 1
+- type: entity
+  parent: N14FoodEggBase
+  id: N14FoodEggChicken
+  name: chicken egg
+  components:
+  - type: Sprite
+    state: egg
+  - type: Construction
+    graph: Egg
+    node: start
+  - type: StaticPrice
+    price: 1
+- type: entity
+  id: N14FoodEggChickenFertilized
+  parent: N14FoodEggChicken
+  suffix: Fertilized, Chicken
+  components:
+  - type: TimedSpawner
+    prototypes:
+    - N14MobChicken
+    - Eggshells
+    intervalSeconds: 20
+    minimumEntitiesSpawned: 2
+    maximumEntitiesSpawned: 2
+  - type: TimedDespawn
+    lifetime: 21
+  - type: StaticPrice
+    price: 1
+- type: entity
+  name: raw irradiated meat
+  parent:
+  - N14FoodMeatBase
+  - BaseSlicingRefinableFood
+  id: N14FoodMeatRadRaw
+  description: A morsel of raw irradiated meat
+  components:
+  - type: Tag
+    tags:
+    - Raw
+  - type: Sprite
+    state: morsels
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: N14UncookedAnimalProteinsRad
+        Quantity: 5
+  - type: ToolRefinable
+    refineResult:
+    - id: N14FoodMeatRadCutlet
+      amount: 3
+  - type: Construction
+    graph: FoodMeatRad
+    node: start
+    defaultTarget: MeatCooked
+  - type: StaticPrice
+    price: 2
+- type: entity
+  name: raw radchicken cutlet
+  parent: N14FoodMeatRadCutlet
+  id: N14FoodMeatRadchickenCutlet
+  description: A cutlet of raw radchicken. Remember to wash your hands!
+  components:
+  - type: Sprite
+    state: cutlet
+    color: white
+  - type: Construction
+    graph: MeatRadchickenCutlet
+    node: start
+    defaultTarget: CutletCooked
+- type: entity
+  name: cooked radchicken meat
+  parent:
+  - N14FoodMeatCooked
+  - BaseSlicingRefinableFood
+  id: N14FoodMeatRadchickenCooked
+  description: A cooked piece of radchicken. Flaky!
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/meat.rsi
+    layers:
+    - state: bird-cooked
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 4
+      - ReagentId: Protein
+        Quantity: 4
+  - type: ToolRefinable
+    refineResult:
+    - id: N14FoodMeatRadchickenCutletCooked
+      amount: 3
+  - type: Construction
+    graph: MeatSteakRadchicken
+    node: SteakCooked
+    defaultTarget: SteakCooked
+  - type: StaticPrice
+    price: 1
+- type: entity
+  parent: N14FoodMeatBrahminCooked
+  id: N14FoodMeatPigratCooked
+  name: cooked pigrat meat
+  description: Cooked morsels of pigrat meat.
+  components:
+  - type: Sprite
+    layers:
+    - state: morsels_roasted
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: Protein
+        Quantity: 6
+  - type: Construction
+    graph: MeatSteakPigrat
+    node: SteakCooked
+    defaultTarget: SteakCooked
+  - type: StaticPrice
+    price: 1
+- type: entity
+  name: cooked radroach fillet
+  parent: N14FoodMeatCooked
+  id: N14FoodMeatRadroachFilletCooked
+  description: Cooked, hard radroach. Smells like indigestion.
+  components:
+  - type: Sprite
+    layers:
+    - state: radroachfillet_roasted
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 2
+      - ReagentId: Protein
+        Quantity: 2
+      - ReagentId: N14RadParticleFood
+        Quantity: 1
+  - type: Construction
+    graph: MeatRadroach
+    node: MeatCooked
+    defaultTarget: MeatCooked
+  - type: StaticPrice
+    price: 1
+- type: entity
+  name: raw brahmin cutlet
+  parent: N14FoodMeatRadCutlet
+  id: N14FoodMeatBrahminCutlet
+  description: A very grisly cutlet of brahmin meat.
+  components:
+  - type: Sprite
+    layers:
+    - state: cutlet
+    - state: cutlet-alpha
+      color: brown
+  - type: Construction
+    graph: MeatBrahminCutlet
+    node: start
+    defaultTarget: CutletCooked
+- type: entity
+  name: cooked brahmin steak
+  parent:
+  - N14FoodMeatCooked
+  - BaseSlicingRefinableFood
+  id: N14FoodMeatBrahminCooked
+  description: A cooked slab of meat. Smells primal.
+  components:
+  - type: Sprite
+    layers:
+    - state: brahminmeat_roasted
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Protein
+        Quantity: 5
+  - type: ToolRefinable
+    refineResult:
+    - id: N14FoodMeatBrahminCutletCooked
+      amount: 3
+  - type: Construction
+    graph: MeatSteakBrahmin
+    node: SteakCooked
+    defaultTarget: SteakCooked
+  - type: StaticPrice
+    price: 1
+- type: entity
+  parent: FoodEggBase
+  id: N14FoodEggBase
+  description: An egg!
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Egg
+    - Meat
+  - type: Edible
+    trash:
+    - Eggshells
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/mob_drops.rsi
+  - type: Item
+    sprite: _Nuclear14/Objects/Misc/mob_drops.rsi
+    size: Tiny
+  - type: Solution
+    solution:
+      maxVol: 6
+      reagents:
+      - ReagentId: Egg
+        Quantity: 6
+  - type: DrawableSolution
+    solution: food
+  - type: SolutionSpiker
+    sourceSolution: food
+    ignoreEmpty: true
+    popup: spike-solution-egg
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 0.1
+    damage:
+      types:
+        Blunt: 1
+  - type: Damageable
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: desecration
+      - !type:SpillBehavior
+        solution: food
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Eggshells:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+  - type: AtmosExposed
+  - type: Temperature
+    temperature: 290
+  - type: InternalTemperature
+    conductance: 6.632727
+  - type: Injurable
+    damageContainer: Biological
+- type: entity
+  parent: FoodMeatRawBase
+  id: N14FoodMeatBase
+  abstract: true
+  components:
+  - type: Edible
+  - type: Sprite
+    scale: 0.75, 0.75
+    sprite: _Nuclear14/Objects/Consumable/Food/meat.rsi
+    state: brahminmeat
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 1
+  - type: Temperature
+    temperature: 290
+  - type: InternalTemperature
+    conductance: 1.72
+  - type: Perishable
+    rotAfter: 900
+    molsPerSecondPerUnitMass: 0
+- type: entity
+  name: raw rad cutlet
+  parent: N14FoodMeatBase
+  id: N14FoodMeatRadCutlet
+  description: A raw meat cutlet from a wasteland animal.
+  components:
+  - type: Tag
+    tags:
+    - Raw
+    - Cutlet
+  - type: Sprite
+    sprite: Objects/Consumable/Food/meat.rsi
+    state: cutlet
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: N14UncookedAnimalProteinsRad
+        Quantity: 3
+      - ReagentId: N14RadParticleFood
+        Quantity: 1
+  - type: Temperature
+    temperature: 290
+  - type: InternalTemperature
+    conductance: 1.72
+  - type: Perishable
+    rotAfter: 900
+    molsPerSecondPerUnitMass: 0
+  - type: Construction
+    graph: MeatRadCutlet
+    node: start
+    defaultTarget: CutletCooked
+- type: entity
+  name: cooked irradiated meat
+  parent: N14FoodMeatBase
+  id: N14FoodMeatCooked
+  description: Cooked morsels of irradiated meat.
+  components:
+  - type: Tag
+    tags:
+    - Cooked
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Food/meat.rsi
+    state: morsels_roasted
+  - type: Construction
+    graph: FoodMeatRad
+    node: MeatCooked
+    defaultTarget: MeatCooked
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: Protein
+        Quantity: 6
+  - type: StaticPrice
+    price: 1
+- type: entity
+  name: cooked radchicken cutlet
+  parent: N14FoodMeatRadCutletCooked
+  id: N14FoodMeatRadchickenCutletCooked
+  description: A cutlet of cooked radchicken. Remember to wash your hands!
+  components:
+  - type: Sprite
+    state: cutlet-cooked
+    color: white
+  - type: Construction
+    graph: MeatRadchickenCutlet
+    node: CutletCooked
+    defaultTarget: CutletCooked
+  - type: StaticPrice
+    price: 1
+- type: entity
+  name: cooked brahmin cutlet
+  parent: N14FoodMeatRadCutletCooked
+  id: N14FoodMeatBrahminCutletCooked
+  description: A very grisly cutlet of cooked brahmin meat.
+  components:
+  - type: Sprite
+    layers:
+    - state: cutlet-cooked
+    - state: cutlet-alpha
+      color: brown
+  - type: Construction
+    graph: MeatBrahminCutlet
+    node: CutletCooked
+    defaultTarget: CutletCooked
+  - type: StaticPrice
+    price: 1
+- type: entity
+  name: cooked cutlet
+  parent: FoodMeatBase
+  id: N14FoodMeatRadCutletCooked
+  description: A cooked meat cutlet. Needs some seasoning.
+  components:
+  - type: Tag
+    tags:
+    - Cooked
+    - Cutlet
+  - type: Sprite
+    sprite: Objects/Consumable/Food/meat.rsi
+    state: cutlet-cooked
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 2
+      - ReagentId: Protein
+        Quantity: 2
+  - type: Perishable
+    rotAfter: 900
+    molsPerSecondPerUnitMass: 0
+  - type: RotInto
+    entity: FoodMeatRotten
+    stage: 1
+  - type: Temperature
+    temperature: 290
+  - type: Construction
+    graph: MeatRadCutlet
+    node: CutletCooked
+    defaultTarget: CutletCooked
+  - type: StaticPrice
+    price: 1

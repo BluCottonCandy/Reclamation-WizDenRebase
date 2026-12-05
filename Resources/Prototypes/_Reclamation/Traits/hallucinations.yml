@@ -1,0 +1,52 @@
+- type: trait
+  id: ClearHeaded
+  name: trait-name-ClearHeaded
+  description: trait-description-ClearHeaded
+  category: Mental
+  cost: 5
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - Unstable
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: DrugHallucinationResistance
+
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: ReclamationHallucinationCollapse
+  name: unconscious
+  components:
+  - type: HallucinationCollapse
+  - type: StunnedStatusEffect
+  - type: KnockdownStatusEffect
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: ReclamationDrugHigh
+  name: drug high
+  components:
+  - type: StatusEffect
+    blacklist:
+      components:
+      - DrugHallucinationResistance
+
+- type: trait
+  id: Unstable
+  name: trait-name-Unstable
+  description: trait-description-Unstable
+  category: Mental
+  cost: -5
+  reclamation:
+    requirements:
+    - kind: Trait
+      values:
+      - ClearHeaded
+      inverted: true
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: Unstable

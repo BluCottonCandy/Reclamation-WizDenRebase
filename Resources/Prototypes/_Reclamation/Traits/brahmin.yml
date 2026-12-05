@@ -1,0 +1,521 @@
+- type: Tag
+  id: Brahmin
+- type: Tag
+  id: CannotRide
+- type: Tag
+  id: RawLeather
+- type: localizedDataset
+  id: N14BrahminSays
+  values:
+    prefix: advertisement-brahmin-
+    count: 6
+- type: language
+  id: Cow
+  obfuscation: !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 3
+    replacement:
+    - moo
+    - mooo
+- type: inventoryTemplate
+  id: brahmin
+  slots:
+  - name: back
+    slotTexture: back
+    fullTextureName: template_small
+    slotFlags: BACK
+    slotGroup: SecondHotbar
+    stripTime: 6
+    uiWindowPos: 0,0
+    strippingWindowPos: 0,0
+    displayName: Back Pack 1
+  - name: back2
+    slotTexture: back
+    fullTextureName: template_small
+    slotFlags: BACK
+    slotGroup: SecondHotbar
+    stripTime: 6
+    uiWindowPos: 1,0
+    strippingWindowPos: 1,0
+    displayName: Back Pack 2
+  - name: back3
+    slotTexture: back
+    fullTextureName: template_small
+    slotFlags: BACK
+    slotGroup: SecondHotbar
+    stripTime: 6
+    uiWindowPos: 2,0
+    strippingWindowPos: 2,0
+    displayName: Back Pack 3
+  - name: back4
+    slotTexture: back
+    fullTextureName: template_small
+    slotFlags: BACK
+    slotGroup: SecondHotbar
+    stripTime: 6
+    uiWindowPos: 3,0
+    strippingWindowPos: 3,0
+    displayName: Back Pack 4
+- type: entity
+  parent: SolutionUdder
+  id: ReclamationSolutionBrahminUdder
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Solution
+    id: udder
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: N14MilkBrahmin
+        Quantity: 30
+  - type: SatiationProduction
+    producer: Parent
+    delay: 60
+    satiationUsage: 0
+  - type: SolutionProducer
+    generated:
+      reagents:
+      - ReagentId: N14MilkBrahmin
+        Quantity: 25
+- type: material
+  id: RawLeather
+  stackEntity: N14MaterialRawLeather1
+  name: materials-raw-leather
+  unit: materials-unit-roll
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: raw_leather_2
+  price: 0.01
+- type: reagent
+  id: N14MilkBrahmin
+  parent: Milk
+  name: reagent-name-milk-brahmin
+  desc: reagent-desc-milk-brahmin
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: -1
+- type: reagent
+  id: WastelandBlood
+  name: reagent-name-wasteland-blood
+  group: Biological
+  desc: reagent-desc-wasteland-blood
+  flavor: metallic
+  color: '#800000'
+  metamorphicSprite:
+    sprite: Objects/Consumable/Drinks/bloodglass.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 5
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  recognizable: true
+  physicalDesc: reagent-physical-desc-necrotic
+  plantMetabolism:
+  - !type:PlantAdjustWater
+    amount: 0.25
+  footstepSound:
+    collection: FootstepBlood
+    params:
+      volume: 6
+  metabolisms:
+    Digestion:
+      metabolites:
+        N14UncookedAnimalProteinsRad: 0.5
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 0.5
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type:
+          - Human
+          inverted: true
+    Bloodstream:
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Brute: -3
+          Burn: -1.25
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type:
+          - Bloodsucker
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: 0.2
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type:
+          - Bloodsucker
+      - !type:Vomit
+        probability: 0.25
+- type: reagent
+  id: Dung
+  name: reagent-name-dung
+  group: Botanical
+  desc: reagent-desc-dung
+  flavor: bitter
+  color: '#664330'
+  physicalDesc: reagent-physical-desc-thick
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.25
+      - !type:Vomit
+        probability: 0.8
+- type: stack
+  id: RawLeather
+  name: reclamation-stack-rawleather
+  icon:
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+    state: raw_leather_2
+  spawn: N14MaterialRawLeather1
+  maxCount: 15
+- type: stack
+  id: BrahminHide
+  name: reclamation-stack-brahminhide
+  icon:
+    sprite: _Nuclear14/Objects/Misc/mob_drops.rsi
+    state: hide_brahmin_2
+  spawn: N14MaterialBrahminHide1
+  maxCount: 4
+- type: entity
+  parent: BaseItem
+  id: N14Dung
+  name: dung pile
+  description: Flip those cowpatties into free fertilizer!
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/crafting_material.rsi
+    noRot: true
+    layers:
+    - state: dung
+    - state: dung-flies
+  - type: Solution
+    id: dung
+    solution:
+      maxVol: 25
+      reagents:
+      - ReagentId: Dung
+        Quantity: 25
+  - type: DrainableSolution
+    solution: dung
+  - type: SolutionTransfer
+    canChangeTransferAmount: false
+  - type: DeleteOnSolutionEmpty
+    solution: dung
+  - type: TimedDespawn
+    lifetime: 300
+- type: entity
+  parent: N14Dung
+  id: N14BrahminDung
+  name: brahmin dung
+  description: A dung pile more acrid and vile than the rest, rancher's gold.
+  components:
+  - type: Solution
+    id: dung
+    solution:
+      maxVol: 25
+      reagents:
+      - ReagentId: Dung
+        Quantity: 15
+      - ReagentId: Ammonia
+        Quantity: 10
+- type: entity
+  parent: BaseItem
+  id: N14MaterialBaseHide
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/mob_drops.rsi
+    state: hide_brahmin
+  - type: Tag
+    tags:
+    - RawLeather
+  - type: PhysicalComposition
+    materialComposition:
+      RawLeather: 400
+  - type: Material
+  - type: Item
+    size: Normal
+- type: entity
+  parent: N14MaterialBaseHide
+  id: N14MaterialBrahminHide
+  name: brahmin hide
+  description: The hide of a brahmin. Leather-like and tough.
+  suffix: Full, 4
+  components:
+  - type: Sprite
+    state: hide_brahmin_2
+    layers:
+    - state: hide_brahmin_2
+      map:
+      - base
+  - type: Stack
+    stackType: BrahminHide
+    count: 4
+    baseLayer: base
+    layerStates:
+    - hide_brahmin_1
+    - hide_brahmin_1
+    - hide_brahmin_2
+  - type: Appearance
+  - type: StaticPrice
+    price: 1
+- type: entity
+  parent: N14MaterialBrahminHide
+  id: N14MaterialBrahminHide1
+  suffix: Single
+  components:
+  - type: Stack
+    stackType: BrahminHide
+    count: 1
+- type: entity
+  abstract: true
+  parent: MaterialBase
+  id: N14MaterialBase
+  description: A raw material.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/materials.rsi
+  - type: Material
+  - type: Appearance
+- type: entity
+  parent: N14MaterialBase
+  id: N14MaterialRawLeather
+  name: raw leather
+  description: A piece of raw, unusable skin. Nothing special.
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    state: raw_leather_2
+    layers:
+    - state: raw_leather_2
+      map:
+      - base
+  - type: Stack
+    stackType: RawLeather
+    count: 15
+    baseLayer: base
+    layerStates:
+    - raw_leather_1
+    - raw_leather_2
+  - type: PhysicalComposition
+    materialComposition:
+      RawLeather: 100
+  - type: StaticPrice
+    price: 1
+- type: entity
+  parent: N14MaterialRawLeather
+  id: N14MaterialRawLeather1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+- type: entity
+  parent: BaseItem
+  id: N14MiscBrahminSkull
+  name: brahmin skull
+  description: The cleaned skull of a brahmin.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/brahminskull.rsi
+    state: icon
+  - type: Item
+    size: Small
+- type: entity
+  name: brahmin
+  parent: MobCow
+  id: N14MobBrahmin
+  description: The ultimate beast of burden, they can carry heavy packs, produce fertilizer for farms, be milked,
+    butchered for hide and meat, and you can even ride them. They'll gobble up any food left in the open.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    scale: 1.25, 1.25
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: brahmin-2
+      sprite: _Nuclear14/Mobs/Animals/brahmin.rsi
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: brahmin-2
+      Dead:
+        Base: dead
+  - type: Stamina
+    baseCritThreshold: 200
+  - type: Strap
+    whitelist:
+      requireAll: true
+      components:
+      - HumanoidProfile
+      - RidingPerk
+    blacklist:
+      tags:
+      - CannotRide
+      components:
+      - PowerArmorWorn
+    buckleSound:
+      path: /Audio/_NC/Effects/lift-saddle.ogg
+      params:
+        volume: 20
+    unbuckleSound:
+      path: /Audio/_NC/Effects/dismount-saddle.ogg
+      params:
+        volume: 20
+  - type: NPCRetaliation
+    attackMemoryLength: 30
+  - type: HTN
+    rootTask:
+      task: RuminantHostileCompound
+  - type: MeleeWeapon
+    range: 2
+    hidden: true
+    soundHit:
+      collection: MetalThud
+    angle: 60
+    animation: WeaponArcClaw
+    wideAnimation: WeaponArcClaw
+    damage:
+      types:
+        Blunt: 10
+  - type: Mountable
+  - type: ProximityNPC
+  - type: Tag
+    tags:
+    - Brahmin
+  - type: ToolRefinable
+    refineResult: &id001
+    - id: N14FoodMeatBrahmin
+      amount: 4
+    - id: N14MaterialBrahminHide1
+      amount: 1
+      prob: 0.95
+    - id: N14MiscBrahminSkull
+      amount: 1
+      prob: 0.75
+  - type: Butcherable
+    spawned: *id001
+  - type: SolutionManager
+    solutions:
+    - ReclamationSolutionBrahminUdder
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: WastelandBlood
+        Quantity: 1800
+  - type: Injurable
+    damageContainer: Biological
+  - type: Damageable
+    damageModifierSet: WastelandAnimal
+  - type: TimedSpawner
+    prototypes:
+    - N14BrahminDung
+    chance: 0.5
+    intervalSeconds: 300
+    minimumEntitiesSpawned: 1
+    maximumEntitiesSpawned: 1
+  - type: Reproductive
+    breedChance: 0.05
+    birthPopup: reproductive-birth-popup
+    makeOffspringInfant: false
+    partnerWhitelist:
+      tags:
+      - Brahmin
+    offspring:
+    - id: N14MobBrahmin
+      maxAmount: 1
+  - type: ReproductivePartner
+  - type: MobPrice
+    price: 250
+  - type: LanguageKnowledge
+    speaks:
+    - Cow
+    understands:
+    - Cow
+    - N14Insect
+    - English
+    - Chinese
+    - Latin
+    - Tribal
+    - N14Robot
+    - N14BrotherBeep
+    - Sign
+  - type: Inventory
+    templateId: brahmin
+  - type: Strippable
+  - type: UserInterface
+    interfaces:
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+  - type: LanguageSpeaker
+  - type: Vocalizer
+    minVocalizeInterval: 120
+    maxVocalizeInterval: 300
+  - type: DatasetVocalizer
+    dataset: N14BrahminSays
+- type: entity
+  name: brahmin
+  id: N14MobPetBrahmin
+  parent: N14MobBrahmin
+  categories:
+  - HideSpawnMenu
+  description: A two-headed mutant cow, somehow your companion.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-brahmin-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: GhostTakeoverAvailable
+  - type: MobThresholds
+    allowRevives: true
+  - type: Puller
+    needsHands: false
+  - type: Hands
+    startingHands:
+      hand_right:
+        location: Right
+  - type: MisfitsPetNoPickup
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    damage:
+      types:
+        Blunt: -0.16
+        Slash: -0.17
+        Piercing: -0.17
+        Heat: -0.12
+        Shock: -0.12
+        Cold: -0.13
+        Caustic: -0.13
+        Poison: -0.25
+        Radiation: -0.25
+        Asphyxiation: -1.5
+        Bloodloss: -1.5
+  - type: ReclamationCompanion
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerBrahmin
+  name: companion brahmin spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-brahmin-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetBrahmin

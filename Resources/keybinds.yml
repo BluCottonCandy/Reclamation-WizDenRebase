@@ -188,6 +188,9 @@ binds:
   type: State
   key: Z
   mod1: Alt
+- function: OpenLanguageMenu
+  type: State
+  key: L
 - function: OpenCharacterMenu
   type: State
   key: U

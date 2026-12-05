@@ -9,6 +9,8 @@
   components:
   - type: Chasm
   - type: StepTrigger
+    triggerGroups:
+      types: [Chasm]
     requiredTriggeredSpeed: 0
     intersectRatio: 0.4
     blacklist:

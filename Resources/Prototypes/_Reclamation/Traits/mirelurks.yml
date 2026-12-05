@@ -1,0 +1,493 @@
+- type: language
+  id: Crab
+  obfuscation: !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 3
+    replacement:
+    - click
+    - clack
+    - ti
+    - pi
+    - tap
+    - cli
+    - ick
+
+- type: damageModifierSet
+  id: N14Insect
+  coefficients:
+    Blunt: 1.1
+    Heat: 1.5
+
+- type: htnCompound
+  id: N14MeleeCombatCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:UtilityOperator
+        proto: NearbyMeleeTargets
+    - !type:HTNCompoundTask
+      task: N14MeleeAttackTargetCompound
+
+- type: htnCompound
+  id: N14MeleeAttackTargetCompound
+  branches:
+  - preconditions:
+    - !type:KeyExistsPrecondition
+      key: Target
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        shutdownState: PlanFinished
+        pathfindInPlanning: true
+        removeKeyOnFinish: false
+        targetKey: TargetCoordinates
+        pathfindKey: TargetPathfind
+        rangeKey: MeleeRange
+    - !type:HTNPrimitiveTask
+      operator: !type:JukeOperator
+        jukeType: AdjacentTile
+    - !type:HTNPrimitiveTask
+      operator: !type:MeleeOperator
+        targetKey: Target
+      preconditions:
+      - !type:KeyExistsPrecondition
+        key: Target
+      - !type:TargetInRangePrecondition
+        targetKey: Target
+        rangeKey: MeleeRange
+      services:
+      - !type:UtilityService
+        id: MeleeService
+        proto: NearbyMeleeTargets
+        key: Target
+
+- type: htnCompound
+  id: MirelurkHostileCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: N14MeleeCombatCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: FoodCompound
+
+- type: entity
+  id: ReclamationMirelurkMeleeSolution
+  parent: Solution
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      reagents:
+      - ReagentId: Toxin
+        Quantity: 0.1
+
+- type: entity
+  name: raw mirelurk claw
+  parent: N14FoodMeatBase
+  id: N14FoodMeatMirelurkClaw
+  description: Exotic mirelurk claw.
+  components:
+  - type: Tag
+    tags:
+    - Raw
+  - type: Sprite
+    state: mirelurkclaw
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
+  - type: Construction
+    graph: MeatMirelurkClaw
+    node: start
+    defaultTarget: MeatCooked
+  - type: StaticPrice
+    price: 20
+
+- type: entity
+  name: raw radlurk claw
+  parent: N14FoodMeatRadRaw
+  id: N14FoodMeatRadlurkClaw
+  description: Exotic radlurk claw.
+  components:
+  - type: Sprite
+    state: radlurkclaw
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: N14UncookedAnimalProteinsRad
+        Quantity: 5
+  - type: Construction
+    graph: MeatRadlurkClaw
+    node: start
+    defaultTarget: MeatCooked
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  name: cooked mirelurk claw
+  parent: N14FoodMeatCooked
+  id: N14FoodMeatMirelurkClawCooked
+  description: Cooked, exotic mirelurk claw.
+  components:
+  - type: Sprite
+    layers:
+    - state: mirelurkclaw_roasted
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 3
+      - ReagentId: Protein
+        Quantity: 3
+      - ReagentId: N14RadParticleFood
+        Quantity: 1
+  - type: Construction
+    graph: MeatMirelurkClaw
+    node: MeatCooked
+    defaultTarget: MeatCooked
+  - type: StaticPrice
+    price: 1
+
+- type: entity
+  name: cooked radlurk claw
+  parent: N14FoodMeatCooked
+  id: N14FoodMeatRadlurkClawCooked
+  description: Cooked, exotic radlurk claw.
+  components:
+  - type: Sprite
+    layers:
+    - state: radlurkclaw_roasted
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 2
+      - ReagentId: Protein
+        Quantity: 2
+      - ReagentId: N14RadParticleFood
+        Quantity: 4
+  - type: Construction
+    graph: MeatRadlurkClaw
+    node: MeatCooked
+    defaultTarget: MeatCooked
+  - type: StaticPrice
+    price: 1
+
+- type: constructionGraph
+  id: MeatMirelurkClaw
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: MeatCooked
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 305
+  - node: MeatCooked
+    entity: N14FoodMeatMirelurkClawCooked
+
+- type: constructionGraph
+  id: MeatRadlurkClaw
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: MeatCooked
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 305
+  - node: MeatCooked
+    entity: N14FoodMeatRadlurkClawCooked
+
+- type: Tag
+  id: ReclamationMirelurkCarapace
+
+- type: entity
+  parent: BaseItem
+  id: ReclamationMirelurkCarapace
+  name: mirelurk carapace
+  description: A thick, weathered piece of mirelurk shell. Useful for crafting shell armor.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Clothing/Mirelurk/carapace.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _ReclamationProject/Clothing/Mirelurk/carapace.rsi
+  - type: Tag
+    tags:
+    - ReclamationMirelurkCarapace
+
+- type: entity
+  name: mirelurk
+  id: N14MobMirelurk
+  parent:
+  - SimpleSpaceMobBase
+  - BaseSlicingRefinableButchering
+  description: A crab with a shell? That's something new.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: mirelurk
+      sprite: Corvax/Mobs/Animals/mirelurk.rsi
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.3
+        density: 20
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      320: Dead
+  - type: Reflect
+    reflects:
+    - SmallCaliber
+    - MediumCaliber
+    reflectProb: 0.3
+    reflectProbByType:
+      SmallCaliber: 0.5
+      MediumCaliber: 0.4
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: mirelurk
+      Critical:
+        Base: mirelurk
+      Dead:
+        Base: dead
+  - type: MeleeWeapon
+    hidden: true
+    soundHit:
+      path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
+    angle: 60
+    animation: WeaponArcClaw
+    wideAnimation: WeaponArcClaw
+    damage:
+      types:
+        Slash: 4
+        Piercing: 16
+    attackRate: 2
+    range: 1.5
+  - type: Butcherable
+    spawned:
+    - id: N14FoodMeatMirelurkClaw
+      amount: 2
+      prob: 0.8
+    - id: ReclamationMirelurkCarapace
+      amount: 1
+      prob: 1.0
+  - type: LanguageKnowledge
+    speaks:
+    - Crab
+    understands:
+    - Crab
+    - N14Insect
+    - English
+    - Chinese
+    - Latin
+    - Tribal
+    - N14Robot
+    - N14BrotherBeep
+    - Sign
+  - type: Hands
+    startingHands:
+      hand_right:
+        location: Right
+  - type: Puller
+    needsHands: false
+  - type: MisfitsPetNoPickup
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    damage:
+      types:
+        Blunt: -0.16
+        Slash: -0.17
+        Piercing: -0.17
+        Heat: -0.12
+        Shock: -0.12
+        Cold: -0.13
+        Caustic: -0.13
+        Poison: -0.25
+        Radiation: -0.25
+        Asphyxiation: -1.5
+        Bloodloss: -1.5
+  - type: ProximityNPC
+  - type: NPCRetaliation
+    attackMemoryLength: 30
+  - type: HTN
+    rootTask:
+      task: MirelurkHostileCompound
+    blackboard:
+      NavSmash: !type:Bool true
+      MeleeRange: !type:Single 1.5
+  - type: NpcFactionMember
+    factions:
+    - WastelandInsect
+  - type: Injurable
+    damageContainer: Biological
+  - type: Damageable
+    damageModifierSet: N14Insect
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: WastelandBlood
+        Quantity: 50
+  - type: MovementAlwaysTouching
+  - type: NoSlip
+  - type: ReplacementAccent
+    accent: genericAggressive
+  - type: Speech
+    speechSounds: Squeak
+  - type: LanguageSpeaker
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+  - type: MeleeChemicalInjector
+    solution: melee
+  - type: SolutionManager
+    solutions:
+    - ReclamationMirelurkMeleeSolution
+  - type: ToolRefinable
+    refineResult:
+    - id: N14FoodMeatMirelurkClaw
+      amount: 2
+      prob: 0.8
+    - id: ReclamationMirelurkCarapace
+      amount: 1
+      prob: 1.0
+
+- type: entity
+  name: rad mirelurk
+  id: N14MobRadMirelurk
+  parent: N14MobMirelurk
+  description: A crab with a shell, and it even glows? That's something new.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: radmirelurk
+      sprite: Corvax/Mobs/Animals/radmirelurk.rsi
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: radmirelurk
+      Critical:
+        Base: radmirelurk
+      Dead:
+        Base: dead
+  - type: PointLight
+    radius: 2
+    energy: 2
+    color: '#4CBB17FF'
+  - type: RadiationSource
+    intensity: 0.5
+    slope: 0.25
+  - type: Butcherable
+    spawned:
+    - id: N14FoodMeatRadlurkClaw
+      amount: 2
+      prob: 0.8
+    - id: ReclamationMirelurkCarapace
+      amount: 1
+      prob: 1.0
+  - type: ToolRefinable
+    refineResult:
+    - id: N14FoodMeatRadlurkClaw
+      amount: 2
+      prob: 0.8
+    - id: ReclamationMirelurkCarapace
+      amount: 1
+      prob: 1.0
+
+- type: entity
+  name: mirelurk
+  id: N14MobPetMirelurk
+  parent: N14MobMirelurk
+  categories:
+  - HideSpawnMenu
+  description: A massive irradiated crab, somehow your companion.
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleNeutral
+  - type: GhostRole
+    name: ghost-role-information-n14pet-mirelurk-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - type: GhostTakeoverAvailable
+  - type: MobThresholds
+    allowRevives: true
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    damage:
+      types:
+        Blunt: -0.16
+        Slash: -0.17
+        Piercing: -0.17
+        Heat: -0.12
+        Shock: -0.12
+        Cold: -0.13
+        Caustic: -0.13
+        Poison: -0.25
+        Radiation: -0.25
+        Asphyxiation: -1.5
+        Bloodloss: -1.5
+  - type: ReclamationCompanion
+  - type: Satiation
+    satiations:
+      Hunger:
+        prototype: ReclamationPetHunger
+      Thirst:
+        prototype: ReclamationPetThirst
+
+- type: entity
+  parent: MisfitsPetSpawnerBase
+  id: MisfitsPetSpawnerMirelurk
+  name: companion mirelurk spawner
+  components:
+  - type: GhostRole
+    name: ghost-role-information-n14pet-mirelurk-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+  - type: GhostRoleMobSpawner
+    prototype: N14MobPetMirelurk
+
+- type: trait
+  id: N14PetMirelurk
+  name: trait-name-N14PetMirelurk
+  description: trait-description-N14PetMirelurk
+  category: PetsMedium
+  cost: 8
+  reclamation: {}
+  specials:
+  - !type:SpawnCompanionSpecial
+    prototypes:
+    - MisfitsPetSpawnerMirelurk

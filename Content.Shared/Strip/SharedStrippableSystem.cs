@@ -203,7 +203,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         var (time, stealth) = GetStripTimeModifiers(user, target, held, slotDef.StripTime);
 
-        if (!stealth)
+        if (!stealth && !ShowPickpocketNotice(user, target, "strippable-component-alert-owner-insert"))
         {
             _popupSystem.PopupEntity(
                 Loc.GetString("strippable-component-alert-owner-insert",
@@ -299,7 +299,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         var (time, stealth) = GetStripTimeModifiers(user, target, item, slotDef.StripTime);
 
-        if (!stealth)
+        if (!stealth && !ShowPickpocketNotice(user, target, "strippable-component-alert-owner"))
         {
             if (IsStripHidden(slotDef, user))
             {
@@ -421,7 +421,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         var (time, stealth) = GetStripTimeModifiers(user, target, null, targetStrippable.HandStripDelay);
 
-        if (!stealth)
+        if (!stealth && !ShowPickpocketNotice(user, target, "strippable-component-alert-owner-insert-hand"))
         {
             _popupSystem.PopupEntity(
                 Loc.GetString("strippable-component-alert-owner-insert-hand",
@@ -531,7 +531,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         var (time, stealth) = GetStripTimeModifiers(user, target, null, targetStrippable.HandStripDelay);
 
-        if (!stealth)
+        if (!stealth && !ShowPickpocketNotice(user, target, "strippable-component-alert-owner"))
         {
             _popupSystem.PopupEntity(
                 Loc.GetString("strippable-component-alert-owner",
@@ -707,6 +707,17 @@ public abstract partial class SharedStrippableSystem : EntitySystem
             args.Handled = true;
     }
 
+    private bool ShowPickpocketNotice(EntityUid user, EntityUid target, string key)
+    {
+        if (!HasComp<PickpocketComponent>(user))
+            return false;
+
+        _popupSystem.PopupEntity(Loc.GetString(key,
+            ("user", Loc.GetString("thieving-component-user")),
+            ("item", Loc.GetString("thieving-component-item"))), target, target, PopupType.Small);
+        return true;
+    }
+
     public bool IsStripHidden(SlotDefinition definition, EntityUid? viewer)
     {
         if (!definition.StripHidden)
@@ -715,6 +726,6 @@ public abstract partial class SharedStrippableSystem : EntitySystem
         if (viewer == null)
             return true;
 
-        return !HasComp<BypassInteractionChecksComponent>(viewer);
+        return !HasComp<BypassInteractionChecksComponent>(viewer) && !HasComp<PickpocketComponent>(viewer);
     }
 }

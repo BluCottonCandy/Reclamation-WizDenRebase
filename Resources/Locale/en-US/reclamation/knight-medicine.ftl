@@ -1,0 +1,12 @@
+drug-ambience-healing-mixture-1 = A clean medicinal surge races through your limbs.
+drug-ambience-healing-mixture-2 = Your muscles tighten with a brief, borrowed strength.
+drug-ambience-antidote-1 = A sharp chemical chill cuts through the poison fog.
+drug-ambience-antidote-2 = Your insides feel scrubbed raw, but cleaner.
+drug-ambience-robust-healing-mixture-1 = A violent burst of strength floods your body all at once.
+drug-ambience-robust-healing-mixture-2 = Your heart hammers like the medicine is dragging you upright by force.
+reagent-name-antidote = refined antidote
+reagent-desc-antidote = A potent antitoxin without impurities. Treats poison and small amounts of radiation exposure.
+reagent-name-healing-mixture = stimpak
+reagent-desc-healing-mixture = A mixture of reagents that makes you heal.
+reagent-name-robust-healing-mixture = super stimpak
+reagent-desc-robust-healing-mixture = A mixture of reagents that makes you heal fast.

@@ -4,6 +4,8 @@
   categories: [ HideSpawnMenu ]
   name: bullet (.20 rifle)
   components:
+  - type: Reflective
+    reflective: [NonEnergy, MediumCaliber]
   - type: Projectile
     damage:
       types:
@@ -15,6 +17,8 @@
   categories: [ HideSpawnMenu ]
   name: bullet (.20 rifle practice)
   components:
+  - type: Reflective
+    reflective: [NonEnergy, MediumCaliber]
   - type: Projectile
     damage:
       types:
@@ -26,6 +30,8 @@
   categories: [ HideSpawnMenu ]
   name: bullet (.20 rifle incendiary)
   components:
+  - type: Reflective
+    reflective: [NonEnergy, MediumCaliber]
   - type: Projectile
     damage:
       types:
@@ -38,6 +44,8 @@
   categories: [ HideSpawnMenu ]
   name: bullet (.20 rifle uranium)
   components:
+  - type: Reflective
+    reflective: [NonEnergy, MediumCaliber]
   - type: Projectile
     damage:
       types:

@@ -10,6 +10,8 @@
   - type: TileEmission
     color: "#c906f3"
   - type: StepTrigger
+    triggerGroups:
+      types: [Lava]
     requiredTriggeredSpeed: 0
     intersectRatio: 0.1
     blacklist:

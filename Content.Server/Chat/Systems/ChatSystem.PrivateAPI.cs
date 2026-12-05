@@ -1,3 +1,8 @@
+using Content.Server.Language;
+using Content.Shared.Language;
+using Content.Shared.Speech;
+using Content.Server._ReclamationProject.Blindness;
+using Content.Shared._ReclamationProject.Blindness;
 using System.Linq;
 using Content.Shared.Chat;
 using Content.Shared.Database;
@@ -12,19 +17,42 @@ namespace Content.Server.Chat.Systems;
 
 public sealed partial class ChatSystem
 {
+    [Dependency] private LanguageSystem _languages = default!;
+
+    private string WrapLanguage(string wrap, InGameICChatType type, string name, string text,
+        LanguagePrototype language, SpeechVerbPrototype speech, string verb)
+    {
+        var style = language.SpeechOverride;
+        var content = FormattedMessage.EscapeText(text);
+        if (language.IsVisibleLanguage)
+            content = Loc.GetString("chat-manager-language-prefix", ("language", language.ChatName)) + content;
+        if (style.Color is {} color && language.ID != "English")
+            content = $"[color={color.ToHex()}]{content}[/color]";
+        return Loc.GetString(style.MessageWrapOverrides.GetValueOrDefault(type, wrap),
+            ("entityName", name), ("verb", verb), ("message", content),
+            ("fontType", style.FontId ?? speech.FontId), ("fontSize", style.FontSize ?? speech.FontSize),
+            ("color", style.Color ?? Color.White));
+    }
+
+    private string LanguageVerb(LanguagePrototype language, SpeechVerbPrototype speech) =>
+        language.SpeechOverride.SpeechVerbOverrides is { Count: > 0 } verbs
+            ? Loc.GetString(_random.Pick(verbs))
+            : Loc.GetString(_random.Pick(speech.SpeechVerbStrings));
+
     private void SendEntitySpeak(
         EntityUid source,
         string originalMessage,
         ChatTransmitRange range,
         string? nameOverride,
-        bool hideLog = false,
-        bool ignoreActionBlocker = false
+        bool hideLog,
+        bool ignoreActionBlocker,
+        LanguagePrototype language
         )
     {
-        if (!_actionBlocker.CanSpeak(source) && !ignoreActionBlocker)
+        if (!ignoreActionBlocker && !(language.SpeechOverride.RequireSpeech ? _actionBlocker.CanSpeak(source) : _actionBlocker.CanEmote(source)))
             return;
 
-        var message = TransformSpeech(source, originalMessage);
+        var message = language.SpeechOverride.RequireSpeech ? TransformSpeech(source, originalMessage) : originalMessage;
 
         if (message.Length == 0)
             return;
@@ -49,17 +77,19 @@ public sealed partial class ChatSystem
 
         var messageName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(source)}\" entitynamecolor=\"true\"]" : FormattedMessage.EscapeText(name);
 
-        var wrappedMessage = Loc.GetString(speech.Bold ? "chat-manager-entity-say-bold-wrap-message" : "chat-manager-entity-say-wrap-message",
-            ("entityName", messageName),
-            ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
-            ("fontType", speech.FontId),
-            ("fontSize", speech.FontSize),
-            ("message", FormattedMessage.EscapeText(message)));
+        var wrap = speech.Bold ? "chat-manager-entity-say-bold-wrap-message" : "chat-manager-entity-say-wrap-message";
+        var verb = LanguageVerb(language, speech);
+        var wrappedMessage = WrapLanguage(wrap, InGameICChatType.Speak, messageName, message, language, speech, verb);
+        var obscured = _languages.ObfuscateSpeech(message, language);
+        var wrappedObscured = WrapLanguage(wrap, InGameICChatType.Speak, messageName, obscured, language, speech, verb);
+        SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range,
+            language: language, obscured: obscured, wrappedObscured: wrappedObscured, speakerName: name);
+        if (language.SpeechOverride.RequireSpeech && originalMessage.TrimEnd().EndsWith("!!", StringComparison.Ordinal))
+            RaiseLocalEvent(new LoudVoiceEvent(source, LoudVoiceEvent.YellRange));
 
-        SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range);
-
-        var ev = new EntitySpokeEvent(source, message, null, null);
-        RaiseLocalEvent(source, ev, true);
+        var ev = new EntitySpokeEvent(source, message, null, null, language);
+        if (language.SpeechOverride.RequireSpeech)
+            RaiseLocalEvent(source, ev, true);
 
         // To avoid logging any messages sent by entities that are not players, like vendors, cloning, etc.
         // Also doesn't log if hideLog is true.
@@ -90,14 +120,17 @@ public sealed partial class ChatSystem
         ChatTransmitRange range,
         RadioChannelPrototype? channel,
         string? nameOverride,
-        bool hideLog = false,
-        bool ignoreActionBlocker = false
+        bool hideLog,
+        bool ignoreActionBlocker,
+        LanguagePrototype language
         )
     {
-        if (!_actionBlocker.CanSpeak(source) && !ignoreActionBlocker)
+        if (!ignoreActionBlocker && !(language.SpeechOverride.RequireSpeech ? _actionBlocker.CanSpeak(source) : _actionBlocker.CanEmote(source)))
             return;
 
-        var message = TransformSpeech(source, FormattedMessage.RemoveMarkupOrThrow(originalMessage));
+        var message = FormattedMessage.RemoveMarkupOrThrow(originalMessage);
+        if (language.SpeechOverride.RequireSpeech)
+            message = TransformSpeech(source, message);
         if (message.Length == 0)
             return;
 
@@ -119,41 +152,38 @@ public sealed partial class ChatSystem
         }
         name = FormattedMessage.EscapeText(name);
 
-        var wrappedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message",
-            ("entityName", name), ("message", FormattedMessage.EscapeText(message)));
-
-        var wrappedobfuscatedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message",
-            ("entityName", nameIdentity), ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
-
-        var wrappedUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message",
-            ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
-
-
-        foreach (var (session, data) in GetRecipients(source, WhisperMuffledRange))
+        var speech = GetSpeechVerb(source, message);
+        var verb = LanguageVerb(language, speech);
+        const string known = "chat-manager-entity-whisper-wrap-message";
+        const string unknown = "chat-manager-entity-whisper-unknown-wrap-message";
+        var obscured = _languages.ObfuscateSpeech(message, language);
+        var muffledObscured = ObfuscateMessageReadability(obscured, 0.2f);
+        var wrappedMessage = WrapLanguage(known, InGameICChatType.Whisper, name, message, language, speech, verb);
+        foreach (var (session, data) in GetRecipients(source, WhisperMuffledRange,
+                     language.SpeechOverride.RequireSpeech ? BlindConcentrationSystem.WhisperRange : 0f))
         {
-            EntityUid listener;
-
-            if (session.AttachedEntity is not { Valid: true } playerEntity)
+            if (session.AttachedEntity is not {} listener || MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
                 continue;
-            listener = session.AttachedEntity.Value;
 
-            if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
-                continue; // Won't get logged to chat, and ghosts are too far away to see the pop-up, so we just won't send it to them.
+            var visible = _examineSystem.InRangeUnOccluded(source, listener, WhisperMuffledRange);
+            if (!language.SpeechOverride.RequireSpeech && !data.Observer && source != listener &&
+                (!visible || TryComp<Content.Shared.Eye.Blinding.Components.BlindableComponent>(listener, out var eyes) && eyes.IsBlind))
+                continue;
 
-            if (data.Range <= WhisperClearRange || data.Observer)
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, message, wrappedMessage, source, false, session.Channel);
-            //If listener is too far, they only hear fragments of the message
-            else if (_examineSystem.InRangeUnOccluded(source, listener, WhisperMuffledRange))
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, obfuscatedMessage, wrappedobfuscatedMessage, source, false, session.Channel);
-            //If listener is too far and has no line of sight, they can't identify the whisperer's identity
-            else
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, obfuscatedMessage, wrappedUnknownMessage, source, false, session.Channel);
+            var understands = data.Observer || _languages.CanUnderstand(listener, language.ID);
+            var clear = data.Range <= WhisperClearRange || data.Observer || language.SpeechOverride.RequireSpeech && data.FocusedHearing;
+            var text = clear ? (understands ? message : obscured) : (understands ? obfuscatedMessage : muffledObscured);
+            var identifiable = clear || visible;
+            var wrapped = WrapLanguage(identifiable ? known : unknown, InGameICChatType.Whisper,
+                clear ? name : visible ? nameIdentity : string.Empty, text, language, speech, verb);
+            _chatManager.ChatMessageToOne(ChatChannel.Whisper, text, wrapped, source, false, session.Channel);
         }
 
         _replay.RecordServerMessage(new ChatMessage(ChatChannel.Whisper, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
 
-        var ev = new EntitySpokeEvent(source, message, channel, obfuscatedMessage);
-        RaiseLocalEvent(source, ev, true);
+        var ev = new EntitySpokeEvent(source, message, channel, obfuscatedMessage, language);
+        if (language.SpeechOverride.RequireSpeech)
+            RaiseLocalEvent(source, ev, true);
         if (!hideLog)
             if (originalMessage == message)
             {

@@ -20,6 +20,12 @@ public sealed partial class SatiationDamageComponent : Component
     [DataField(required: true), AutoNetworkedField]
     public Dictionary<ProtoId<SatiationTypePrototype>, SatiationThresholds<DamageSpecifier?>> Satiations;
 
+    /// <summary>Needs damage can stop at critical while nutritional recovery continues.</summary>
+    [DataField] public bool StopDamageAtCritical;
+
+    /// <summary>Whether armor and species resistances apply to this internal damage.</summary>
+    [DataField] public bool IgnoreResistances;
+
     /// <summary>
     /// How often the damage is applied.
     /// </summary>

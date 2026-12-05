@@ -244,7 +244,7 @@ public sealed partial class RespiratorSystem : EntitySystem
     /// </summary>
     private void CanBodyMetabolizeGas(Entity<LungComponent> ent, ref BodyRelayedEvent<CanMetabolizeGasEvent> args)
     {
-        if (args.Args.Handled)
+        if (args.Args.Handled || HasComp<FailedMetabolicFiltersComponent>(args.Body.Owner))
             return;
 
         var solution = _lungSystem.GasToReagent(args.Args.Gas);
@@ -370,7 +370,7 @@ public sealed partial class RespiratorSystem : EntitySystem
 
     private void OnGasInhaled(Entity<LungComponent> ent, ref BodyRelayedEvent<InhaledGasEvent> args)
     {
-        if (args.Args.Handled)
+        if (args.Args.Handled || HasComp<FailedMetabolicFiltersComponent>(args.Body.Owner))
             return;
 
         _atmosSys.Merge(ent.Comp.Air, args.Args.Gas);
@@ -385,6 +385,10 @@ public sealed partial class RespiratorSystem : EntitySystem
 
     private void OnGasExhaled(Entity<LungComponent> ent, ref BodyRelayedEvent<ExhaledGasEvent> args)
     {
+        // Keep the current breath and its reagent solution together until metabolism resumes.
+        if (HasComp<FailedMetabolicFiltersComponent>(args.Body.Owner))
+            return;
+
         _atmosSys.Merge(args.Args.Gas, ent.Comp.Air);
         ent.Comp.Air.Clear();
 

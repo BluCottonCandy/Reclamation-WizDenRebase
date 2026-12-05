@@ -1,0 +1,262 @@
+- type: tile
+  id: FloorCaveDrought
+  name: tiles-cave-drought
+  sprite: /Textures/Tiles/cavedrought.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMS13MetalGrate
+  name: tiles-ms13-metal-grate
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Steel/steel_grate.png
+  variants: 8
+  placementVariants:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  itemDrop: FloorTileItemMetalGrate
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13MetalIndustrial
+  name: tiles-ms13-metal-industrial
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Steel/steel_industrial.png
+  variants: 8
+  placementVariants:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  itemDrop: FloorTileItemMetalIndustrial
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13MetalTile
+  name: tiles-ms13-metal-tile
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Steel/steel_tiles.png
+  variants: 8
+  placementVariants:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  itemDrop: FloorTileItemMetalMS13
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileBrown
+  name: tiles-ms13-tile-brown
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Small/tilebrown.png
+  variants: 8
+  placementVariants:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileConcreteSmall
+  name: tiles-ms13-tile-concrete-small
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Concrete/tileconcretesmall.png
+  variants: 3
+  placementVariants:
+  - 0
+  - 1
+  - 2
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileGreyLarge
+  name: tiles-ms13-tile-grey-large
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Large/tilegreylarge.png
+  variants: 8
+  placementVariants:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13TileWhiteFull
+  name: tiles-ms13-tile-white-full
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Full/tilewhitefull.png
+  variants: 8
+  placementVariants:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13WoodWide
+  name: tiles-ms13-wood-wide
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Wood/wood_wide.png
+  variants: 4
+  placementVariants:
+  - 0
+  - 1
+  - 2
+  - 3
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  itemDrop: FloorTilesItemMS13WoodWide
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMS13WoodWideDamaged
+  name: tiles-ms13-wood-wide-damaged
+  sprite: /Textures/_Nuclear14/Tiles/ms13/Wood/wood_wide_damaged.png
+  variants: 4
+  placementVariants:
+  - 0
+  - 1
+  - 2
+  - 3
+  baseTurf: FloorWasteland
+  isSubfloor: false
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepWood
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorMetalTunnelRusty
+  name: tiles-metal-tunnel-rusty
+  sprite: /Textures/_Nuclear14/Tiles/tunnelrusty.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  deconstructTools:
+  - Prying
+  footstepSounds:
+    collection: N14FootstepMetalHollow
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorWasteland
+  name: tiles-wasteland
+  sprite: /Textures/_Nuclear14/Tiles/wasteland.png
+  variants: 4
+  placementVariants:
+  - 0
+  - 1
+  - 2
+  - 3
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.3
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true

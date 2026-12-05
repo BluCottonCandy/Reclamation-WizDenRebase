@@ -19,7 +19,7 @@ namespace Content.Shared.Nutrition.EntitySystems;
 /// <see cref="GetThresholds">accessible via <typeparamref name="TComp">TComp</typeparamref></see>.
 /// </typeparam>
 /// <remarks>Note that this <b>is not</b> related to <see cref="EntityEffects"/></remarks>
-public abstract partial class BaseSatiationEffectSystem<TComp, T> : EntitySystem where TComp : Component
+public abstract partial class BaseSatiationEffectSystem<TComp, T> : EntitySystem where TComp : Component, new()
 {
     [Dependency] private IGameTiming _timing = default!;
 
@@ -74,6 +74,21 @@ public abstract partial class BaseSatiationEffectSystem<TComp, T> : EntitySystem
         foreach (var type in GetThresholds(entity.Comp).Keys)
         {
             UpdateSatiation(entity, comp, type);
+        }
+    }
+
+    /// <summary>Adopt another species' effects while preserving the character's actual hunger and thirst.</summary>
+    public void ApplySpeciesThresholds(EntityUid uid, EntityPrototype species)
+    {
+        if (!TryComp<TComp>(uid, out var effects) || !TryComp<SatiationComponent>(uid, out var satiation) ||
+            !species.TryComp<TComp>(out var defaults, Factory))
+            return;
+
+        var current = GetThresholds(effects);
+        foreach (var (key, thresholds) in GetThresholds(defaults))
+        {
+            current[key] = new() { Thresholds = new(thresholds.Thresholds) };
+            UpdateSatiation((uid, effects), satiation, key);
         }
     }
 
