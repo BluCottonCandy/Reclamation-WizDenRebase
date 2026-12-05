@@ -2,7 +2,7 @@
 meta:
   format: 7
   category: Map
-  entityCount: 12886
+  entityCount: 12895
 maps:
 - 1
 grids:
@@ -65378,3 +65378,76 @@ entities:
     - type: Transform
       parent: 2
       pos: 10.5,81.5
+- proto: N14RugBlue
+  entities:
+  - uid: 12285
+    components:
+    - type: Transform
+      parent: 2
+      pos: 39.5,40.5
+- proto: N14RugBrownFancy
+  entities:
+  - uid: 3960
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 12.00476,34.158745
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3961
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 11.989759,32.95791
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3962
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 12.019759,43.105194
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 3963
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 12.019759,44.20096
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+- proto: N14RugRed
+  entities:
+  - uid: 12284
+    components:
+    - type: Transform
+      parent: 2
+      pos: 39.5,34.5
+- proto: N14RugYellow
+  entities:
+  - uid: 12283
+    components:
+    - type: Transform
+      parent: 2
+      pos: 39.5,36.5
+- proto: PottedPlant1
+  entities:
+  - uid: 52
+    components:
+    - type: Transform
+      parent: 2
+      pos: -2.6504827,-6.6981936
+- proto: PottedPlant16
+  entities:
+  - uid: 53
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.6307666,-6.682558

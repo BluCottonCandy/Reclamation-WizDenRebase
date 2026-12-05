@@ -165,46 +165,6 @@
       - enum.DoorVisualLayers.Base
 
 - type: entity
-  parent: N14RugMatRubberSingle
-  id: N14RugMatRubber1
-  components:
-  - type: Sprite
-    state: rubber_1
-
-- type: entity
-  parent: N14RugMatRubberSingle
-  id: N14RugMatRubber2
-  components:
-  - type: Sprite
-    state: rubber_2
-
-- type: entity
-  parent: N14RugMatRubberSingle
-  id: N14RugMatRubber3
-  components:
-  - type: Sprite
-    state: rubber_3
-
-- type: entity
-  parent: N14RugBlue
-  id: N14RugMatRubberLarge
-  name: rubber mat
-  description: A large rubber mat.
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
-    state: rug_rubber
-
-- type: entity
-  parent: N14RugMat
-  id: N14RugMatRubberSingle
-  name: rubber mat
-  description: A rubber protective floor mat.
-  components:
-  - type: Sprite
-    state: rubber_single
-
-- type: entity
   parent:
   - N14WallBunkerSlantedIndestructible
   - N14BaseWallSlantedMetalStrong
@@ -335,25 +295,6 @@
   - type: AccessReader
     access:
     - - BOS
-
-- type: entity
-  parent: N14CarpetSingleBase
-  id: N14RugBlue
-  name: rug
-  description: A modern looking blue rug.
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
-    state: rug_blue
-
-- type: entity
-  parent: N14CarpetSingleBase
-  id: N14RugMat
-  name: mat
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Furniture/rugs.rsi
-    state: mat_blank
 
 - type: entity
   parent: N14BaseWallSlanted
@@ -522,30 +463,6 @@
       path: /Audio/Machines/airlock_ext_close.ogg
     denySound:
       path: /Audio/Machines/airlock_deny.ogg
-
-- type: entity
-  id: N14CarpetSingleBase
-  parent: BaseStructure
-  description: Better than the floor.
-  suffix: Mapping
-  abstract: true
-  components:
-  - type: Sprite
-    drawdepth: FloorTiles
-  - type: Physics
-    canCollide: false
-  - type: Fixtures
-  - type: Damageable
-  - type: Destructible
-    thresholds:
-    - trigger: !type:DamageTrigger
-        damage: 10
-      behaviors:
-      - !type:DoActsBehavior
-        acts:
-        - Destruction
-  - type: Injurable
-    damageContainer: Inorganic
 
 - type: entity
   parent: BaseWallIndestructible
