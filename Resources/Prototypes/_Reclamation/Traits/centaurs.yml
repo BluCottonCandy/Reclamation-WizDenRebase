@@ -97,6 +97,8 @@
   description: The result of FEV infection gone horribly wrong. A bloated, multi-headed abomination covered in writhing
     tentacles. Despite their gruesome appearance they frequently travel with super mutant bands.
   components:
+  - type: NPCPathfindingBudget
+    nodesPerUpdate: 225
   - type: Damageable
     damageModifierSet: N14ToughAnimal
   - type: NpcFactionMember

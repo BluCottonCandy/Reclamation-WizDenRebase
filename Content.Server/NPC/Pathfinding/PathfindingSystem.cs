@@ -441,7 +441,12 @@ namespace Content.Server.NPC.Pathfinding
                 (layer, mask) = _physics.GetHardCollision(entity, fixtures);
             }
 
-            return new AStarPathRequest(start, end, flags, range, layer, mask, cancelToken);
+            return new AStarPathRequest(start, end, flags, range, layer, mask, cancelToken)
+            {
+                NodesPerUpdate = TryComp<NPCPathfindingBudgetComponent>(entity, out var budget)
+                    ? Math.Clamp(budget.NodesPerUpdate, 1, NodeLimit)
+                    : null,
+            };
         }
 
         private void SetPathfindingEnabled(bool value)

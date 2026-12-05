@@ -47,6 +47,8 @@
   parent: SimpleSpaceMobBase
   description: A mean looking ghoul.
   components:
+  - type: NPCPathfindingBudget
+    nodesPerUpdate: 225
   - type: NpcFactionMember
     factions:
     - Feral

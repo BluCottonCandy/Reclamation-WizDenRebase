@@ -2,7 +2,7 @@
 meta:
   format: 7
   category: Map
-  entityCount: 15697
+  entityCount: 15722
 maps:
 - 1
 grids:
@@ -106604,3 +106604,145 @@ entities:
     - type: Transform
       parent: 2
       pos: -56.5,50.5
+- proto: N14SpawnMobBloatfly
+  entities:
+  - uid: 27211
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -73.5,-52.5
+  - uid: 27212
+    components:
+    - type: Transform
+      parent: 2
+      pos: -47.5,-38.5
+- proto: N14SpawnMobFeralGhoulReaver
+  entities:
+  - uid: 27219
+    components:
+    - type: Transform
+      parent: 2
+      pos: -46.5,-47.5
+  - uid: 27220
+    components:
+    - type: Transform
+      parent: 2
+      pos: -47.5,-32.5
+  - uid: 27221
+    components:
+    - type: Transform
+      parent: 2
+      pos: -47.5,-29.5
+  - uid: 27222
+    components:
+    - type: Transform
+      parent: 2
+      pos: -47.5,-35.5
+  - uid: 27223
+    components:
+    - type: Transform
+      parent: 2
+      pos: -46.5,-30.5
+  - uid: 27224
+    components:
+    - type: Transform
+      parent: 2
+      pos: -48.5,-30.5
+  - uid: 27225
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -117.5,-39.5
+- proto: N14SpawnMobFeralGhoulRotter
+  entities:
+  - uid: 27226
+    components:
+    - type: Transform
+      parent: 2
+      pos: -124.5,-36.5
+  - uid: 27227
+    components:
+    - type: Transform
+      parent: 2
+      pos: -127.5,-37.5
+- proto: N14SpawnMobGiantAnt
+  entities:
+  - uid: 27230
+    components:
+    - type: Transform
+      parent: 2
+      pos: -54.5,-50.5
+- proto: N14SpawnMobGiantFireAnt
+  entities:
+  - uid: 27231
+    components:
+    - type: Transform
+      parent: 2
+      pos: -37.5,-45.5
+  - uid: 27232
+    components:
+    - type: Transform
+      parent: 2
+      pos: -51.5,-55.5
+- proto: N14SpawnMobRadroach
+  entities:
+  - uid: 27258
+    components:
+    - type: Transform
+      parent: 2
+      pos: -89.5,2.5
+  - uid: 27259
+    components:
+    - type: Transform
+      parent: 2
+      pos: -88.5,1.5
+  - uid: 27260
+    components:
+    - type: Transform
+      parent: 2
+      pos: -69.5,-4.5
+- proto: N14SpawnMobFeralGhoul
+  entities:
+  - uid: 47744
+    components:
+    - type: Transform
+      parent: 2
+      pos: 24.5,32.5
+  - uid: 47745
+    components:
+    - type: Transform
+      parent: 2
+      pos: 32.5,32.5
+  - uid: 47746
+    components:
+    - type: Transform
+      parent: 2
+      pos: 24.5,39.5
+  - uid: 47747
+    components:
+    - type: Transform
+      parent: 2
+      pos: 33.5,24.5
+  - uid: 47748
+    components:
+    - type: Transform
+      parent: 2
+      pos: 53.5,23.5
+  - uid: 47749
+    components:
+    - type: Transform
+      parent: 2
+      pos: 51.5,14.5
+  - uid: 47750
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.5,8.5
+  - uid: 47751
+    components:
+    - type: Transform
+      parent: 2
+      pos: 32.5,6.5
+...

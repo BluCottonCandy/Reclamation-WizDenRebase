@@ -232,6 +232,8 @@
   - BaseSlicingRefinableButchering
   description: A crab with a shell? That's something new.
   components:
+  - type: NPCPathfindingBudget
+    nodesPerUpdate: 225
   - type: Sprite
     drawdepth: Mobs
     layers:

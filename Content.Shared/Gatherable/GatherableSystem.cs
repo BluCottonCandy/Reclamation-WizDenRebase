@@ -35,7 +35,7 @@ public sealed partial class GatherableSystem : EntitySystem
         if (_whitelistSystem.IsWhitelistFailOrNull(gatherable.Comp.ToolWhitelist, args.Used))
             return;
 
-        Gather(gatherable.AsNullable(), args.User);
+        Gather(gatherable.AsNullable(), args.User, args.Used == args.User ? null : args.Used);
     }
 
     /// <summary>
@@ -73,7 +73,7 @@ public sealed partial class GatherableSystem : EntitySystem
         if (!TryComp<GatherableComponent>(args.OtherEntity, out var gatherable))
             return;
 
-        Gather((args.OtherEntity, gatherable), gathering);
+        Gather((args.OtherEntity, gatherable), gathering, gathering);
         gathering.Comp.Amount--;
         Dirty(gathering);
 
@@ -86,7 +86,8 @@ public sealed partial class GatherableSystem : EntitySystem
     /// </summary>
     /// <param name="gathered">The entity that was gathered.</param>
     /// <param name="gatherer">The entity that gathered it.</param>
-    public void Gather(Entity<GatherableComponent?> gathered, EntityUid? gatherer = null)
+    /// <param name="tool">The item or projectile used for tool-specific drops.</param>
+    public void Gather(Entity<GatherableComponent?> gathered, EntityUid? gatherer = null, EntityUid? tool = null)
     {
         if (!Resolve(gathered, ref gathered.Comp))
             return;
@@ -100,12 +101,12 @@ public sealed partial class GatherableSystem : EntitySystem
         if (gathered.Comp.Loot is null)
             return;
 
+        var random = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(gathered));
         foreach (var (tag, table) in gathered.Comp.Loot)
         {
-            if (tag != "All" && gatherer != null && !_tagSystem.HasTag(gatherer.Value, tag))
+            if (tag != "All" && (tool is not { } used || !_tagSystem.HasTag(used, tag)))
                 continue;
 
-            var random = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(gathered));
             foreach (var loot in _entityTable.GetSpawns(table, random))
             {
                 PredictedSpawnAtPosition(loot, pos.Offset(random.NextVector2(gathered.Comp.GatherOffset)));

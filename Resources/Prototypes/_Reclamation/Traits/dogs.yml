@@ -119,6 +119,8 @@
   - HideSpawnMenu
   description: Why are you even reading this?
   components:
+  - type: NPCPathfindingBudget
+    nodesPerUpdate: 225
   - type: NpcFactionMember
     factions:
     - SimpleNeutral
