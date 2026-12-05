@@ -143,7 +143,8 @@ public sealed partial class FloorTileSystem : EntitySystem
 
                 var baseTurf = (ContentTileDefinition) _tileDefinitionManager[tile.Tile.TypeId];
 
-                if (CanPlaceOn(currentTileDefinition, baseTurf))
+                if (CanPlaceOn(currentTileDefinition, baseTurf) ||
+                    (currentTileDefinition.BridgesWater && currentTileDefinition != baseTurf && HasWater(tile, mapGrid)))
                 {
                     if (!_stackSystem.TryUse((uid, stack), 1))
                         continue;
@@ -177,6 +178,18 @@ public sealed partial class FloorTileSystem : EntitySystem
         return tileDef.BaseTurf == baseTurf;
     }
 
+    private bool HasWater(TileRef tile, MapGridComponent grid)
+    {
+        foreach (var uid in _lookup.GetLocalEntitiesIntersecting(tile.GridUid, tile.GridIndices,
+                     flags: LookupFlags.All & ~LookupFlags.Contained, gridComp: grid))
+        {
+            if (HasComp<CoverableWaterComponent>(uid) && Transform(uid).ParentUid == tile.GridUid &&
+                _map.TileIndicesFor(tile.GridUid, grid, Transform(uid).Coordinates) == tile.GridIndices)
+                return true;
+        }
+        return false;
+    }
+
     private static bool CanPlaceOn(ContentTileDefinition tileDef, ContentTileDefinition currentTurf)
     {
         return tileDef.BaseTurf == currentTurf.ID
@@ -195,7 +208,11 @@ public sealed partial class FloorTileSystem : EntitySystem
         var variant = _tile.PickVariant(tileDef, random);
 
         var tileRef = _map.GetTileRef(gridUid, mapGrid, location.Offset(new Vector2(offset, offset)));
-        _tile.ReplaceTile(tileRef, tileDef, gridUid, mapGrid, variant: variant);
+        if (_tile.ReplaceTile(tileRef, tileDef, gridUid, mapGrid, variant: variant) && !tileDef.IsSubFloor)
+        {
+            var placed = new FinishedFloorPlacedEvent(tileRef);
+            RaiseLocalEvent(ref placed);
+        }
 
         _audio.PlayPredicted(placeSound, location, user);
     }

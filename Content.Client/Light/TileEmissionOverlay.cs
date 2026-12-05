@@ -67,7 +67,7 @@ public sealed partial class TileEmissionOverlay : Overlay
                 var gridInvMatrix = _xformSystem.GetInvWorldMatrix(grid);
                 var localBounds = gridInvMatrix.TransformBox(bounds);
                 _entities.Clear();
-                _lookup.GetLocalEntitiesIntersecting(grid.Owner, localBounds, _entities);
+                _lookup.GetLocalEntitiesIntersecting(grid.Owner, localBounds, _entities, LookupFlags.All & ~LookupFlags.Contained);
 
                 if (_entities.Count == 0)
                     continue;

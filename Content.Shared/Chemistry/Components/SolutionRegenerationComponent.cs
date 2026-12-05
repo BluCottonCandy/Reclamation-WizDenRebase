@@ -23,6 +23,10 @@ public sealed partial class SolutionRegenerationComponent : Component
     [DataField]
     public TimeSpan Duration = TimeSpan.FromSeconds(1);
 
+    /// <summary>Start the refill timer when liquid is drawn and stop it when the solution is full.</summary>
+    [DataField]
+    public bool RefillOnDrain;
+
     /// <summary>
     /// The time when the next regeneration will occur.
     /// </summary>
@@ -30,3 +34,7 @@ public sealed partial class SolutionRegenerationComponent : Component
     [AutoPausedField, AutoNetworkedField]
     public TimeSpan NextRegenTime;
 }
+
+/// <summary>Marks solutions whose refill timer is running. Rebuilt from their contents on load.</summary>
+[RegisterComponent, UnsavedComponent]
+public sealed partial class ActiveSolutionRegenerationComponent : Component;

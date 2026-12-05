@@ -1,7 +1,5 @@
 using Content.Shared.Chemistry.Components;
-using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.FixedPoint;
-using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Chemistry.EntitySystems;
@@ -16,22 +14,65 @@ public sealed partial class SolutionRegenerationSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<SolutionRegenerationComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<SolutionRegenerationComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<SolutionRegenerationComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<SolutionRegenerationComponent, SolutionChangedEvent>(OnSolutionChanged);
     }
 
     private void OnMapInit(Entity<SolutionRegenerationComponent> ent, ref MapInitEvent args)
     {
+        if (ent.Comp.RefillOnDrain)
+            return;
+
         ent.Comp.NextRegenTime = _timing.CurTime + ent.Comp.Duration;
 
         Dirty(ent);
+    }
+
+    private void OnStartup(Entity<SolutionRegenerationComponent> ent, ref ComponentStartup args)
+    {
+        if (!ent.Comp.RefillOnDrain)
+            EnsureComp<ActiveSolutionRegenerationComponent>(ent);
+        else if (TryComp<SolutionComponent>(ent, out var solution))
+            RefreshRefill(ent, solution);
+    }
+
+    private void OnShutdown(Entity<SolutionRegenerationComponent> ent, ref ComponentShutdown args)
+    {
+        if (!TerminatingOrDeleted(ent))
+            RemCompDeferred<ActiveSolutionRegenerationComponent>(ent);
+    }
+
+    private void OnSolutionChanged(Entity<SolutionRegenerationComponent> ent, ref SolutionChangedEvent args)
+    {
+        if (ent.Comp.RefillOnDrain && ent.Owner == args.Solution.Owner && !TerminatingOrDeleted(ent))
+            RefreshRefill(ent, args.Solution.Comp);
+    }
+
+    private void RefreshRefill(Entity<SolutionRegenerationComponent> ent, SolutionComponent solution)
+    {
+        if (solution.Solution.AvailableVolume <= 0)
+        {
+            RemCompDeferred<ActiveSolutionRegenerationComponent>(ent);
+            return;
+        }
+
+        if (EnsureComp<ActiveSolutionRegenerationComponent>(ent, out _))
+            return;
+
+        if (ent.Comp.NextRegenTime <= _timing.CurTime)
+        {
+            ent.Comp.NextRegenTime = _timing.CurTime + ent.Comp.Duration;
+            Dirty(ent);
+        }
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        // TODO: SolutionRegenerationComponent on Solution Entities!
-        var query = EntityQueryEnumerator<SolutionRegenerationComponent, SolutionComponent>();
-        while (query.MoveNext(out var uid, out var regen, out var solution))
+        var query = EntityQueryEnumerator<ActiveSolutionRegenerationComponent, SolutionRegenerationComponent, SolutionComponent>();
+        while (query.MoveNext(out var uid, out _, out var regen, out var solution))
         {
             if (_timing.CurTime < regen.NextRegenTime)
                 continue;

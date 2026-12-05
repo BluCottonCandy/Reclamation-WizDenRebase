@@ -45,13 +45,15 @@ public sealed partial class FloorOcclusionSystem : SharedFloorOcclusionSystem
 
     private void SetShader(Entity<SpriteComponent?> sprite, bool enabled)
     {
-        if (!_spriteQuery.Resolve(sprite.Owner, ref sprite.Comp, false))
+        // The initial network state can arrive before the sprite has initialized its shader list.
+        // ComponentStartup applies the current collision state after initialization.
+        if (!_spriteQuery.Resolve(sprite.Owner, ref sprite.Comp, false) ||
+            sprite.Comp.LifeStage < ComponentLifeStage.Initialized)
             return;
-
-        var shader = ProtoMan.Index(HorizontalCut).Instance();
 
         if (enabled)
         {
+            var shader = ProtoMan.Index(HorizontalCut).Instance();
             _sprite.SetPostShader(sprite, new SpriteComponent.PostShaderArgs(ContentPostShaderIds.FloorOcclusion, shader)
             {
                 Before = ContentPostShaderIds.BeforeOutlines,

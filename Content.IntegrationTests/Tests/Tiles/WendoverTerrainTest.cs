@@ -1,6 +1,7 @@
 using System.Linq;
 using System;
 using Content.IntegrationTests.Fixtures;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Mining.Components;
@@ -38,6 +39,20 @@ public sealed class WendoverTerrainTest : GameTest
                 var wall = maps.GetAnchoredEntities(grid, new Vector2i(wallX, wallY))
                     .Single(e => SComp<MetaDataComponent>(e).EntityPrototype?.ID == wallPrototype);
                 Assert.That(SComp<PhysicsComponent>(wall).CanCollide, Is.True);
+                var pools = SEntMan.AllEntityQueryEnumerator<SolutionRegenerationComponent, TransformComponent>();
+                var fullPools = 0;
+                var refilling = 0;
+                while (pools.MoveNext(out var pool, out var regeneration, out var transform))
+                {
+                    if (!regeneration.RefillOnDrain || transform.GridUid != grid.Owner)
+                        continue;
+
+                    fullPools++;
+                    if (SEntMan.HasComponent<ActiveSolutionRegenerationComponent>(pool))
+                        refilling++;
+                }
+                Assert.That(fullPools, Is.EqualTo(level switch { "surface" => 30495, "vault" => 2000, _ => 84 }));
+                Assert.That(refilling, Is.Zero);
                 if (level == "vault")
                 {
                     var deposit = maps.GetAnchoredEntities(grid, new Vector2i(-14, 57))

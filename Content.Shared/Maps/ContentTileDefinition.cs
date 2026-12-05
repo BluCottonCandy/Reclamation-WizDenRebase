@@ -54,6 +54,10 @@ public sealed partial class ContentTileDefinition : IPrototype, IInheritingProto
     [DataField]
     public bool AcceptsFlooring { get; private set; }
 
+    /// <summary>This support can be built over exposed water even if the bed is already floored.</summary>
+    [DataField]
+    public bool BridgesWater { get; private set; }
+
     [DataField]
     public HashSet<ProtoId<ToolQualityPrototype>> DeconstructTools = new();
 
