@@ -1,0 +1,8 @@
+- type: tile
+  id: WendoverBridgeLattice
+  parent: Lattice
+  name: tiles-wendover-bridge-lattice
+  baseTurf: WaterDeep
+  baseWhitelist: [WaterMedium, WaterShallow, WaterRiver, FloorSwampland]
+  acceptsFlooring: true
+  isSpace: false

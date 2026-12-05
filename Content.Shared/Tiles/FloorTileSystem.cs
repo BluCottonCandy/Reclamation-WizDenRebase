@@ -143,7 +143,7 @@ public sealed partial class FloorTileSystem : EntitySystem
 
                 var baseTurf = (ContentTileDefinition) _tileDefinitionManager[tile.Tile.TypeId];
 
-                if (CanPlaceOn(currentTileDefinition, baseTurf.ID))
+                if (CanPlaceOn(currentTileDefinition, baseTurf))
                 {
                     if (!_stackSystem.TryUse((uid, stack), 1))
                         continue;
@@ -177,17 +177,11 @@ public sealed partial class FloorTileSystem : EntitySystem
         return tileDef.BaseTurf == baseTurf;
     }
 
-    private bool CanPlaceOn(ContentTileDefinition tileDef, ProtoId<ContentTileDefinition> currentTurfId)
+    private static bool CanPlaceOn(ContentTileDefinition tileDef, ContentTileDefinition currentTurf)
     {
-        //Check exact BaseTurf match
-        if (tileDef.BaseTurf == currentTurfId)
-            return true;
-
-        // Check whitelist match
-        if (tileDef.BaseWhitelist.Count > 0 && tileDef.BaseWhitelist.Contains(currentTurfId))
-            return true;
-
-        return false;
+        return tileDef.BaseTurf == currentTurf.ID
+            || tileDef.BaseWhitelist.Contains(currentTurf.ID)
+            || (currentTurf.AcceptsFlooring && !tileDef.IsSubFloor);
     }
 
     private void PlaceAt(EntityUid user, EntityUid gridUid, MapGridComponent mapGrid, EntityCoordinates location,

@@ -15,5 +15,6 @@ tiles-wasteland-swamp-top-left-corner = wasteland swamp top left corner
 tiles-wasteland-swamp-top-right = wasteland swamp top right
 tiles-wasteland-swamp-top-right-corner = wasteland swamp top right corner
 tiles-water-deep = water deep
+tiles-wendover-bridge-lattice = bridge lattice
 tiles-water-medium = water medium
 tiles-water-shallow = water shallow

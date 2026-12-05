@@ -48,6 +48,12 @@ public sealed partial class ContentTileDefinition : IPrototype, IInheritingProto
     [DataField]
     public List<ProtoId<ContentTileDefinition>> BaseWhitelist { get; private set; } = new();
 
+    /// <summary>
+    /// Finished flooring can cover this terrain. Tile history restores it when the flooring is lifted.
+    /// </summary>
+    [DataField]
+    public bool AcceptsFlooring { get; private set; }
+
     [DataField]
     public HashSet<ProtoId<ToolQualityPrototype>> DeconstructTools = new();
 
@@ -109,6 +115,16 @@ public sealed partial class ContentTileDefinition : IPrototype, IInheritingProto
     /// </summary>
     [DataField]
     public float? MobFriction { get; private set; }
+
+    /// <summary>
+    /// On these tiles loose-object friction is independent of walking. Values supplied for
+    /// characters replace their ground movement coefficients, as on Reclamation terrain.
+    /// </summary>
+    [DataField]
+    public bool IndependentMobMovement { get; private set; }
+
+    [DataField]
+    public float? MobFrictionNoInput { get; private set; }
 
     /// <summary>
     /// Accel override for mob mover in <see cref="SharedMoverController"/>

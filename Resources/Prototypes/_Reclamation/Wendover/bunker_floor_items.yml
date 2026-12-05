@@ -75,6 +75,9 @@
     - FloorMS13WoodWide
   - type: Stack
     stackType: FloorTilesItemMS13WoodWide
+  - type: Construction
+    graph: N14TilesWood
+    node: WoodWide
 
 - type: stack
   id: FloorTilesItemMS13WoodWide

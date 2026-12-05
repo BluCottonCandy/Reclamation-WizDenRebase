@@ -45,6 +45,7 @@
   - type: FloorTile
     outputs:
     - Lattice
+    - WendoverBridgeLattice
     - FloorReinforced
   - type: StaticPrice
     price: 0

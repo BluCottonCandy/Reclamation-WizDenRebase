@@ -49,6 +49,7 @@
     - Prying
     - Slicing
     - Sawing
+      - Axing
   - type: ToolTileCompatible
   - type: Prying
   - type: UseDelay

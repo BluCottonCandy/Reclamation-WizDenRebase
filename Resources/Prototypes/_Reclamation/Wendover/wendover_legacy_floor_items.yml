@@ -1,0 +1,620 @@
+- type: entity
+  parent: FloorTileItemAstroGrass
+  id: WendoverFloorTileItemAstroGrass
+  name: astro-grass
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorAstroGrass
+  - type: Stack
+    stackType: WendoverFloorTileAstroGrass
+
+- type: entity
+  parent: FloorTileItemBlue
+  id: WendoverFloorTileItemBlue
+  name: blue tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorBlue
+  - type: Stack
+    stackType: WendoverFloorTileBlue
+
+- type: entity
+  parent: FloorTileItemBCircuit
+  id: WendoverFloorTileItemBCircuit
+  name: blue circuit floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorBlueCircuit
+  - type: Stack
+    stackType: WendoverFloorTileBCircuit
+
+- type: entity
+  parent: FloorTileItemConcrete
+  id: WendoverFloorTileItemConcrete
+  name: concrete tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - FloorConcrete
+  - type: Stack
+    stackType: WendoverFloorTileConcrete
+
+- type: entity
+  parent: FloorTileItemDark
+  id: WendoverFloorTileItemDark
+  name: dark tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorDark
+  - type: Stack
+    stackType: WendoverFloorTileDark
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemDirt
+  name: dirt tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverFloorDirt
+  - type: Stack
+    stackType: FloorTileDirt
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Tiles/tiles.rsi
+    state: dirt
+  - type: Item
+    heldPrefix: dirt
+    sprite: Nyanotrasen/Objects/Tiles/tiles.rsi
+
+- type: entity
+  parent: FloorTileItemSteel
+  id: FloorTileItemElevatorShaft
+  name: elevator shaft tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorElevatorShaft
+  - type: Stack
+    stackType: FloorTileElevatorShaft
+  - type: Sprite
+    state: dark
+  - type: Item
+    heldPrefix: dark
+
+- type: entity
+  parent: FloorTileItemFreezer
+  id: WendoverFloorTileItemFreezer
+  name: freezer tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorFreezer
+  - type: Stack
+    stackType: WendoverFloorTileFreezer
+
+- type: entity
+  parent: FloorTileItemGold
+  id: WendoverFloorTileItemGold
+  name: gold floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorGold
+  - type: Stack
+    stackType: WendoverFloorTileGold
+
+- type: entity
+  parent: FloorTileItemGrass
+  id: WendoverFloorTileItemGrass
+  name: grass tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorGrass
+  - type: Stack
+    stackType: WendoverFloorTileGrass
+
+- type: entity
+  parent: FloorTileItemGrassJungle
+  id: WendoverFloorTileItemGrassJungle
+  name: jungle grass tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorGrassJungle
+  - type: Stack
+    stackType: WendoverFloorTileGrassJungle
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemGrayConcrete
+  name: gray concrete tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorGrayConcrete
+  - type: Stack
+    stackType: FloorTileGrayConcrete
+  - type: Sprite
+    state: grayconcrete
+  - type: Item
+    heldPrefix: generic
+
+- type: entity
+  parent: FloorTileItemGCircuit
+  id: WendoverFloorTileItemGCircuit
+  name: green circuit floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorGreenCircuit
+  - type: Stack
+    stackType: WendoverFloorTileGCircuit
+
+- type: entity
+  parent: FloorTileItemGym
+  id: WendoverFloorTileItemGym
+  name: gym floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorGym
+  - type: Stack
+    stackType: WendoverFloorTileStackGym
+
+- type: entity
+  parent: FloorTileItemKitchen
+  id: WendoverFloorTileItemKitchen
+  name: kitchen tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorKitchen
+  - type: Stack
+    stackType: WendoverFloorTileKitchen
+
+- type: entity
+  parent: FloorTileItemLaundry
+  id: WendoverFloorTileItemLaundry
+  name: laundry tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorLaundry
+  - type: Stack
+    stackType: WendoverFloorTileLaundry
+
+- type: entity
+  parent: FloorTileItemLino
+  id: WendoverFloorTileItemLino
+  name: linoleum floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorLino
+  - type: Stack
+    stackType: WendoverFloorTileLino
+
+- type: entity
+  parent: FloorTileItemMetalDiamond
+  id: WendoverFloorTileItemMetalDiamond
+  name: steel tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorMetalDiamond
+  - type: Stack
+    stackType: WendoverFloorTileMetalDiamond
+
+- type: entity
+  parent: FloorTileItemSteel
+  id: FloorTileItemMiningDark
+  name: dark mining tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorMiningDark
+  - type: Stack
+    stackType: FloorTileMiningDark
+  - type: Sprite
+    state: miningdark
+  - type: Item
+    heldPrefix: miningdark
+
+- type: entity
+  parent: FloorTileItemMowedAstroGrass
+  id: WendoverFloorTileItemMowedAstroGrass
+  name: mowed astro-grass
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorMowedAstroGrass
+  - type: Stack
+    stackType: WendoverFloorTileAstroGrass
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemOldConcrete
+  name: old concrete tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorOldConcrete
+  - type: Stack
+    stackType: FloorTileOldConcrete
+  - type: Sprite
+    state: oldconcrete
+  - type: Item
+    heldPrefix: generic
+
+- type: entity
+  parent: FloorTileItemSteel
+  id: FloorTileItemReinforced
+  name: reinforced tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorReinforced
+  - type: Stack
+    stackType: FloorTileReinforced
+  - type: Sprite
+    state: reinforced
+  - type: Item
+    heldPrefix: reinforced
+
+- type: entity
+  parent: FloorTileItemShuttleOrange
+  id: WendoverFloorTileItemShuttleOrange
+  name: orange shuttle floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorShuttleOrange
+  - type: Stack
+    stackType: WendoverFloorTileStackShuttleOrange
+
+- type: entity
+  parent: FloorTileItemShuttleRed
+  id: WendoverFloorTileItemShuttleRed
+  name: red shuttle floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorShuttleRed
+  - type: Stack
+    stackType: WendoverFloorTileStackShuttleRed
+
+- type: entity
+  parent: FloorTileItemSnow
+  id: WendoverFloorTileItemSnow
+  name: snow tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorSnow
+  - type: Stack
+    stackType: WendoverFloorTileSnow
+
+- type: entity
+  parent: FloorTileItemSteel
+  id: WendoverFloorTileItemSteel
+  name: steel tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorSteel
+  - type: Stack
+    stackType: WendoverFloorTileSteel
+
+- type: entity
+  parent: FloorTileItemSteelCheckerLight
+  id: WendoverFloorTileItemSteelCheckerLight
+  name: steel light checker tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorSteelCheckerLight
+  - type: Stack
+    stackType: WendoverFloorTileItemSteelCheckerLightStack
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemDirty
+  name: dirty tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorSteelDirty
+  - type: Stack
+    stackType: FloorTileDirty
+  - type: Sprite
+    state: dirty
+  - type: Item
+    heldPrefix: dirty
+
+- type: entity
+  parent: FloorTileItemSteel
+  id: FloorTileItemTechmaint
+  name: techmaint floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorTechMaint
+  - type: Stack
+    stackType: FloorTileTechmaint
+  - type: Sprite
+    state: techfloor
+  - type: Item
+    heldPrefix: dark
+
+- type: entity
+  parent: FloorTileItemSteelMaint
+  id: WendoverFloorTileItemSteelMaint
+  name: steel maint floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorTechMaint2
+  - type: Stack
+    stackType: WendoverFloorTileSteelMaint
+
+- type: entity
+  parent: FloorTileItemWhite
+  id: WendoverFloorTileItemWhite
+  name: white tile
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorWhite
+  - type: Stack
+    stackType: WendoverFloorTileWhite
+
+- type: entity
+  parent: FloorTileItemWood
+  id: WendoverFloorTileItemWood
+  name: wood floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorWood
+  - type: Stack
+    stackType: WendoverFloorTileWood
+
+- type: entity
+  parent: FloorTileItemWoodLarge
+  id: WendoverFloorTileItemWoodLarge
+  name: large wood floor
+  components:
+  - type: FloorTile
+    outputs:
+    - WendoverPlating
+    - WendoverFloorWoodLarge
+  - type: Stack
+    stackType: WendoverFloorTileWoodLarge
+
+- type: stack
+  id: WendoverFloorTileAstroGrass
+  name: reclamation-stack-wendoverfloortileastrograss
+  spawn: WendoverFloorTileItemMowedAstroGrass
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileBlue
+  name: reclamation-stack-wendoverfloortileblue
+  spawn: WendoverFloorTileItemBlue
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileBCircuit
+  name: reclamation-stack-wendoverfloortilebcircuit
+  spawn: WendoverFloorTileItemBCircuit
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileConcrete
+  name: reclamation-stack-wendoverfloortileconcrete
+  spawn: WendoverFloorTileItemConcrete
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileDark
+  name: reclamation-stack-wendoverfloortiledark
+  spawn: WendoverFloorTileItemDark
+  maxCount: 30
+
+- type: stack
+  id: FloorTileDirt
+  name: reclamation-stack-floortiledirt
+  spawn: FloorTileItemDirt
+  maxCount: 30
+
+- type: stack
+  id: FloorTileElevatorShaft
+  name: reclamation-stack-floortileelevatorshaft
+  spawn: FloorTileItemElevatorShaft
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileFreezer
+  name: reclamation-stack-wendoverfloortilefreezer
+  spawn: WendoverFloorTileItemFreezer
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileGold
+  name: reclamation-stack-wendoverfloortilegold
+  spawn: WendoverFloorTileItemGold
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileGrass
+  name: reclamation-stack-wendoverfloortilegrass
+  spawn: WendoverFloorTileItemGrass
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileGrassJungle
+  name: reclamation-stack-wendoverfloortilegrassjungle
+  spawn: WendoverFloorTileItemGrassJungle
+  maxCount: 30
+
+- type: stack
+  id: FloorTileGrayConcrete
+  name: reclamation-stack-floortilegrayconcrete
+  spawn: FloorTileItemGrayConcrete
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileGCircuit
+  name: reclamation-stack-wendoverfloortilegcircuit
+  spawn: WendoverFloorTileItemGCircuit
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileStackGym
+  name: reclamation-stack-wendoverfloortilestackgym
+  spawn: WendoverFloorTileItemGym
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileKitchen
+  name: reclamation-stack-wendoverfloortilekitchen
+  spawn: WendoverFloorTileItemKitchen
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileLaundry
+  name: reclamation-stack-wendoverfloortilelaundry
+  spawn: WendoverFloorTileItemLaundry
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileLino
+  name: reclamation-stack-wendoverfloortilelino
+  spawn: WendoverFloorTileItemLino
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileMetalDiamond
+  name: reclamation-stack-wendoverfloortilemetaldiamond
+  spawn: WendoverFloorTileItemMetalDiamond
+  maxCount: 30
+
+- type: stack
+  id: FloorTileMiningDark
+  name: reclamation-stack-floortileminingdark
+  spawn: FloorTileItemMiningDark
+  maxCount: 30
+
+- type: stack
+  id: FloorTileOldConcrete
+  name: reclamation-stack-floortileoldconcrete
+  spawn: FloorTileItemOldConcrete
+  maxCount: 30
+
+- type: stack
+  id: FloorTileReinforced
+  name: reclamation-stack-floortilereinforced
+  spawn: FloorTileItemReinforced
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileStackShuttleOrange
+  name: reclamation-stack-wendoverfloortilestackshuttleorange
+  spawn: WendoverFloorTileItemShuttleOrange
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileStackShuttleRed
+  name: reclamation-stack-wendoverfloortilestackshuttlered
+  spawn: WendoverFloorTileItemShuttleRed
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileSnow
+  name: reclamation-stack-wendoverfloortilesnow
+  spawn: WendoverFloorTileItemSnow
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileSteel
+  name: reclamation-stack-wendoverfloortilesteel
+  spawn: WendoverFloorTileItemSteel
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileItemSteelCheckerLightStack
+  name: reclamation-stack-wendoverfloortileitemsteelcheckerlightstack
+  spawn: WendoverFloorTileItemSteelCheckerLight
+  maxCount: 30
+
+- type: stack
+  id: FloorTileDirty
+  name: reclamation-stack-floortiledirty
+  spawn: FloorTileItemDirty
+  maxCount: 30
+
+- type: stack
+  id: FloorTileTechmaint
+  name: reclamation-stack-floortiletechmaint
+  spawn: FloorTileItemTechmaint
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileSteelMaint
+  name: reclamation-stack-wendoverfloortilesteelmaint
+  spawn: WendoverFloorTileItemSteelMaint
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileWhite
+  name: reclamation-stack-wendoverfloortilewhite
+  spawn: WendoverFloorTileItemWhite
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileWood
+  name: reclamation-stack-wendoverfloortilewood
+  spawn: WendoverFloorTileItemWood
+  maxCount: 30
+
+- type: stack
+  id: WendoverFloorTileWoodLarge
+  name: reclamation-stack-wendoverfloortilewoodlarge
+  spawn: WendoverFloorTileItemWoodLarge
+  maxCount: 30

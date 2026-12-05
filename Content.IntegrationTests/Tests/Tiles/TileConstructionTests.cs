@@ -121,4 +121,49 @@ public sealed class TileConstructionTests : InteractionTest
         AssertGridCount(1);
         await AssertEntityLookup((FloorItem, 1));
     }
+
+    [TestCase("FloorTileItemSteel", "FloorSteel")]
+    [TestCase("FloorTileItemWoodOak", "FloorWoodOak")]
+    public async Task PryFloorOffWastelandRoad(string stack, string flooring)
+    {
+        const string road = "FloorMS13ConcreteIndustrial";
+        await SetTile(road);
+        await InteractUsing(stack);
+        await AssertTile(flooring);
+        await InteractUsing(Pry);
+        await AssertTile(road);
+        await AssertEntityLookup((stack, 1));
+    }
+
+    [Test]
+    public async Task ShovelWendoverDirt()
+    {
+        await SetTile("WendoverFloorDirt");
+        await InteractUsing("Shovel");
+        await AssertTile("WendoverPlating");
+        await AssertEntityLookup(("FloorTileItemDirt", 1));
+
+        await SetTile("FloorDirt");
+        await InteractUsing("Shovel");
+        await AssertTile("FloorDirt");
+    }
+
+    [TestCase("WaterDeep", "FloorTileItemSteel", "FloorSteel")]
+    [TestCase("WaterRiver", "FloorTileItemWoodOak", "FloorWoodOak")]
+    public async Task BridgeNeedsSupport(string water, string stack, string flooring)
+    {
+        await SetTile(water);
+        await InteractUsing(stack);
+        await AssertTile(water);
+        Assert.That(HandSys.GetActiveItem((SEntMan.GetEntity(Player), Hands)), Is.Not.Null);
+
+        await InteractUsing(Rod);
+        await AssertTile("WendoverBridgeLattice");
+        await InteractUsing(stack);
+        await AssertTile(flooring);
+        await InteractUsing(Pry);
+        await AssertTile("WendoverBridgeLattice");
+        await InteractUsing(Cut);
+        await AssertTile(water);
+    }
 }
