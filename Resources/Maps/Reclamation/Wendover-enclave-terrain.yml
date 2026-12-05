@@ -2,7 +2,7 @@
 meta:
   format: 7
   category: Map
-  entityCount: 12893
+  entityCount: 12895
 maps:
 - 1
 grids:
@@ -65437,3 +65437,17 @@ entities:
     - type: Transform
       parent: 2
       pos: 39.5,36.5
+- proto: PottedPlant1
+  entities:
+  - uid: 52
+    components:
+    - type: Transform
+      parent: 2
+      pos: -2.6504827,-6.6981936
+- proto: PottedPlant16
+  entities:
+  - uid: 53
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.6307666,-6.682558

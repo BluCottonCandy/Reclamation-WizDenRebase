@@ -2,7 +2,7 @@
 meta:
   format: 7
   category: Map
-  entityCount: 18826
+  entityCount: 18888
 maps:
 - 1
 grids:
@@ -128122,4 +128122,621 @@ entities:
       anchored: False
     - type: Physics
       bodyType: Dynamic
+- proto: PottedPlant0
+  entities:
+  - uid: 47724
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -160.5,-74.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant1
+  entities:
+  - uid: 44976
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.2832344,65.79908
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44977
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.2475157,22.197308
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant10
+  entities:
+  - uid: 44978
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.768021,7.104537
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant12
+  entities:
+  - uid: 44979
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 84.5,12.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47712
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -158.5,-91.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47714
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -146.5,-91.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47727
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -145.5,-66.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant13
+  entities:
+  - uid: 47713
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -154.5,-91.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant14
+  entities:
+  - uid: 44980
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -1.1367314,7.104067
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47715
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -160.5,-84.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant16
+  entities:
+  - uid: 47708
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -156.5,-76.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant17
+  entities:
+  - uid: 44981
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -29.786434,56.379246
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44982
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.4026852,53.295837
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44983
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.4351563,53.294197
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47711
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -138.5,-88.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47721
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -140.5,-81.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant18
+  entities:
+  - uid: 44984
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.739757,9.828079
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant19
+  entities:
+  - uid: 47710
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -166.5,-89.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant2
+  entities:
+  - uid: 44985
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -19.5,7.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47718
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -160.5,-76.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant20
+  entities:
+  - uid: 47725
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -162.5,-73.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant21
+  entities:
+  - uid: 44986
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.783846,12.994682
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44987
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -0.5,22.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44988
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 91.5,7.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44989
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 71.5,13.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44990
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 80.5,19.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44991
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 24.5,35.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44992
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 88.5,22.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44993
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 88.501465,25.983192
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47717
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -151.5,-85.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant22
+  entities:
+  - uid: 44994
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 90.5,16.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44995
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 95.5,24.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44996
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 92.0114,36.19749
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 44997
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -19.5,2
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant23
+  entities:
+  - uid: 44998
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.6540303,8.868656
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant26
+  entities:
+  - uid: 47726
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -173.5,-73.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant4
+  entities:
+  - uid: 47709
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -166.5,-85.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47716
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -144.5,-76.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant5
+  entities:
+  - uid: 44999
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 26.5,38.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47722
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -140.5,-72.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant6
+  entities:
+  - uid: 45000
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 93.5,9.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45001
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 95.5,9.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45002
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 88.5,12.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45003
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 88.5,14.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45004
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 86.5,18.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45005
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 86.5,16.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45006
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 88.5,31.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45007
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 86.5,36.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45008
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 88.5,36.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45009
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 86.5,40.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45010
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 88.5,40.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45011
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 88.5,44.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45012
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 86.5,44.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45013
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 86.5,9.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45014
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 88.5,9.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 45015
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: 86.5,31.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 47723
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -140.5,-74.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant7
+  entities:
+  - uid: 47719
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -146.5,-85.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant8
+  entities:
+  - uid: 47720
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -150.5,-91.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14PlantpotDirty1
+  entities:
+  - uid: 25341
+    mapInit: true
+    components:
+    - type: Transform
+      parent: 2
+      pos: -45.532337,-38.424877
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot
+          ent: 25342
+          showEnts: False
+          occludes: True
+- proto: N14IDKeyGold
+  entities:
+  - uid: 25342
+    mapInit: true
+    components:
+    - type: MetaData
+      name: key
+    - type: Transform
+      parent: 25341
+    - type: Access
+      tags:
+      - IronKey
+      - BronzeKey
+      - BrassKey
+      - SilverKey
+    - type: EmitSoundOnCollide
+      nextSound: -18170.648496
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
 ...

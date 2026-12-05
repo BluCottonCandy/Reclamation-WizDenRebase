@@ -1,5 +1,6 @@
 using System.Linq;
 using System;
+using System.Collections.Generic;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Cargo.Systems;
 using Content.Shared.Chemistry.Components;
@@ -10,6 +11,7 @@ using Content.Shared.Light.EntitySystems;
 using Content.Shared.Mining.Components;
 using Content.Shared.Foldable;
 using Content.Shared.Storage;
+using Content.Shared.Storage.Components;
 using Content.Shared.Weather;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
@@ -58,6 +60,28 @@ public sealed class WendoverTerrainTest : GameTest
                 }
                 Assert.That(fullPools, Is.EqualTo(level switch { "surface" => 30495, "vault" => 2000, _ => 84 }));
                 Assert.That(refilling, Is.Zero);
+                var plantCount = 0;
+                var hiddenItems = new List<(string, string)>();
+                var pots = SEntMan.AllEntityQueryEnumerator<SecretStashComponent, TransformComponent, MetaDataComponent>();
+                while (pots.MoveNext(out var stash, out var potTransform, out var metadata))
+                {
+                    if (potTransform.GridUid != grid.Owner || metadata.EntityPrototype?.ID is not { } potId
+                        || !(potId.StartsWith("N14Plantpot") || potId.StartsWith("PottedPlant")))
+                        continue;
+
+                    plantCount++;
+                    if (stash.ItemContainer.ContainedEntity is { } item)
+                        hiddenItems.Add((potId, SComp<MetaDataComponent>(item).EntityPrototype!.ID));
+                }
+                // The remaining vault plant (UID 25358) contains a filled Jet inhaler and belongs with the chemistry port.
+                Assert.That(plantCount, Is.EqualTo(level switch { "surface" => 58, "vault" => 61, _ => 2 }));
+                (string, string)[] expectedItems = level switch
+                {
+                    "surface" => [("N14Plantpot1", "N14HandheldHealthAnalyzer"), ("N14PlantpotBroken4", "RainbowCannabisSeeds"), ("PottedPlant18", "Shiv")],
+                    "vault" => [("N14PlantpotDirty1", "N14IDKeyGold")],
+                    _ => [],
+                };
+                Assert.That(hiddenItems, Is.EquivalentTo(expectedItems));
                 var rugTile = level switch
                 {
                     "surface" => new Vector2i(-88, 221),

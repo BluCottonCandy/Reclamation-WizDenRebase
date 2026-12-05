@@ -2,7 +2,7 @@
 meta:
   format: 7
   category: Map
-  entityCount: 103446
+  entityCount: 103507
 maps:
 - 1
 grids:
@@ -589913,3 +589913,431 @@ entities:
     - type: Transform
       parent: 1
       pos: -112.5,12.5
+- proto: N14Plantpot1
+  entities:
+  - uid: 130488
+    components:
+    - type: Transform
+      parent: 1
+      pos: 77.5,13.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot
+          ent: 130489
+          showEnts: False
+          occludes: True
+- proto: N14Plantpot2
+  entities:
+  - uid: 134676
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,-40.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 134677
+    components:
+    - type: Transform
+      parent: 1
+      pos: -43.81785,-197.22089
+- proto: N14Plantpot3
+  entities:
+  - uid: 134678
+    components:
+    - type: Transform
+      parent: 1
+      pos: 106.78638,33.17026
+- proto: N14Plantpot4
+  entities:
+  - uid: 134679
+    components:
+    - type: Transform
+      parent: 1
+      pos: 6.5,-30.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14Plantpot5
+  entities:
+  - uid: 134680
+    components:
+    - type: Transform
+      parent: 1
+      pos: 77.5,19.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14PlantpotBroken1
+  entities:
+  - uid: 134681
+    components:
+    - type: Transform
+      parent: 1
+      pos: -74.00697,216.67207
+  - uid: 134682
+    components:
+    - type: Transform
+      parent: 1
+      pos: 46.5,-58.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 134683
+    components:
+    - type: Transform
+      parent: 1
+      pos: 104.5,-39.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 134684
+    components:
+    - type: Transform
+      parent: 1
+      pos: -163.5,59.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 134687
+    components:
+    - type: Transform
+      parent: 1
+      pos: -44.44243,-196.86932
+  - uid: 134688
+    components:
+    - type: Transform
+      parent: 1
+      pos: -53.5,16.5
+  - uid: 134690
+    components:
+    - type: Transform
+      parent: 1
+      pos: 21.41123,17.342224
+- proto: N14PlantpotBroken2
+  entities:
+  - uid: 134691
+    components:
+    - type: Transform
+      parent: 1
+      pos: -43.400764,-197.20787
+  - uid: 134692
+    components:
+    - type: Transform
+      parent: 1
+      pos: -113.53402,-20.715414
+  - uid: 134693
+    components:
+    - type: Transform
+      parent: 1
+      pos: -159.24632,93.92838
+  - uid: 264035
+    components:
+    - type: Transform
+      parent: 1
+      pos: 549.5,-126.5
+  - uid: 270968
+    components:
+    - type: Transform
+      parent: 1
+      pos: -182.04224,-128.08377
+- proto: N14PlantpotBroken4
+  entities:
+  - uid: 134694
+    components:
+    - type: Transform
+      parent: 1
+      pos: -90.57399,-64.625465
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot
+          ent: 134695
+          showEnts: False
+          occludes: True
+  - uid: 134696
+    components:
+    - type: Transform
+      parent: 1
+      pos: 285.5,66.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 134697
+    components:
+    - type: Transform
+      parent: 1
+      pos: 78.5,-34.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: N14PlantpotBroken5
+  entities:
+  - uid: 134699
+    components:
+    - type: Transform
+      parent: 1
+      pos: -75.26322,218.84706
+  - uid: 134700
+    components:
+    - type: Transform
+      parent: 1
+      pos: 47.5,3.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+  - uid: 134701
+    components:
+    - type: Transform
+      parent: 1
+      pos: -45.484516,-198.43182
+- proto: N14PlantpotDirty1
+  entities:
+  - uid: 134702
+    components:
+    - type: Transform
+      parent: 1
+      pos: -44.208054,-196.38756
+  - uid: 134704
+    components:
+    - type: Transform
+      parent: 1
+      pos: -41.5,-139.5
+  - uid: 134705
+    components:
+    - type: Transform
+      parent: 1
+      pos: 137.64465,-71.85058
+- proto: N14PlantpotDirty2
+  entities:
+  - uid: 134707
+    components:
+    - type: Transform
+      parent: 1
+      pos: -154.59007,97.806076
+- proto: N14PlantpotDirty4
+  entities:
+  - uid: 134708
+    components:
+    - type: Transform
+      parent: 1
+      pos: -103.5,-57.5
+    - type: Physics
+      linearDamping: 0
+      angularDamping: 0
+- proto: PottedPlant1
+  entities:
+  - uid: 196242
+    components:
+    - type: Transform
+      parent: 1
+      pos: -75.507454,218.98395
+- proto: PottedPlant11
+  entities:
+  - uid: 54462
+    components:
+    - type: Transform
+      parent: 1
+      pos: -139.5,-205.5
+- proto: PottedPlant12
+  entities:
+  - uid: 270294
+    components:
+    - type: Transform
+      parent: 1
+      pos: -70.14186,-213.10693
+- proto: PottedPlant17
+  entities:
+  - uid: 54444
+    components:
+    - type: Transform
+      parent: 1
+      pos: -113.5,-186.5
+  - uid: 265041
+    components:
+    - type: Transform
+      parent: 1
+      pos: -148.41353,-198.5322
+- proto: PottedPlant18
+  entities:
+  - uid: 54405
+    components:
+    - type: Transform
+      parent: 1
+      pos: -142.5,-213.5
+  - uid: 54442
+    components:
+    - type: Transform
+      parent: 1
+      pos: -111.5,-235.5
+  - uid: 77295
+    components:
+    - type: Transform
+      parent: 1
+      pos: -131.5,-234.5
+    - type: ContainerContainer
+      containers:
+        stash: !type:ContainerSlot
+          ent: 266684
+          showEnts: False
+          occludes: True
+- proto: PottedPlant2
+  entities:
+  - uid: 196243
+    components:
+    - type: Transform
+      parent: 1
+      pos: -84.5,223.5
+  - uid: 266067
+    components:
+    - type: Transform
+      parent: 1
+      pos: -122.5,-235.5
+- proto: PottedPlant21
+  entities:
+  - uid: 54446
+    components:
+    - type: Transform
+      parent: 1
+      pos: -142.5,-195.5
+  - uid: 266065
+    components:
+    - type: Transform
+      parent: 1
+      pos: -151.49414,-202.36539
+- proto: PottedPlant22
+  entities:
+  - uid: 196244
+    components:
+    - type: Transform
+      parent: 1
+      pos: -84.49755,216.7152
+  - uid: 196245
+    components:
+    - type: Transform
+      parent: 1
+      pos: -78.5,219.5
+  - uid: 196246
+    components:
+    - type: Transform
+      parent: 1
+      pos: -84.5,219.5
+- proto: PottedPlant23
+  entities:
+  - uid: 266069
+    components:
+    - type: Transform
+      parent: 1
+      pos: -111.58226,-228.24863
+- proto: PottedPlant26
+  entities:
+  - uid: 54399
+    components:
+    - type: Transform
+      parent: 1
+      pos: -109.5,-204.5
+- proto: PottedPlant4
+  entities:
+  - uid: 196247
+    components:
+    - type: Transform
+      parent: 1
+      pos: -68.5164,181.9318
+  - uid: 196248
+    components:
+    - type: Transform
+      parent: 1
+      pos: -173.49036,101.152145
+  - uid: 270295
+    components:
+    - type: Transform
+      parent: 1
+      pos: -78.532486,-221.61285
+- proto: PottedPlant5
+  entities:
+  - uid: 266066
+    components:
+    - type: Transform
+      parent: 1
+      pos: -154.5,-191.5
+- proto: PottedPlant6
+  entities:
+  - uid: 196249
+    components:
+    - type: Transform
+      parent: 1
+      pos: -51.411007,218.9277
+  - uid: 270293
+    components:
+    - type: Transform
+      parent: 1
+      pos: -74.23561,-211.6997
+- proto: PottedPlantBioluminscent
+  entities:
+  - uid: 196250
+    components:
+    - type: Transform
+      parent: 1
+      pos: 290.5,-262.5
+  - uid: 196251
+    components:
+    - type: Transform
+      parent: 1
+      pos: -325.5,-264.5
+  - uid: 196252
+    components:
+    - type: Transform
+      parent: 1
+      pos: -315.5,-271.5
+  - uid: 196253
+    components:
+    - type: Transform
+      parent: 1
+      pos: -336.5,-248.5
+- proto: PottedPlantRD
+  entities:
+  - uid: 196254
+    components:
+    - type: Transform
+      parent: 1
+      pos: 113.66519,-135.41437
+  - uid: 196255
+    components:
+    - type: MetaData
+      name: It's dead, Jim
+      desc: You didn't water it, Jim
+    - type: Transform
+      parent: 1
+      pos: -24.32494,-123.38967
+- proto: N14HandheldHealthAnalyzer
+  entities:
+  - uid: 130489
+    components:
+    - type: Transform
+      parent: 130488
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: RainbowCannabisSeeds
+  entities:
+  - uid: 134695
+    components:
+    - type: Transform
+      parent: 134694
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0
+- proto: Shiv
+  entities:
+  - uid: 266684
+    components:
+    - type: Transform
+      parent: 77295
+    - type: Physics
+      linearDamping: 0
+      canCollide: False
+      angularDamping: 0

@@ -1,0 +1,22 @@
+- type: entity
+  parent: Clothing
+  id: N14IDKeyGold
+  name: gold key
+  suffix: AllKeyAccess
+  description: A dull gold key. I wonder where it goes?
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/identification.rsi
+    state: gold
+  - type: Clothing
+    slots:
+    - idcard
+    sprite: Objects/Misc/id_cards.rsi
+  - type: Item
+    size: Small
+  - type: Access
+    groups:
+    - GoldenKey
+  - type: Tag
+    tags:
+    - DoorBumpOpener
