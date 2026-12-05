@@ -103,6 +103,7 @@ public abstract partial class SharedChatSystem : EntitySystem
     private void CacheRadios()
     {
         _keyCodes = ProtoMan.EnumeratePrototypes<RadioChannelPrototype>()
+            .Where(channel => channel.KeyCode != '\0')
             .ToFrozenDictionary(x => x.KeyCode);
     }
 

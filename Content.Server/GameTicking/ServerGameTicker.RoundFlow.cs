@@ -177,7 +177,7 @@ public sealed partial class ServerGameTicker
 
             Meta.SetEntityName(mapUid, proto.MapName);
             var g = new List<EntityUid> { grid.Value.Owner };
-            RaiseLocalEvent(new PostGameMapLoad(proto, mapId, g, stationName));
+            RaiseLocalEvent(new PostGameMapLoad(proto, mapId, g, stationName, ev.Offset, ev.Rotation));
             return g;
         }
 
@@ -194,7 +194,7 @@ public sealed partial class ServerGameTicker
         mapId = map.Value.Comp.MapId;
         Meta.SetEntityName(map.Value.Owner, proto.MapName);
         var gridUids = grids.Select(x => x.Owner).ToList();
-        RaiseLocalEvent(new PostGameMapLoad(proto, mapId, gridUids, stationName));
+        RaiseLocalEvent(new PostGameMapLoad(proto, mapId, gridUids, stationName, ev.Offset, ev.Rotation));
         return gridUids;
     }
 
@@ -227,7 +227,7 @@ public sealed partial class ServerGameTicker
 
             Meta.SetEntityName(mapUid, proto.MapName);
             var g = new List<EntityUid> { grid.Value.Owner };
-            RaiseLocalEvent(new PostGameMapLoad(proto, mapId, g, stationName));
+            RaiseLocalEvent(new PostGameMapLoad(proto, mapId, g, stationName, ev.Offset, ev.Rotation));
             return g;
         }
 
@@ -245,7 +245,7 @@ public sealed partial class ServerGameTicker
 
         Meta.SetEntityName(map.Value.Owner, proto.MapName);
         var gridUids = grids.Select(x => x.Owner).ToList();
-        RaiseLocalEvent(new PostGameMapLoad(proto, mapId, gridUids, stationName));
+        RaiseLocalEvent(new PostGameMapLoad(proto, mapId, gridUids, stationName, ev.Offset, ev.Rotation));
         return gridUids;
     }
 
@@ -278,7 +278,7 @@ public sealed partial class ServerGameTicker
 
             var g = new List<EntityUid> { grid.Value.Owner };
             // TODO MAP LOADING use a new event?
-            RaiseLocalEvent(new PostGameMapLoad(proto, targetMap, g, stationName));
+            RaiseLocalEvent(new PostGameMapLoad(proto, targetMap, g, stationName, ev.Offset, ev.Rotation));
             return g;
         }
 
@@ -295,7 +295,7 @@ public sealed partial class ServerGameTicker
         var gridUids = grids.Select(x => x.Owner).ToList();
 
         // TODO MAP LOADING use a new event?
-        RaiseLocalEvent(new PostGameMapLoad(proto, targetMap, gridUids, stationName));
+        RaiseLocalEvent(new PostGameMapLoad(proto, targetMap, gridUids, stationName, ev.Offset, ev.Rotation));
         return gridUids;
     }
 
@@ -844,12 +844,18 @@ public sealed class PostGameMapLoad : EntityEventArgs
     public readonly IReadOnlyList<EntityUid> Grids;
     public readonly string? StationName;
 
-    public PostGameMapLoad(GameMapPrototype gameMap, MapId map, IReadOnlyList<EntityUid> grids, string? stationName)
+    public readonly Vector2 Offset;
+    public readonly Angle Rotation;
+
+    public PostGameMapLoad(GameMapPrototype gameMap, MapId map, IReadOnlyList<EntityUid> grids, string? stationName,
+        Vector2 offset = default, Angle rotation = default)
     {
         GameMap = gameMap;
         Map = map;
         Grids = grids;
         StationName = stationName;
+        Offset = offset;
+        Rotation = rotation;
     }
 }
 

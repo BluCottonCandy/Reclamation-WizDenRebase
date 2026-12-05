@@ -1,5 +1,6 @@
 using Content.Shared.Inventory;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Radio.Components;
 
@@ -17,4 +18,8 @@ public sealed partial class HeadsetComponent : Component
 
     [DataField, AutoNetworkedField]
     public SlotFlags RequiredSlot = SlotFlags.EARS;
+
+    /// <summary>Broadcasts the headset can receive without a matching transmit key.</summary>
+    [DataField]
+    public HashSet<ProtoId<RadioChannelPrototype>> PassiveChannels = [];
 }

@@ -1,0 +1,83 @@
+- type: entity
+  name: metal grate floor
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalGrate
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - FloorWasteland
+    - FloorMS13MetalGrate
+  - type: Stack
+    stackType: FloorTileMetalGrate
+
+- type: stack
+  id: FloorTileMetalGrate
+  name: metal grate floor
+  spawn: FloorTileItemMetalGrate
+
+- type: entity
+  name: industrial floor
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalIndustrial
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - FloorWasteland
+    - FloorMS13MetalIndustrial
+  - type: Stack
+    stackType: FloorTileMetalIndustrial
+
+- type: stack
+  id: FloorTileMetalIndustrial
+  name: industrial floor
+  spawn: FloorTileItemMetalIndustrial
+
+- type: entity
+  name: metal floor
+  parent: FloorTileItemBase
+  id: FloorTileItemMetalMS13
+  components:
+  - type: Sprite
+    state: steel
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+    - FloorWasteland
+    - FloorMS13MetalTile
+  - type: Stack
+    stackType: FloorTileMetalMS13
+
+- type: stack
+  id: FloorTileMetalMS13
+  name: metal tile floor
+  spawn: FloorTileItemMetalMS13
+
+- type: entity
+  name: wood wide
+  parent: FloorTileItemBase
+  id: FloorTilesItemMS13WoodWide
+  components:
+  - type: Sprite
+    state: wood
+  - type: Item
+    heldPrefix: wood
+  - type: FloorTile
+    outputs:
+    - FloorMS13WoodWide
+  - type: Stack
+    stackType: FloorTilesItemMS13WoodWide
+
+- type: stack
+  id: FloorTilesItemMS13WoodWide
+  name: wood wide
+  spawn: FloorTilesItemMS13WoodWide
+  maxCount: 30

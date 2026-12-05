@@ -1,0 +1,135 @@
+- type: department
+  id: BrotherhoodOfSteel
+  name: department-BrotherhoodOfSteel
+  description: department-BrotherhoodOfSteel-description
+  color: '#3B72BF'
+  roles:
+  - BoSKnight
+
+- type: job
+  id: BoSKnight
+  setPreference: true
+  overrideConsoleVisibility: true
+  name: job-name-bos-knight
+  description: job-description-bos-knight
+  playTimeTracker: BoSKnight
+  requirements:
+  - !type:SpeciesRequirement
+    species:
+    - Human
+  - !type:FactionPromotionRequirement
+    previous: BoSMidSquire
+    previousName: job-name-bos-squire
+    previousTime: 18000
+    factionTrackers:
+    - BoSHeadKnight
+    - BoSInitiate
+    - BoSKnight
+    - BoSLancerKnight
+    - BoSMidKnight
+    - BoSMidPaladin
+    - BoSMidPaladinCommander
+    - BoSMidScribe
+    - BoSMidSquire
+    - BoSOffDuty
+    - BoSPaladin
+    - BoSScribe
+    - BoSWestElderCommander
+    - BoSWestScribe
+    factionTime: 36000
+  startingGear: BoSKnightGear
+  alwaysUseSpawner: true
+  icon: JobIconBosMKnight
+  supervisors: job-supervisors-bos-knight
+  accessGroups:
+  - BOSKnight
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - BrotherhoodOfSteel
+    - type: PowerArmorProficiency
+
+- type: startingGear
+  id: BoSKnightGear
+  equipment:
+    jumpsuit: N14ClothingUniformJumpskirtBOSBlack
+    wallet: N14Wallet
+    back: N14ClothingBackpackMilitary
+    shoes: N14ClothingBootsLeatherFilled
+    head: N14ClothingHeadHatCapkhighBoS
+    outerClothing: MisfitsBoSKnightArmor
+    gloves: N14ClothingHandsGlovesCombat
+    pocket1: BoSBrotherhoodKnightKits
+    id: N14IDBrotherhoodOfSteelHolotagKnight
+    ears: N14ClothingHeadsetBrotherhoodOfSteel
+    belt: ClothingBeltBoSWebbing
+  storage:
+    back:
+    - N14ClothingHeadHatBrotherhoodHelmetMK2
+    - N14BoxPlasticFilledMilitary
+    - N14Binoculars
+    - MisfitsGrenadeFragDefensive
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconBosMKnight
+  icon:
+    sprite: /Textures/Corvax/Interface/Misc/job_icons.rsi
+    state: bosMKnight
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: MisfitsSpawnPointBoSKnight
+  name: Brotherhood Knight
+  components:
+  - type: SpawnPoint
+    job_id: BoSKnight
+  - type: Sprite
+    layers:
+    - state: green
+    - state: knight
+    sprite: _Nuclear14/Markers/Jobs/boswashington.rsi
+
+- type: playTimeTracker
+  id: BoSHeadKnight
+
+- type: playTimeTracker
+  id: BoSInitiate
+
+- type: playTimeTracker
+  id: BoSKnight
+
+- type: playTimeTracker
+  id: BoSLancerKnight
+
+- type: playTimeTracker
+  id: BoSMidKnight
+
+- type: playTimeTracker
+  id: BoSMidPaladin
+
+- type: playTimeTracker
+  id: BoSMidPaladinCommander
+
+- type: playTimeTracker
+  id: BoSMidScribe
+
+- type: playTimeTracker
+  id: BoSMidSquire
+
+- type: playTimeTracker
+  id: BoSOffDuty
+
+- type: playTimeTracker
+  id: BoSPaladin
+
+- type: playTimeTracker
+  id: BoSScribe
+
+- type: playTimeTracker
+  id: BoSWestElderCommander
+
+- type: playTimeTracker
+  id: BoSWestScribe

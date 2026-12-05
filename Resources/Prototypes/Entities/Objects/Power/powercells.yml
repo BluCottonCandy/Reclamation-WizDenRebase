@@ -8,6 +8,8 @@
   - type: Battery
     pricePerJoule: 0.15
   - type: PowerCell
+  - type: LaserCell
+    shot: RedLightLaser
   - type: Explosive
     explosionType: Default
     maxIntensity: 200

@@ -1,4 +1,5 @@
 using Content.Shared.Chat;
+using Content.Shared._NC.Radio;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
@@ -36,10 +37,17 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
         if (!Resolve(uid, ref keyHolder))
             return;
 
-        if (keyHolder.Channels.Count == 0)
+        var tunable = HasComp<TunableRadioComponent>(uid);
+        if (keyHolder.Channels.Count == 0 && headset.PassiveChannels.Count == 0 && !tunable)
             RemComp<ActiveRadioComponent>(uid);
         else
-            EnsureComp<ActiveRadioComponent>(uid).Channels = new(keyHolder.Channels);
+        {
+            var radio = EnsureComp<ActiveRadioComponent>(uid);
+            radio.Channels = new(keyHolder.Channels);
+            radio.Channels.UnionWith(headset.PassiveChannels);
+            if (tunable)
+                radio.Channels.Add(TunableRadioComponent.PublicChannel);
+        }
     }
 
     private void OnSpeak(EntityUid uid, WearingHeadsetComponent component, EntitySpokeEvent args)

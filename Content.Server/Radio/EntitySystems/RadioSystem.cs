@@ -1,9 +1,11 @@
 using Content.Server.Language;
+using Content.Shared._MultiZ.Core.Components;
 using Content.Shared.Language;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
 using Content.Shared.Chat;
+using Content.Shared._NC.Radio;
 using Content.Shared.Database;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
@@ -86,12 +88,16 @@ public sealed partial class RadioSystem : SharedRadioSystem
             : message;
 
         var verb = Loc.GetString(_random.Pick(speech.SpeechVerbStrings));
+        var publicDial = channel.ID == TunableRadioComponent.PublicChannel;
+        var dial = publicDial ? CompOrNull<TunableRadioComponent>(radioSource) : null;
+        var frequency = dial?.Frequency ?? TunableRadioComponent.DefaultFrequency;
+        var channelName = dial == null ? channel.LocalizedName : $"{channel.LocalizedName} {frequency}";
         string Wrap(string text) => Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
             ("color", channel.Color),
             ("fontType", speech.FontId),
             ("fontSize", speech.FontSize),
             ("verb", verb),
-            ("channel", $"\\[{channel.LocalizedName}\\]"),
+            ("channel", $"\\[{channelName}\\]"),
             ("name", name),
             ("message", text));
 
@@ -115,9 +121,14 @@ public sealed partial class RadioSystem : SharedRadioSystem
         RaiseLocalEvent(radioSource, ref sendAttemptEv);
         var canSend = !sendAttemptEv.Cancelled;
 
-        var sourceMapId = Transform(radioSource).MapID;
-        var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
-        var sourceServerExempt = _exemptQuery.HasComp(radioSource);
+        var source = Transform(radioSource);
+        MZNetworkComponent? linkedLevels = null;
+        if (TryComp<MZMapComponent>(source.MapUid, out var level) && level.NetworkUid.IsValid() &&
+            !TerminatingOrDeleted(level.NetworkUid))
+            TryComp(level.NetworkUid, out linkedLevels);
+
+        var hasCoverage = channel.LongRange || _exemptQuery.HasComp(radioSource) ||
+            HasActiveServer(source.MapID, linkedLevels, channel.ID);
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
         while (canSend && radioQuery.MoveNext(out var receiver, out var radio, out var transform))
@@ -127,14 +138,13 @@ public sealed partial class RadioSystem : SharedRadioSystem
                 if (!radio.Channels.Contains(channel.ID) || (TryComp<IntercomComponent>(receiver, out var intercom) &&
                                                              !intercom.SupportedChannels.Contains(channel.ID)))
                     continue;
+                if (publicDial && frequency != (TryComp<TunableRadioComponent>(receiver, out var receiverDial)
+                        ? receiverDial.Frequency : TunableRadioComponent.DefaultFrequency))
+                    continue;
             }
 
-            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive)
-                continue;
-
-            // don't need telecom server for long range channels or handheld radios and intercoms
-            var needServer = !channel.LongRange && !sourceServerExempt;
-            if (needServer && !hasActiveServer)
+            if (!hasCoverage || (!channel.LongRange && !radio.GlobalReceive &&
+                !InRadioArea(source.MapID, linkedLevels, transform)))
                 continue;
 
             // check if message can be sent to specific receiver
@@ -157,15 +167,16 @@ public sealed partial class RadioSystem : SharedRadioSystem
         _messages.Remove(message);
     }
 
+    private static bool InRadioArea(MapId mapId, MZNetworkComponent? linkedLevels, TransformComponent other) =>
+        other.MapID == mapId || (other.MapUid is {} map && linkedLevels?.ZLevelByEntity.ContainsKey(map) == true);
+
     /// <inheritdoc cref="TelecomServerComponent"/>
-    private bool HasActiveServer(MapId mapId, string channelId)
+    private bool HasActiveServer(MapId mapId, MZNetworkComponent? linkedLevels, string channelId)
     {
         var servers = EntityQuery<TelecomServerComponent, EncryptionKeyHolderComponent, ApcPowerReceiverComponent, TransformComponent>();
         foreach (var (_, keys, power, transform) in servers)
         {
-            if (transform.MapID == mapId &&
-                power.Powered &&
-                keys.Channels.Contains(channelId))
+            if (power.Powered && keys.Channels.Contains(channelId) && InRadioArea(mapId, linkedLevels, transform))
             {
                 return true;
             }

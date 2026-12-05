@@ -53,6 +53,7 @@ public abstract partial class SharedBuckleSystem
         SubscribeLocalEvent<BuckleComponent, UpdateCanMoveEvent>(OnBuckleUpdateCanMove);
 
         SubscribeLocalEvent<BuckleComponent, BuckleDoAfterEvent>(OnBuckleDoafter);
+        SubscribeLocalEvent<BuckleComponent, ReleaseHarnessDoAfterEvent>(OnHarnessReleased);
         SubscribeLocalEvent<BuckleComponent, DoAfterAttemptEvent<BuckleDoAfterEvent>>((uid, comp, ev) =>
         {
             BuckleDoafterEarly((uid, comp), ev.Event, ev);
@@ -78,8 +79,16 @@ public abstract partial class SharedBuckleSystem
         if (args.Cancelled || !ent.Comp.Buckled)
             return;
 
-        if (!CanUnbuckle(ent!, args.Puller, false))
+        if (!CanUnbuckle(ent!, args.Puller, false, out var strap))
+        {
             args.Cancel();
+            return;
+        }
+        if (strap.Comp.UnbuckleDuration > TimeSpan.Zero)
+        {
+            args.Cancel();
+            StartHarnessRelease(ent, strap, args.Puller);
+        }
     }
 
     private void OnPullStarted(Entity<BuckleComponent> ent, ref PullStartedMessage args)
@@ -149,7 +158,11 @@ public abstract partial class SharedBuckleSystem
         }
 
         var delta = (xform.LocalPosition - strapComp.BuckleOffset).LengthSquared();
-        if (delta > 1e-5)
+        if (delta <= 1e-5)
+            return;
+        if (strapComp.LockToBuckleOffset)
+            _transform.SetLocalPositionNoLerp(buckle, strapComp.BuckleOffset);
+        else
             Unbuckle(buckle, (strapUid, strapComp), null);
     }
 
@@ -279,7 +292,7 @@ public abstract partial class SharedBuckleSystem
             return false;
         }
 
-        if (buckleComp.Buckled && !TryUnbuckle(buckleUid, user, buckleComp))
+        if (buckleComp.Buckled && (!TryUnbuckle(buckleUid, user, buckleComp) || buckleComp.Buckled))
         {
             if (popup && user != null)
             {
@@ -438,8 +451,32 @@ public abstract partial class SharedBuckleSystem
         if (!CanUnbuckle(buckle, user, popup, out var strap))
             return false;
 
+        if (user is {} actor && strap.Comp.UnbuckleDuration > TimeSpan.Zero)
+            return StartHarnessRelease(buckle!, strap, actor);
         Unbuckle(buckle!, strap, user);
         return true;
+    }
+
+    private bool StartHarnessRelease(Entity<BuckleComponent> buckle, Entity<StrapComponent> strap, EntityUid user)
+    {
+        var release = new ReleaseHarnessDoAfterEvent(GetNetEntity(strap), buckle.Comp.BuckleTime);
+        return _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, strap.Comp.UnbuckleDuration,
+            release, buckle.Owner, target: buckle.Owner)
+        {
+            BreakOnMove = user != buckle.Owner,
+            BreakOnDamage = user != buckle.Owner,
+        });
+    }
+
+    private void OnHarnessReleased(Entity<BuckleComponent> buckle, ref ReleaseHarnessDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled || buckle.Comp.BuckleTime != args.Boarded ||
+            !CanUnbuckle(buckle.AsNullable(), args.User, false, out var strap) ||
+            GetNetEntity(strap.Owner) != args.Strap)
+            return;
+
+        Unbuckle(buckle, strap, args.User);
+        args.Handled = true;
     }
 
     public void Unbuckle(Entity<BuckleComponent?> buckle, EntityUid? user)

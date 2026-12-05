@@ -69,6 +69,12 @@ public sealed partial class JobPrototype : IPrototype
     public bool SetPreference = true;
 
     /// <summary>
+    /// Prefer this job's own station markers at round start and on late join, including over arrivals and cryosleep.
+    /// </summary>
+    [DataField]
+    public bool AlwaysUseSpawner;
+
+    /// <summary>
     /// Should the selected traits be applied for this job?
     /// </summary>
     [DataField]

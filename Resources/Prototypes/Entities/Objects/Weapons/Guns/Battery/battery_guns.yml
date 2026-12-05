@@ -33,7 +33,7 @@
   - type: AmmoCounter
 
 - type: entity
-  parent: [BaseWeaponBattery, BaseGunWieldable]
+  parent: [BaseWeaponPowerCell, BaseGunWieldable]
   id: BaseLaserRifle
   abstract: true
   components:
@@ -54,6 +54,8 @@
   - type: Appearance
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/laser_gun.rsi
+    quickEquip: false
+    slots: [Back, suitStorage]
   - type: Gun
     selectedMode: SemiAuto
     availableModes:
@@ -61,6 +63,14 @@
   - type: BatteryAmmoProvider
     proto: RedLaser
     fireCost: 62.5
+    useLaserCell: true
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: Magazine
+        startingItem: PowerCellLaserCarbine
+        whitelist:
+          tags: [PowerCell, N14MicrofusionCell, LaserTrainingCell]
   - type: StaticPrice
     price: 420
   - type: Tag
@@ -85,6 +95,7 @@
       path: /Audio/Weapons/Guns/Gunshots/laser.ogg
   - type: BatteryAmmoProvider
     proto: RedLightLaser
+    useLaserCell: true
     fireCost: 50
   - type: ItemSlots
     slots:
@@ -332,13 +343,20 @@
   name: practice laser carbine
   parent: [BaseLaserRifle, BaseGunWieldable]
   id: WeaponLaserCarbinePractice
-  description: This modified laser carbine fires nearly harmless beams in the 40-watt range, for target practice.
+  description: A target-practice carbine with a keyed socket for harmless training cells.
   components:
   - type: StaticPrice
     price: 300
   - type: BatteryAmmoProvider
-    proto: RedLaserPractice
+    proto: ReclamationTrainingBeam
     fireCost: 62.5
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: Magazine
+        startingItem: PowerCellLaserTraining
+        whitelist:
+          tags: [LaserTrainingCell]
   - type: PacifismAllowedGun
 
 - type: entity

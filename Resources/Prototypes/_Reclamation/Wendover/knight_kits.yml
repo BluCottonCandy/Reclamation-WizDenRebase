@@ -1,0 +1,19 @@
+- type: UndecidedLoadoutBackpackSet
+  id: MBoS_KniLas_Set
+  name: undecided-loadout-category-mbos-kni-las-name
+  description: undecided-loadout-category-mbos-kni-las-description
+  sprite:
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+    state: rifleman
+  content:
+  - KitMBoS_KniLas
+
+- type: UndecidedLoadoutBackpackSet
+  id: MBoS_KniBal_Set
+  name: undecided-loadout-category-mbos-kni-bal-name
+  description: undecided-loadout-category-mbos-kni-bal-description
+  sprite:
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+    state: rifleman
+  content:
+  - KitMBoS_KniBal

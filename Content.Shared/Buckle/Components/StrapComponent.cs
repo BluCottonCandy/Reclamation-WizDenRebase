@@ -91,6 +91,14 @@ public sealed partial class StrapComponent : Component
     [DataField]
     public bool BuckleOnInteractHand = true;
 
+    /// <summary>Manual harness release time. Seats without a harness release immediately.</summary>
+    [DataField]
+    public TimeSpan UnbuckleDuration;
+
+    /// <summary>Keep passengers at their cabin offset when the aircraft moves.</summary>
+    [DataField, AutoNetworkedField]
+    public bool LockToBuckleOffset;
+
     /// <summary>
     /// Whether being buckled to this entity should change the buckled ent's drawdepth.
     /// </summary>

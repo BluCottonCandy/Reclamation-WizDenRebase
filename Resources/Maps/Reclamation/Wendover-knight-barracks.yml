@@ -1,0 +1,736 @@
+meta:
+  format: 7
+  category: Map
+  entityCount: 118
+maps:
+- 2
+grids:
+- 1
+orphans: []
+nullspace: []
+tilemap:
+  0: Space
+  10: FloorCaveDrought
+  11: FloorMS13WoodWide
+  16: FloorMS13MetalGrate
+  18: FloorMS13TileConcreteSmall
+  21: FloorRubble
+  28: FloorMetalTunnelRusty
+  32: FloorMS13WoodWideDamaged
+  35: FloorMS13TileWhiteFull
+  38: FloorMS13TileGreyLarge
+  44: FloorMS13MetalIndustrial
+  47: FloorMS13MetalTile
+  75: Plating
+  95: FloorMS13TileBrown
+entities:
+- proto: ''
+  entities:
+  - uid: 1
+    components:
+    - type: MetaData
+      name: Wendover – Knight barracks
+    - type: Transform
+      parent: 2
+    - type: MapGrid
+      chunks:
+        -5,10:
+          ind: -5,10
+          tiles: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEsAAAAAAABLAAAAAAAASwAAAAAAAEsAAAAAAABLAAAAAAAASwAAAAAAAEsAAAAAAABLAAAAAAAASwAAAAAAAEsAAAAAAAAKAAAAAAQACgAAAAAFAAoAAAAAAQAVAAAAAAAAAAAAAAAAAAAAAAAAAAAjAAAAAAcASwAAAAAAAAsAAAAAAgALAAAAAAEAIAAAAAABAEsAAAAAAAALAAAAAAEACwAAAAACAAsAAAAAAwBLAAAAAAAASwAAAAAAAEsAAAAAAABLAAAAAAAAFQAAAAAAAAAAAAAAAAAAAAAAAAAAIwAAAAAHAEsAAAAAAAALAAAAAAIAIAAAAAADAAsAAAAAAQBLAAAAAAAACwAAAAACACAAAAAAAwALAAAAAAMASwAAAAAAAF8AAAAABwBfAAAAAAYAXwAAAAACAEsAAAAAAAAAAAAAAAAAAAAAAAAAACMAAAAAAgAjAAAAAAYAIAAAAAADAAsAAAAAAwALAAAAAAMACwAAAAACAAsAAAAAAQAgAAAAAAIACwAAAAADACAAAAAAAgBfAAAAAAcAXwAAAAAEAF8AAAAABwBLAAAAAAAAAAAAAAAAAA==
+          version: 7
+        -5,11:
+          ind: -5,11
+          tiles: AAAAAAAAAEsAAAAAAABLAAAAAAAACwAAAAADAAsAAAAAAwALAAAAAAMASwAAAAAAAAsAAAAAAQALAAAAAAMACwAAAAADAEsAAAAAAABfAAAAAAQAXwAAAAAFAF8AAAAABQBLAAAAAAAAAAAAAAAAAAAAAAAAAAAmAAAAAAQASwAAAAAAAEsAAAAAAABLAAAAAAAASwAAAAAAAEsAAAAAAABLAAAAAAAASwAAAAAAAEsAAAAAAABLAAAAAAAASwAAAAAAAF8AAAAABgBLAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAALAAAAAAGACwAAAAAAwAsAAAAAAcAEgAAAAACAC8AAAAAAwAsAAAAAAYAJgAAAAACABIAAAAAAQASAAAAAAEALwAAAAAGABIAAAAAAgAvAAAAAAUAJgAAAAAHAEsAAAAAAAAAAAAAAAAAAAAAAAAAABIAAAAAAgAmAAAAAAYAEgAAAAABACYAAAAAAwAmAAAAAAUALAAAAAACAC8AAAAABwAsAAAAAAYAEgAAAAABACYAAAAABgAmAAAAAAMAJgAAAAAHACYAAAAABQAQAAAAAAMAAAAAAAAAAAAAAAAAAAAmAAAAAAYASwAAAAAAAEsAAAAAAABLAAAAAAAASwAAAAAAAEsAAAAAAABLAAAAAAAASwAAAAAAAEsAAAAAAABLAAAAAAAASwAAAAAAAEsAAAAAAABLAAAAAAAASwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          version: 7
+    - type: BecomesStation
+      id: WendoverBunker
+    - type: Gravity
+      enabled: true
+  - uid: 2
+    components:
+    - type: Transform
+    - type: Map
+      mapPaused: true
+    - type: MapLight
+      ambientLightColor: '#BAB5AAFF'
+    - type: MapAtmosphere
+      space: false
+      mixture:
+        temperature: 293.15
+        volume: 2500
+        moles:
+          Oxygen: 21.824879
+          Nitrogen: 82.10312
+        immutable: true
+# The full Wendover surface supplies telecom coverage outside this map section.
+- proto: TelecomServer
+  entities:
+  - uid: 294855
+    components:
+    - type: Transform
+      parent: 1
+      pos: -71.5,179.5
+      anchored: true
+    - type: ApcPowerReceiver
+      needsPower: false
+    - type: ContainerFill
+      containers:
+        key_slots:
+        - EncryptionKeyBrotherhoodOfSteelUR
+- proto: ClosetCabinetWood
+  entities:
+  - uid: 10239
+    components:
+    - type: Transform
+      parent: 1
+      pos: -72.5,174.5
+  - uid: 10271
+    components:
+    - type: Transform
+      parent: 1
+      pos: -74.5,174.5
+  - uid: 10287
+    components:
+    - type: Transform
+      parent: 1
+      pos: -70.5,174.5
+  - uid: 10303
+    components:
+    - type: Transform
+      parent: 1
+      pos: -76.5,174.5
+- proto: FloorDrain
+  entities:
+  - uid: 13836
+    components:
+    - type: Transform
+      parent: 1
+      pos: -78.5,174.5
+  - uid: 13837
+    components:
+    - type: Transform
+      parent: 1
+      pos: -78.5,173.5
+- proto: MisfitsSpawnPointBoSKnight
+  entities:
+  - uid: 78320
+    components:
+    - type: Transform
+      parent: 1
+      pos: -71.5,173.5
+  - uid: 78321
+    components:
+    - type: Transform
+      parent: 1
+      pos: -71.5,175.5
+- proto: N14BedWood
+  entities:
+  - uid: 81080
+    components:
+    - type: Transform
+      parent: 1
+      pos: -70.5,173.5
+  - uid: 81081
+    components:
+    - type: Transform
+      parent: 1
+      pos: -74.5,173.5
+  - uid: 81082
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -76.5,176.5
+  - uid: 81083
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -72.5,173.5
+  - uid: 81084
+    components:
+    - type: Transform
+      parent: 1
+      pos: -70.5,176.5
+  - uid: 81085
+    components:
+    - type: Transform
+      parent: 1
+      pos: -74.5,176.5
+  - uid: 81088
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -72.5,176.5
+  - uid: 81089
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -76.5,173.5
+- proto: N14BedWoodBunk
+  entities:
+  - uid: 81158
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -74.5,173.5
+  - uid: 81159
+    components:
+    - type: Transform
+      parent: 1
+      pos: -72.5,173.5
+  - uid: 81160
+    components:
+    - type: Transform
+      parent: 1
+      pos: -76.5,173.5
+  - uid: 81161
+    components:
+    - type: Transform
+      parent: 1
+      pos: -72.5,176.5
+  - uid: 81162
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -70.5,173.5
+  - uid: 81163
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -74.5,176.5
+  - uid: 81164
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -70.5,176.5
+  - uid: 81165
+    components:
+    - type: Transform
+      parent: 1
+      pos: -76.5,176.5
+- proto: N14ChairMetalBlue
+  entities:
+  - uid: 81967
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -68.43319,174.63525
+      anchored: false
+  - uid: 81968
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -66.4552,174.66916
+      anchored: false
+- proto: N14ChairMetalBlueBroken
+  entities:
+  - uid: 81986
+    components:
+    - type: Transform
+      parent: 1
+      pos: -67.167274,175.35863
+      anchored: false
+- proto: N14ClosetCabinetWood
+  entities:
+  - uid: 83484
+    components:
+    - type: Transform
+      parent: 1
+      pos: -66.5,176.5
+- proto: N14DecorFloorBookPile3
+  entities:
+  - uid: 89067
+    components:
+    - type: Transform
+      parent: 1
+      pos: -72.016655,175.8983
+- proto: N14DecorFloorBookPile4
+  entities:
+  - uid: 89112
+    components:
+    - type: Transform
+      parent: 1
+      pos: -75.5453,174.29674
+- proto: N14DecorFloorBookPile5
+  entities:
+  - uid: 89161
+    components:
+    - type: Transform
+      parent: 1
+      pos: -74.76405,175.19518
+- proto: N14DecorFloorBookstack1
+  entities:
+  - uid: 89210
+    components:
+    - type: Transform
+      parent: 1
+      pos: -71.92551,174.53111
+  - uid: 89211
+    components:
+    - type: Transform
+      parent: 1
+      pos: -75.115616,174.50507
+- proto: N14DecorFloorTrashbags1
+  entities:
+  - uid: 96546
+    components:
+    - type: Transform
+      parent: 1
+      pos: -68.2043,176.55568
+- proto: N14DecorFloorTrashbags3
+  entities:
+  - uid: 96886
+    components:
+    - type: Transform
+      parent: 1
+      pos: -66.51842,178.68456
+- proto: N14DecorStreetTrashbinDamaged
+  entities:
+  - uid: 97563
+    components:
+    - type: Transform
+      parent: 1
+      pos: -68.5501,176.83104
+      anchored: false
+- proto: N14DoorBunkerLockedBoSMidwest
+  entities:
+  - uid: 97746
+    components:
+    - type: ApcPowerReceiver
+      needsPower: false
+    - type: Transform
+      parent: 1
+      pos: -77.5,175.5
+  - uid: 97748
+    components:
+    - type: ApcPowerReceiver
+      needsPower: false
+    - type: Transform
+      parent: 1
+      pos: -69.5,175.5
+  - uid: 97751
+    components:
+    - type: ApcPowerReceiver
+      needsPower: false
+    - type: Transform
+      parent: 1
+      pos: -67.5,177.5
+  - uid: 97768
+    components:
+    - type: ApcPowerReceiver
+      needsPower: false
+    - type: Transform
+      parent: 1
+      pos: -65.5,179.5
+- proto: N14JunkCurtain
+  entities:
+  - uid: 131348
+    components:
+    - type: Transform
+      parent: 1
+      pos: -73.5,175.5
+- proto: N14RugMatRubber1
+  entities:
+  - uid: 136109
+    components:
+    - type: Transform
+      parent: 1
+      pos: -78.5,179.5
+  - uid: 136110
+    components:
+    - type: Transform
+      parent: 1
+      pos: -74.5,175.5
+  - uid: 136111
+    components:
+    - type: Transform
+      parent: 1
+      pos: -72.5,175.5
+- proto: N14RugMatRubber2
+  entities:
+  - uid: 136249
+    components:
+    - type: Transform
+      parent: 1
+      pos: -76.5,179.5
+  - uid: 136250
+    components:
+    - type: Transform
+      parent: 1
+      pos: -76.5,175.5
+  - uid: 136251
+    components:
+    - type: Transform
+      parent: 1
+      pos: -75.5,175.5
+  - uid: 136252
+    components:
+    - type: Transform
+      parent: 1
+      pos: -70.5,175.5
+- proto: N14RugMatRubber3
+  entities:
+  - uid: 136433
+    components:
+    - type: Transform
+      parent: 1
+      pos: -70.5,179.5
+  - uid: 136434
+    components:
+    - type: Transform
+      parent: 1
+      pos: -71.5,175.5
+- proto: N14RugMatRubberLarge
+  entities:
+  - uid: 136511
+    components:
+    - type: Transform
+      parent: 1
+      pos: -67.5,178.5
+- proto: N14RugMatRubberSingle
+  entities:
+  - uid: 136589
+    components:
+    - type: Transform
+      parent: 1
+      pos: -73.5,175.5
+- proto: N14TableWoodCabledrum
+  entities:
+  - uid: 141577
+    components:
+    - type: Transform
+      parent: 1
+      pos: -67.5,174.5
+- proto: N14TableWoodLow
+  entities:
+  - uid: 141785
+    components:
+    - type: Transform
+      parent: 1
+      pos: -71.5,176.5
+  - uid: 141786
+    components:
+    - type: Transform
+      parent: 1
+      pos: -75.5,176.5
+- proto: N14WallBunkerSlanted
+  entities:
+  - uid: 117296
+    components:
+    - type: Transform
+      parent: 1
+      pos: -65.5,174.5
+  - uid: 117501
+    components:
+    - type: Transform
+      parent: 1
+      pos: -65.5,173.5
+  - uid: 117506
+    components:
+    - type: Transform
+      parent: 1
+      pos: -71.5,177.5
+  - uid: 117527
+    components:
+    - type: Transform
+      parent: 1
+      pos: -66.5,173.5
+  - uid: 117529
+    components:
+    - type: Transform
+      parent: 1
+      pos: -68.5,173.5
+  - uid: 117531
+    components:
+    - type: Transform
+      parent: 1
+      pos: -69.5,173.5
+  - uid: 117547
+    components:
+    - type: Transform
+      parent: 1
+      pos: -68.5,177.5
+  - uid: 117548
+    components:
+    - type: Transform
+      parent: 1
+      pos: -67.5,173.5
+  - uid: 117551
+    components:
+    - type: Transform
+      parent: 1
+      pos: -75.5,177.5
+  - uid: 135844
+    components:
+    - type: Transform
+      parent: 1
+      pos: -70.5,177.5
+  - uid: 143927
+    components:
+    - type: Transform
+      parent: 1
+      pos: -76.5,177.5
+  - uid: 147906
+    components:
+    - type: Transform
+      parent: 1
+      pos: -69.5,177.5
+  - uid: 147907
+    components:
+    - type: Transform
+      parent: 1
+      pos: -72.5,177.5
+  - uid: 147908
+    components:
+    - type: Transform
+      parent: 1
+      pos: -74.5,177.5
+  - uid: 147909
+    components:
+    - type: Transform
+      parent: 1
+      pos: -73.5,177.5
+  - uid: 147923
+    components:
+    - type: Transform
+      parent: 1
+      pos: -66.5,177.5
+  - uid: 147940
+    components:
+    - type: Transform
+      parent: 1
+      pos: -77.5,173.5
+  - uid: 147963
+    components:
+    - type: Transform
+      parent: 1
+      pos: -65.5,180.5
+  - uid: 147968
+    components:
+    - type: Transform
+      parent: 1
+      pos: -65.5,177.5
+  - uid: 147985
+    components:
+    - type: Transform
+      parent: 1
+      pos: -65.5,176.5
+  - uid: 147990
+    components:
+    - type: Transform
+      parent: 1
+      pos: -77.5,174.5
+  - uid: 148032
+    components:
+    - type: Transform
+      parent: 1
+      pos: -65.5,178.5
+  - uid: 148063
+    components:
+    - type: Transform
+      parent: 1
+      pos: -78.5,176.5
+  - uid: 148099
+    components:
+    - type: Transform
+      parent: 1
+      pos: -77.5,177.5
+  - uid: 148105
+    components:
+    - type: Transform
+      parent: 1
+      pos: -69.5,174.5
+  - uid: 148106
+    components:
+    - type: Transform
+      parent: 1
+      pos: -77.5,176.5
+  - uid: 148108
+    components:
+    - type: Transform
+      parent: 1
+      pos: -65.5,175.5
+  - uid: 149622
+    components:
+    - type: Transform
+      parent: 1
+      pos: -69.5,176.5
+  - uid: 149624
+    components:
+    - type: Transform
+      parent: 1
+      pos: -73.5,173.5
+  - uid: 149627
+    components:
+    - type: Transform
+      parent: 1
+      pos: -73.5,174.5
+  - uid: 149629
+    components:
+    - type: Transform
+      parent: 1
+      pos: -73.5,176.5
+  - uid: 149715
+    components:
+    - type: Transform
+      parent: 1
+      pos: -71.5,172.5
+  - uid: 149717
+    components:
+    - type: Transform
+      parent: 1
+      pos: -76.5,172.5
+  - uid: 149718
+    components:
+    - type: Transform
+      parent: 1
+      pos: -71.5,180.5
+  - uid: 149720
+    components:
+    - type: Transform
+      parent: 1
+      pos: -70.5,180.5
+  - uid: 149726
+    components:
+    - type: Transform
+      parent: 1
+      pos: -73.5,180.5
+  - uid: 149727
+    components:
+    - type: Transform
+      parent: 1
+      pos: -68.5,180.5
+  - uid: 149728
+    components:
+    - type: Transform
+      parent: 1
+      pos: -72.5,172.5
+  - uid: 149731
+    components:
+    - type: Transform
+      parent: 1
+      pos: -78.5,172.5
+  - uid: 149732
+    components:
+    - type: Transform
+      parent: 1
+      pos: -75.5,172.5
+  - uid: 149781
+    components:
+    - type: Transform
+      parent: 1
+      pos: -77.5,172.5
+  - uid: 149786
+    components:
+    - type: Transform
+      parent: 1
+      pos: -73.5,172.5
+  - uid: 149790
+    components:
+    - type: Transform
+      parent: 1
+      pos: -69.5,180.5
+  - uid: 149807
+    components:
+    - type: Transform
+      parent: 1
+      pos: -76.5,180.5
+  - uid: 149809
+    components:
+    - type: Transform
+      parent: 1
+      pos: -77.5,180.5
+  - uid: 149854
+    components:
+    - type: Transform
+      parent: 1
+      pos: -75.5,180.5
+  - uid: 149856
+    components:
+    - type: Transform
+      parent: 1
+      pos: -74.5,180.5
+  - uid: 149857
+    components:
+    - type: Transform
+      parent: 1
+      pos: -72.5,180.5
+  - uid: 149900
+    components:
+    - type: Transform
+      parent: 1
+      pos: -70.5,172.5
+  - uid: 149903
+    components:
+    - type: Transform
+      parent: 1
+      pos: -66.5,180.5
+  - uid: 149904
+    components:
+    - type: Transform
+      parent: 1
+      pos: -69.5,172.5
+  - uid: 149905
+    components:
+    - type: Transform
+      parent: 1
+      pos: -67.5,180.5
+  - uid: 149914
+    components:
+    - type: Transform
+      parent: 1
+      pos: -74.5,172.5
+- proto: N14WallBunkerSlantedIndestructible
+  entities:
+  - uid: 149992
+    components:
+    - type: Transform
+      parent: 1
+      pos: -68.5,172.5
+- proto: N14WallRoughScrapSlanted
+  entities:
+  - uid: 183100
+    components:
+    - type: Transform
+      parent: 1
+      pos: -67.5,172.5
+  - uid: 183101
+    components:
+    - type: Transform
+      parent: 1
+      pos: -65.5,172.5
+  - uid: 183104
+    components:
+    - type: Transform
+      parent: 1
+      pos: -66.5,172.5
+- proto: ReclamationSupplyBrotherhoodVendor
+  entities:
+  - uid: 294854
+    components:
+    - type: Transform
+      pos: -69.5,179.5
+      parent: 1
+      anchored: true
+- proto: SignDirectionalDorms
+  entities:
+  - uid: 198989
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -65.5,178.5
+  - uid: 198991
+    components:
+    - type: Transform
+      parent: 1
+      pos: -68.5,177.5

@@ -17,6 +17,16 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 public abstract partial class SharedGunSystem
 {
     [Dependency] private SharedBatterySystem _battery = default!;
+    [Dependency] private PowerCellSystem _laserCells = default!;
+
+    private (EntProtoId Shot, float Cost) GetBatteryShot(Entity<BatteryAmmoProviderComponent> gun)
+    {
+        if (gun.Comp.UseLaserCell && _laserCells.TryGetBatteryFromSlot(gun.Owner, out var battery) &&
+            TryComp<LaserCellComponent>(battery.Value.Owner, out var cell))
+            return (cell.Shot, cell.FireCost is > 0 ? cell.FireCost.Value : gun.Comp.FireCost);
+
+        return (gun.Comp.Prototype, gun.Comp.FireCost);
+    }
 
     protected virtual void InitializeBattery()
     {
@@ -37,7 +47,7 @@ public abstract partial class SharedGunSystem
 
     private void OnBatteryDamageExamine(Entity<BatteryAmmoProviderComponent> ent, ref DamageExamineEvent args)
     {
-        var proto = ProtoMan.Index<EntityPrototype>(ent.Comp.Prototype);
+        var proto = ProtoMan.Index(GetBatteryShot(ent).Shot);
         DamageSpecifier? damageSpec = null;
         var damageType = string.Empty;
 
@@ -77,12 +87,13 @@ public abstract partial class SharedGunSystem
         if (shots == 0)
             return;
 
+        var (shot, cost) = GetBatteryShot(ent);
         for (var i = 0; i < shots; i++)
         {
-            args.Ammo.Add(GetShootable(ent, args.Coordinates));
+            args.Ammo.Add(GetShootable(shot, args.Coordinates));
         }
 
-        TakeCharge(ent, shots);
+        TakeCharge(ent.Owner, cost, shots);
     }
 
     private void OnBatteryAmmoCount(Entity<BatteryAmmoProviderComponent> ent, ref GetAmmoCountEvent args)
@@ -94,7 +105,7 @@ public abstract partial class SharedGunSystem
     /// <inhereitdoc cref="TakeCharge(EntityUid,float,int)"/>
     public void TakeCharge(Entity<BatteryAmmoProviderComponent> ent, int shots = 1)
     {
-        TakeCharge(ent, ent.Comp.FireCost, shots);
+        TakeCharge(ent.Owner, GetBatteryShot(ent).Cost, shots);
     }
 
     /// <summary>
@@ -106,9 +117,9 @@ public abstract partial class SharedGunSystem
         // UpdateShots is already called by the resulting ChargeChangedEvent
     }
 
-    private (EntityUid? Entity, IShootable) GetShootable(BatteryAmmoProviderComponent component, EntityCoordinates coordinates)
+    private (EntityUid? Entity, IShootable) GetShootable(EntProtoId prototype, EntityCoordinates coordinates)
     {
-        var ent = SpawnAtPosition(component.Prototype, coordinates);
+        var ent = SpawnAtPosition(prototype, coordinates);
         return (ent, EnsureShootable(ent));
     }
 
@@ -167,16 +178,17 @@ public abstract partial class SharedGunSystem
     {
         // Don't queue any updates if charge is constant.
         ent.Comp.NextUpdate = null;
+        var cost = GetBatteryShot(ent).Cost;
         // ETA of the next full charge.
         if (currentChargeRate > 0f && currentCharge != maxCharge)
         {
-            ent.Comp.NextUpdate = Timing.CurTime + TimeSpan.FromSeconds((ent.Comp.FireCost - (currentCharge % ent.Comp.FireCost)) / currentChargeRate);
-            ent.Comp.ChargeTime = TimeSpan.FromSeconds(ent.Comp.FireCost / currentChargeRate);
+            ent.Comp.NextUpdate = Timing.CurTime + TimeSpan.FromSeconds((cost - (currentCharge % cost)) / currentChargeRate);
+            ent.Comp.ChargeTime = TimeSpan.FromSeconds(cost / currentChargeRate);
         }
         else if (currentChargeRate < 0f && currentCharge != 0f)
         {
-            ent.Comp.NextUpdate = Timing.CurTime + TimeSpan.FromSeconds(-(currentCharge % ent.Comp.FireCost) / currentChargeRate);
-            ent.Comp.ChargeTime = TimeSpan.FromSeconds(-ent.Comp.FireCost / currentChargeRate);
+            ent.Comp.NextUpdate = Timing.CurTime + TimeSpan.FromSeconds(-(currentCharge % cost) / currentChargeRate);
+            ent.Comp.ChargeTime = TimeSpan.FromSeconds(-cost / currentChargeRate);
         }
         Dirty(ent);
     }
@@ -197,8 +209,9 @@ public abstract partial class SharedGunSystem
     public (int, int) GetShots(Entity<BatteryAmmoProviderComponent> ent)
     {
         var charge = _battery.GetCharge(ent);
-        var currentShots = (int)(charge.Charge / ent.Comp.FireCost);
-        var maxShots = (int)(charge.MaxCharge / ent.Comp.FireCost);
+        var cost = GetBatteryShot(ent).Cost;
+        var currentShots = (int)(charge.Charge / cost);
+        var maxShots = (int)(charge.MaxCharge / cost);
 
         return (currentShots, maxShots);
     }

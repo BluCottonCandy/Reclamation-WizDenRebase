@@ -1,0 +1,220 @@
+- type: entity
+  parent: Trademachine
+  id: ReclamationSupplyBrotherhoodVendor
+  name: brotherhood supply vendor
+  description: Faction requisitions. Shared supply points start at 50 and accrue at 3 per minute, up to 200. Hold
+    or drag a supply crate beside the vendor and redeem it for 20, 50 or 100 points depending on its type. Issued
+    equipment cannot be sold. Rank equipment is restricted to your rank and below.
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/VendingMachines/ammo.rsi
+    layers:
+    - state: 'off'
+      color: '#8490a0'
+    - sprite: Corvax/Interface/Misc/job_icons.rsi
+      state: bosMPaladin
+      scale: 1.5,1.5
+      offset: 0,0.18
+  - type: FactionSupplyVendor
+    jobRanks:
+      BoSWestElderCommander: 120
+      BoSHeadKnight: 100
+      BoSMidPaladinCommander: 110
+      BoSWestScribe: 90
+      BoSHonorGuard: 112
+      BoSInitiate: 10
+      BoSKnight: 40
+      BoSLancerKnight: 45
+      BoSOffDuty: 10
+      BoSPaladin: 50
+      BoSScribe: 30
+      BoSMidKnight: 70
+      BoSMidPaladin: 80
+      BoSMidScribe: 60
+      BoSMidSerf: 0
+      BoSMidSquire: 20
+    restrictedStock: []
+    equipmentRanks:
+      N14ClothingUniformJumpskirtBOSBlack: 10
+      N14ClothingBackpackMilitary: 10
+      N14ClothingBootsLeatherFilled: 10
+      N14ClothingHandsGlovesCombat: 30
+      N14WeaponLaserPistol: 10
+      N14WeaponPistol12mm: 40
+      N14WeaponLaserRifle: 50
+      ClothingBeltBoSWebbing: 40
+      ClothingHandsGlovesColorYellow: 30
+      N14HandheldHealthAnalyzer: 30
+      ClothingMaskSterile: 30
+      N14ClothingHeadHatCapkhighBoS: 40
+      MisfitsBoSKnightArmor: 40
+      N14WeaponRifle556CarbineOld: 40
+      N14WeaponLaserRifleCrude: 40
+      N14ClothingHeadHatBrotherhoodHelmetMK2: 40
+      N14Binoculars: 40
+      Welder: 45
+      N14CombatKnife: 20
+    requireFactionJob: false
+  - type: NcStore
+    currencyWhitelist:
+    - 'Supply points: Brotherhood'
+    buyPresets:
+    - ReclamationSupplyBrotherhoodBuy
+    sellPresets:
+    - ReclamationSupplyBrotherhoodSell
+  - type: AccessReader
+    access:
+    - - BOS
+
+- type: storeCategoryStructured
+  id: ReclamationSupplyBrotherhoodWeapons
+  name: Weapons
+  entries:
+  - proto: N14CombatKnife
+    price: 10
+  - proto: N14WeaponLaserPistol
+    price: 10
+  - proto: N14WeaponLaserRifle
+    price: 25
+  - proto: N14WeaponLaserRifleCrude
+    price: 25
+  - proto: N14WeaponPistol12mm
+    price: 50
+  - proto: N14WeaponRifle556CarbineOld
+    price: 25
+  - proto: Welder
+    price: 10
+
+- type: storeCategoryStructured
+  id: ReclamationSupplyBrotherhoodArmor
+  name: Armor
+  entries:
+  - proto: ClothingBeltBoSWebbing
+    price: 10
+  - proto: ClothingHandsGlovesColorYellow
+    price: 10
+  - proto: ClothingMaskSterile
+    price: 10
+  - proto: MisfitsBoSKnightArmor
+    price: 100
+  - proto: N14Binoculars
+    price: 10
+  - proto: N14ClothingBackpackMilitary
+    price: 10
+  - proto: N14ClothingBootsLeatherFilled
+    price: 10
+  - proto: N14ClothingHandsGlovesCombat
+    price: 10
+  - proto: N14ClothingHeadHatBrotherhoodHelmetMK2
+    price: 10
+  - proto: N14ClothingHeadHatCapkhighBoS
+    price: 10
+  - proto: N14ClothingHeadsetBrotherhoodOfSteel
+    price: 10
+  - proto: N14ClothingUniformJumpskirtBOSBlack
+    price: 10
+
+- type: storeCategoryStructured
+  id: ReclamationSupplyBrotherhoodAmmunition
+  name: Ammunition
+  entries:
+  - proto: LongMagazine556Rifle
+    price: 10
+  - proto: Magazine45SubMachineGun
+    price: 10
+  - proto: Magazine556Rifle
+    price: 10
+  - proto: Magazine762Rifle
+    price: 10
+  - proto: N14MagazinePistol10mm
+    price: 10
+  - proto: N14MagazinePistol12mm
+    price: 2
+  - proto: N14MagazinePistol45
+    price: 2
+  - proto: N14MagazinePistol9mm
+    price: 10
+  - proto: N14MagazineSMG10mm
+    price: 10
+  - proto: N14MagazineSMG12mm
+    price: 10
+  - proto: N14MagazineShotgun12
+    price: 2
+  - proto: N14MicrofusionCell
+    price: 50
+  - proto: N14MicrofusionCellRed
+    price: 50
+  - proto: N14PowerCellSmall
+    price: 50
+  - proto: ShellShotgunFlare
+    price: 2
+
+- type: storeCategoryStructured
+  id: ReclamationSupplyBrotherhoodMedicalandfood
+  name: Medical and food
+  entries:
+  - proto: Bloodpack
+    price: 10
+  - proto: N14BoxCardboardMREBoxKFilled
+    price: 10
+  - proto: N14CleanGauze10
+    price: 10
+    amount: 10
+  - proto: N14RadAwayBloodbag
+    price: 20
+  - proto: N14RadXCanisterFilled
+    price: 10
+  - proto: N14Stimpak
+    price: 10
+  - proto: N14SuperStimpak
+    price: 50
+
+- type: storeCategoryStructured
+  id: ReclamationSupplyBrotherhoodOthergear
+  name: Other gear
+  entries:
+  - proto: EmpGrenade
+    price: 50
+  - proto: EncryptionKeyBrotherhoodOfSteelUR
+    price: 10
+  - proto: GrenadeIncendiary
+    price: 50
+  - proto: GrenadeShrapnel
+    price: 50
+  - proto: MisfitsGrenadeFragDefensive
+    price: 50
+  - proto: N14HandheldHealthAnalyzer
+    price: 50
+  - proto: N14VertibirdGunBelt
+    price: 100
+  - proto: SmokeGrenade
+    price: 20
+  - proto: TearGasGrenade
+    price: 50
+
+- type: storeCategoryStructured
+  id: ReclamationSupplyBrotherhoodCrates
+  name: Supply crates
+  entries:
+  - proto: ReclamationSupplyCrate
+    price: 20
+  - proto: ReclamationSupplyCrateBlue
+    price: 50
+  - proto: ReclamationSupplyCrateRed
+    price: 100
+
+- type: storePresetStructured
+  id: ReclamationSupplyBrotherhoodBuy
+  currency: 'Supply points: Brotherhood'
+  categories:
+  - ReclamationSupplyBrotherhoodWeapons
+  - ReclamationSupplyBrotherhoodArmor
+  - ReclamationSupplyBrotherhoodAmmunition
+  - ReclamationSupplyBrotherhoodMedicalandfood
+  - ReclamationSupplyBrotherhoodOthergear
+
+- type: storePresetStructured
+  id: ReclamationSupplyBrotherhoodSell
+  currency: 'Supply points: Brotherhood'
+  categories:
+  - ReclamationSupplyBrotherhoodCrates

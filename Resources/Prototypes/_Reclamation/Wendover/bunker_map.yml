@@ -1,0 +1,28 @@
+- type: gameMap
+  id: WendoverKnightBarracks
+  mapName: Wendover – Knight barracks
+  mapPath: /Maps/Reclamation/Wendover-knight-barracks.yml
+  minPlayers: 0
+  stations:
+    WendoverBunker:
+      stationProto: WendoverBunkerStation
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: Wendover
+      - type: StationJobs
+        overflowJobs: []
+        availableJobs:
+          BoSKnight:
+          - 3
+          - 3
+
+- type: entity
+  id: WendoverBunkerStation
+  parent:
+  - BaseStation
+  - BaseStationJobsSpawning
+  - BaseStationRecords
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Transform

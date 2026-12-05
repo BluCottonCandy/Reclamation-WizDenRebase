@@ -1,0 +1,2015 @@
+- type: entity
+  parent: N14ClothingUniformSkirtBase
+  id: N14ClothingUniformJumpskirtBOSBlack
+  name: Black Brotherhood of Steel Uniform
+  description: A uniform worn by members of The Brotherhood of Steel. This one is black.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Uniforms/FalloutSkirts/Brotherhood/bosbasic.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Uniforms/FalloutSkirts/Brotherhood/bosbasic.rsi
+
+- type: entity
+  parent: ClothingBackpack
+  id: N14ClothingBackpackMilitary
+  name: military backpack
+  description: A hard-wearing backpack worn by soldiers.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Back/Backpacks/military.rsi
+
+- type: entity
+  id: N14ClothingBootsLeatherFilled
+  parent: N14ClothingBootsLeather
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      item:
+      - N14CombatKnife
+
+- type: entity
+  parent: ClothingHeadBase
+  id: N14ClothingHeadHatCapkhighBoS
+  name: BoS Knight Cap
+  description: Knights cap. Convenient, easy, practical
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/Head/Hats/capknighbos.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/Head/Hats/capknighbos.rsi
+
+- type: entity
+  parent: N14ClothingOuterCombatArmorBOSMK2
+  id: MisfitsBoSKnightArmor
+  name: Brotherhood knight armor
+  description: Standard Brotherhood combat armor worn by Knights. Well-maintained and reliable, though not yet the
+    heavy plating of a Paladin.
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.7
+        Heat: 0.7
+    priceMultiplier: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+
+- type: entity
+  parent: ClothingHandsButcherable
+  id: N14ClothingHandsGlovesCombat
+  name: combat gloves
+  description: A pair of tactical gloves that give comfy protection to the whole hand.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Hands/Gloves/combatgloves.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Hands/Gloves/combatgloves.rsi
+  - type: Fiber
+    fiberMaterial: fibers-leather
+    fiberColor: fibers-black
+  - type: FingerprintMask
+  - type: DamageOnInteractProtection
+    damageProtection:
+      flatReductions:
+        Heat: 5
+  - type: Insulated
+
+- type: entity
+  id: BoSBrotherhoodKnightKits
+  name: Undecided Brotherhood Knight Kit
+  parent: BaseLoadoutKit
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+    state: rifleman
+  - type: UndecidedLoadoutBackpack
+    possibleSets:
+    - MBoS_KniLas_Set
+    - MBoS_KniBal_Set
+
+- type: entity
+  parent: N14IDBrotherhoodOfSteelHolotagBase
+  id: N14IDBrotherhoodOfSteelHolotagKnight
+  name: knight's holotags
+  description: Sort the supplies, manage the defense, tend to the prisoners; yours is a practical duty, needed for
+    the daily maintenance of life.
+  suffix: Knight
+  components:
+  - type: PresetIdCard
+    job: BoSKnight
+
+- type: entity
+  parent: N14ClothingHeadsetAlt
+  id: N14ClothingHeadsetBrotherhoodOfSteel
+  name: Brotherhood radio earpiece
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyBrotherhoodOfSteelUR
+  - type: Sprite
+    sprite: _Misfits/Clothing/Ears/Headsets/bos.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Ears/Headsets/bos.rsi
+
+- type: entity
+  parent: N14ClothingBeltStorageBase
+  id: ClothingBeltBoSWebbing
+  name: Brotherhood of Steel Carrier
+  description: A simple black carrier capable of holding all kind of ammo.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Belt/boswebbing.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Belt/boswebbing.rsi
+  - type: Appearance
+  - type: Storage
+    whitelist:
+      tags:
+      - CigPack
+      - N14AmmoCell
+      - N14Welder
+      - Document
+      - ThrowingKnife
+      components:
+      - BallisticAmmoProvider
+      - CartridgeAmmo
+
+- type: entity
+  parent: N14ClothingHeadHatBaseHelmetMK2
+  id: N14ClothingHeadHatBrotherhoodHelmetMK2
+  name: BoS Helmet MK2
+  description: An advanced Brotherhood of Steel combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Head/FalloutHelmets/brotherhoodhelmetmk2.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Head/FalloutHelmets/brotherhoodhelmetmk2.rsi
+
+- type: entity
+  name: military box
+  parent: N14BoxPlastic
+  id: N14BoxPlasticFilledMilitary
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: N14CleanGauze10
+        - id: N14RadXPill
+        - id: Flare
+          amount: 2
+        - !type:GroupSelector
+          children:
+          - id: N14Stimpak
+            weight: 0.7
+          - id: N14ChemicalSyringeAntidote
+            weight: 0.2
+          - id: N14SuperStimpak
+            weight: 0.1
+
+- type: entity
+  parent: Binoculars
+  id: N14Binoculars
+  name: binoculars
+  description: A pair of pre-war binoculars. Wield them with two hands and look through to see far in one direction.
+  components:
+  - type: Item
+    size: Small
+    heldPrefix: binoculars
+  - type: Sprite
+    sprite: _Misfits/Objects/Devices/binoculars.rsi
+    state: binoculars_civ
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Belt
+    - suitstorage
+  - type: EyeCursorOffset
+    maxOffset: 17
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent:
+  - FragileGrenadeBase
+  - ProjectileGrenadeBase
+  id: MisfitsGrenadeFragDefensive
+  name: defensive frag grenade
+  description: A fragmentation-heavy grenade intended to be thrown from cover. Its small blast scatters lethal fragments
+    across a wide area.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Weapons/Throwable/defensive_frag_grenade.rsi
+    layers:
+    - state: icon
+      map:
+      - enum.TriggerVisualLayers.Base
+  - type: ProjectileGrenade
+    fillPrototype: MisfitsPelletClusterDefensive
+    capacity: 45
+  - type: SpawnOnTrigger
+    proto: MisfitsGrenadeFragDefensiveExplosion
+    keysIn:
+    - timer
+  - type: TriggerOnUse
+  - type: TimerTrigger
+    delay: 4
+    beepSound:
+      path: /Audio/Effects/beep1.ogg
+      params:
+        volume: 5
+    initialBeepDelay: 0
+    beepInterval: 2
+  - type: EmitSoundOnTrigger
+    sound:
+      path: /Audio/Weapons/Guns/Gunshots/batrifle.ogg
+    keysIn:
+    - timer
+    positional: true
+
+- type: entity
+  name: BoS Knight Laser Kit
+  parent: KitBase
+  id: KitMBoS_KniLas
+  description: A crate containing everything a member of the Brotherhood might need.
+  components:
+  - type: Sprite
+    state: rifleman
+  - type: Item
+    size: Huge
+  - type: SpawnItemsOnUse
+    items:
+    - id: N14WeaponLaserRifleCrude
+    - id: N14MicrofusionCellRed
+      amount: 2
+    - id: N14WeaponPistol12mm
+    - id: N14MagazinePistol12mm
+      amount: 2
+    - id: N14CleanGauze10
+    - id: N14Stimpak
+    - id: N14BoxCardboardMREBoxKFilled
+
+- type: entity
+  name: BoS Knight Ballistic Kit
+  parent: KitBase
+  id: KitMBoS_KniBal
+  description: A crate containing everything a member of the Brotherhood might need.
+  components:
+  - type: Sprite
+    state: rifleman
+  - type: Item
+    size: Huge
+  - type: SpawnItemsOnUse
+    items:
+    - id: N14WeaponRifle556CarbineOld
+    - id: Magazine556Rifle
+      amount: 3
+    - id: N14WeaponLaserPistol
+    - id: N14PowerCellSmall
+      amount: 2
+    - id: N14CleanGauze10
+    - id: N14Stimpak
+    - id: N14BoxCardboardMREBoxKFilled
+
+- type: entity
+  name: microfusion cell (green)
+  description: A tuned microfusion cell calibrated to emit a green laser beam.
+  id: N14MicrofusionCellGreen
+  parent: N14MicrofusionCell
+  suffix: Full
+  components:
+  - type: LaserCell
+    shot: N14MFLaserGreen
+
+- type: entity
+  name: microfusion cell (blue)
+  description: An advanced microfusion cell calibrated to emit a blue laser beam.
+  id: N14MicrofusionCellBlue
+  parent: N14MicrofusionCell
+  suffix: Full
+  components:
+  - type: LaserCell
+    shot: N14MFLaserBlue
+
+- type: entity
+  name: microfusion cell (violet)
+  description: An experimental microfusion cell calibrated to emit a violet laser beam.
+  id: N14MicrofusionCellViolet
+  parent: N14MicrofusionCell
+  suffix: Full
+  components:
+  - type: LaserCell
+    shot: N14MFLaserViolet
+
+- type: entity
+  abstract: true
+  parent: N14ClothingUniformBase
+  id: N14ClothingUniformSkirtBase
+  components:
+  - type: Clothing
+    slots:
+    - innerclothing
+    femaleMask: UniformTop
+  - type: Tag
+    tags:
+    - Skirt
+    - ClothMade
+
+- type: entity
+  parent: ClothingShoesBase
+  id: N14ClothingBootsLeather
+  name: leather boots
+  description: Brown leather boots, that's all.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Shoes/FalloutBoots/leatherboots.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Shoes/FalloutBoots/leatherboots.rsi
+  - type: Butcherable
+    butcheringType: Knife
+    spawned:
+    - id: N14MaterialLeather1
+      amount: 2
+  - type: Matchbox
+  - type: ItemSlots
+    slots:
+      item:
+        name: clothing-boots-sidearm
+        whitelist:
+          tags:
+          - Knife
+          - Sidearm
+
+- type: entity
+  name: combat knife
+  parent: N14BaseKnife
+  id: N14CombatKnife
+  description: A deadly serrated knife intended for melee confrontations.
+  components:
+  - type: Tag
+    tags:
+    - CombatKnife
+    - Knife
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Melee/combat_knife.rsi
+    size: 2
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 0.8
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+  - type: EmbedPassiveDamage
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 10
+        Piercing: 10
+  - type: Item
+    sprite: _Nuclear14/Objects/Weapons/Melee/combat_knife.rsi
+  - type: DisarmMalus
+    malus: 0.225
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: N14ClothingOuterCombatArmorMK2
+  id: N14ClothingOuterCombatArmorBOSMK2
+  name: BoS Combat Armor MK2
+  description: A suit of combat armor used by the Brotherhood of Steel.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutbosmk2armor.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutbosmk2armor.rsi
+
+- type: entity
+  id: BaseLoadoutKit
+  name: Undecided Loadout Kit
+  description: Please only take one.
+  parent: BaseItem
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+    state: rifleman
+  - type: ActivatableUI
+    key: enum.UndecidedLoadoutBackpackUIKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.UndecidedLoadoutBackpackUIKey.Key:
+        type: UndecidedLoadoutBackpackBoundUserInterface
+
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDBrotherhoodOfSteelHolotagBase
+  name: Brotherhood holotags
+  description: Holotags marking a member of the Brotherhood of Steel, words flicker over the surface, the names
+    and ranks on its memory ready to be committed to memorial.
+  suffix: Brotherhood
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/identification.rsi
+    state: bos_holotag
+  - type: IdCard
+    nameLocId: n14-id-holotag-name
+    fullNameLocId: n14-id-holotag-full-name
+  - type: Tag
+    tags:
+    - IdCardBrotherhood
+  - type: FactionClothing
+    faction: BrotherhoodOfSteel
+
+- type: entity
+  abstract: true
+  parent:
+  - Clothing
+  - ReclamationHeadsetFrequencyRadio
+  id: N14ClothingHeadsetAlt
+  name: headset
+  description: An earpiece with an intercom built into it, almost like a radio? Takes encryption keys.
+  components:
+  - type: Headset
+    passiveChannels:
+    - PBS
+  - type: ContainerContainer
+    containers:
+      key_slots: !type:Container {}
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommonUR
+  - type: EncryptionKeyHolder
+    keySlots: 4
+  - type: Sprite
+    scale: 0.75, 0.75
+    state: icon
+  - type: Clothing
+    slots:
+    - ears
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyBrotherhoodOfSteelUR
+  name: Brotherhood encryption key
+  description: An encryption key used by the Brotherhood of Steel.
+  components:
+  - type: Unremoveable
+  - type: EncryptionKey
+    channels:
+    - BrotherhoodOfSteel
+    defaultChannel: BrotherhoodOfSteel
+  - type: Sprite
+    layers:
+    - state: crypt_silver
+    - state: common_label
+
+- type: Tag
+  id: ThrowingKnife
+
+- type: entity
+  parent: ClothingHeadBase
+  id: N14ClothingHeadHatBaseHelmetMK2
+  name: MK2 metal helmet
+  abstract: true
+  description: A helmet offering advanced protection.
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.85
+    priceMultiplier: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: HideLayerClothing
+    slots:
+    - Hair
+
+- type: entity
+  name: cardboard box
+  parent: BoxBase
+  id: N14BoxPlastic
+  description: An old plastic box for storing things.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/storage.rsi
+    state: box
+  - type: TimedDespawn
+    lifetime: 300
+  - type: PauseTimedDespawnInEntityStorage
+
+- type: entity
+  parent: N14ChemicalSyringe
+  id: N14Stimpak
+  name: stimpak
+  description: A syringe filled with a wondrous mixture of medical reagents. Essential for those with little to
+    no medical knowledge.
+  components:
+  - type: StaticPrice
+    price: 15
+  - type: Item
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_stimpak.rsi
+    heldPrefix: stimpak
+  - type: Sprite
+    scale: 0.75, 0.75
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_stimpak.rsi
+    layers:
+    - state: stimpakfill1
+      map:
+      - enum.SolutionContainerLayers.Fill
+      visible: false
+    - state: stimpak-empty
+      map:
+      - enum.SolutionContainerLayers.Base
+  - type: Icon
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_stimpak.rsi
+    state: stimpak-empty
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: true
+    fillBaseName: stimpakfill
+    emptySpriteName: stimpak-empty
+  - type: Appearance
+  - type: Injector
+    currentTransferAmount: 25
+    activeModeProtoId: N14StimpakInjectMode
+    allowedModes:
+    - N14StimpakInjectMode
+  - type: Solution
+    solution:
+      maxVol: 25
+      reagents:
+      - ReagentId: HealingMixture
+        Quantity: 25
+  - type: Tag
+    tags:
+    - Syringe
+    - N14EmptySyringe
+  - type: UseDelay
+    delay: 0.75
+
+- type: entity
+  parent: N14ChemicalSyringeAntidoteEmpty
+  id: N14ChemicalSyringeAntidote
+  suffix: filled
+  name: antidote syringe
+  description: A syringe filled with an effective antitoxin.
+  components:
+  - type: Solution
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Antidote
+        Quantity: 15
+
+- type: entity
+  parent: N14ChemicalSyringe
+  id: N14SuperStimpak
+  name: super stimpak
+  description: A stronger version of the stimpak. Be careful, however, as you can overdose from taking too much.
+  components:
+  - type: StaticPrice
+    price: 25
+  - type: Item
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_superstimpak.rsi
+    heldPrefix: superstimpak
+  - type: Sprite
+    scale: 0.75, 0.75
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_superstimpak.rsi
+    layers:
+    - state: superstimpakfill1
+      map:
+      - enum.SolutionContainerLayers.Fill
+      visible: false
+    - state: superstimpak-empty
+      map:
+      - enum.SolutionContainerLayers.Base
+  - type: Icon
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_superstimpak.rsi
+    state: superstimpak-empty
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: true
+    fillBaseName: superstimpakfill
+    emptySpriteName: superstimpak-empty
+  - type: Appearance
+  - type: Injector
+    currentTransferAmount: 25
+    activeModeProtoId: N14StimpakInjectMode
+    allowedModes:
+    - N14StimpakInjectMode
+  - type: Solution
+    solution:
+      maxVol: 25
+      reagents:
+      - ReagentId: RobustHealingMixture
+        Quantity: 25
+  - type: Tag
+    tags:
+    - Syringe
+    - N14EmptySyringe
+  - type: UseDelay
+    delay: 1.5
+
+- type: entity
+  name: roll of gauze
+  id: N14CleanGauze10
+  description: Some sterile gauze to wrap around bloody wounds.
+  parent: N14BaseHealingItem
+  suffix: Stack
+  components:
+  - type: Tag
+    tags:
+    - N14CleanGauze
+    - Gauze
+  - type: Sprite
+    scale: 0.66, 0.66
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_medical.rsi
+    state: gauze
+  - type: Healing
+    damageContainers:
+    - Biological
+    damage:
+      types:
+        Slash: -10
+        Piercing: -10
+      groups:
+        Burn: -3
+    bloodlossModifier: -10
+    healingBeginSound:
+      path: /Audio/Items/Medical/brutepack_begin.ogg
+    healingEndSound:
+      path: /Audio/Items/Medical/brutepack_end.ogg
+  - type: Stack
+    stackType: N14CleanGauze10
+    count: 10
+  - type: StackPrice
+    price: 2
+  - type: Butcherable
+    butcheringType: Knife
+    spawned:
+    - id: MaterialCloth1
+      amount: 2
+
+- type: entity
+  id: MisfitsPelletClusterDefensive
+  name: defensive grenade fragment
+  categories:
+  - HideSpawnMenu
+  parent: PelletClusterLethal
+  components:
+  - type: TimedDespawn
+    lifetime: 0.4
+
+- type: entity
+  id: MisfitsGrenadeFragDefensiveExplosion
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: TriggerOnSpawn
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: N14DefaultStructural
+    maxIntensity: 4
+    intensitySlope: 4
+    totalIntensity: 20
+    canCreateVacuum: false
+    maxTileBreak: 0
+    tileBreakScale: 0
+
+- type: entity
+  name: rifleman kit
+  parent: BaseItem
+  id: KitBase
+  description: A box containing military supplies.
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+  - type: Item
+    size: Small
+  - type: SpawnItemsOnUse
+    items:
+    - id: N14CombatKnife
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  name: crude laser rifle
+  parent: N14WeaponLaserRifle
+  id: N14WeaponLaserRifleCrude
+  description: A crude laser rifle, a cheap imitation of the pre-war AER-9. Fires a red laser beam — inaccurate
+    and prone to overheating.
+  components:
+  - type: Wieldable
+  - type: GunWieldBonus
+    minAngle: -23
+    maxAngle: -45
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Battery/laser_rifle_crude.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-unshaded-4
+      map:
+      - enum.GunVisualLayers.MagUnshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _Nuclear14/Objects/Weapons/Guns/Battery/laser_rifle_crude.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: N14MicrofusionCellRed
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        whitelist:
+          tags:
+          - N14MicrofusionCell
+  - type: Gun
+    fireRate: 2
+    soundGunshot:
+      collection: N14LaserAutoRifleGunshot
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: StaticPrice
+    price: 150
+
+- type: entity
+  name: microfusion cell (red)
+  description: A standard microfusion cell calibrated to emit a red laser beam.
+  id: N14MicrofusionCellRed
+  parent: N14MicrofusionCell
+  suffix: Full
+  components:
+  - type: LaserCell
+    shot: N14MFLaserRed
+
+- type: entity
+  name: 12.7mm handgun
+  parent: N14BaseWeaponPistol
+  id: N14WeaponPistol12mm
+  description: A rugged and robust handgun chambered in 12.7mm ammo.
+  components:
+  - type: Tag
+    tags:
+    - Sidearm
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Pistols/12mm.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-0
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: Item
+    sprite: _Nuclear14/Objects/Weapons/Guns/Pistols/12mm.rsi
+  - type: Gun
+    fireRate: 3
+    soundGunshot:
+      collection: N14Pistol12mmGunshot
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: N14MagazinePistol12mm
+        insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - N14MagazinePistol12mm
+      gun_chamber:
+        name: Chamber
+        startingItem: N14CartridgePistol127
+        priority: 1
+        whitelist:
+          tags:
+          - N14CartridgePistol127
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot {}
+      gun_chamber: !type:ContainerSlot {}
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  name: K ration
+  parent: N14BoxCardboardMREBox
+  id: N14BoxCardboardMREBoxKFilled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: N14FoodTinK
+        - id: N14FoodTinKCracker
+        - id: N14FoodTinC3
+        - id: Lighter
+        - !type:GroupSelector
+          children:
+          - id: FoodCondimentPacketHotsauce
+            weight: 0.2
+          - id: FoodCondimentPacketKetchup
+            weight: 0.2
+          - id: FoodCondimentPacketBbq
+            weight: 0.2
+          - id: FoodCondimentPacketHorseradish
+            weight: 0.2
+          - id: FoodCondimentPacketMustard
+            weight: 0.2
+        - !type:GroupSelector
+          children:
+          - id: DrinkWaterBottleFull
+            weight: 0.6
+          - id: DrinkBeerBottleFull
+            weight: 0.2
+          - id: DrinkMREFlask
+            weight: 0.1
+          - id: DrinkSodaWaterBottleFull
+            weight: 0.1
+        - !type:GroupSelector
+          children:
+          - id: N14CigarettePackWinston
+            weight: 0.1
+          - id: N14CigarettePackSalem
+            weight: 0.1
+          - id: N14CigarettePackRepublics
+            weight: 0.1
+          - id: N14CigarettePackMarlboro
+            weight: 0.2
+          - id: N14CigarettePackKool
+            weight: 0.1
+
+- type: entity
+  name: old carbine
+  parent: N14WeaponRifleBase
+  id: N14WeaponRifle556CarbineOld
+  description: A short compact rifle of the pre-war, chambered in 5.56 ammo.
+  components:
+  - type: Clothing
+    sprite: _Nuclear14/Objects/Weapons/Guns/Rifles/carbine.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Rifles/carbine.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-0
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: Gun
+    minAngle: 24
+    maxAngle: 46
+    angleIncrease: 4
+    angleDecay: 16
+    fireRate: 4
+    soundGunshot:
+      collection: N14OldCarbineGunshot
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Magazine556Rifle
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - Magazine556Rifle
+      gun_chamber:
+        name: Chamber
+        startingItem: N14Cartridge556Rifle
+        priority: 1
+        whitelist:
+          tags:
+          - N14Cartridge556Rifle
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  name: AEP-7 laser pistol
+  parent: N14BaseWeaponPowerCellSmall
+  id: N14WeaponLaserPistol
+  description: A basic energy-based laser gun that fires concentrated beams of light.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Battery/laser_pistol.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-unshaded-4
+      map:
+      - enum.GunVisualLayers.MagUnshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _Nuclear14/Objects/Weapons/Guns/Battery/laser_pistol.rsi
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: true
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: N14PowerCellSmall
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        whitelist:
+          tags:
+          - N14PowerCellSmall
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,1
+    - 0,0,1,1
+  - type: Gun
+    fireRate: 2
+    soundGunshot:
+      collection: N14LaserPistolGunshot
+  - type: StaticPrice
+    price: 80
+
+- type: entity
+  name: energy cell
+  description: An energy cell, typically used as ammunition for small-arms energy weapons.
+  id: N14PowerCellSmall
+  suffix: Full
+  parent: N14BasePowerCell
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Battery/EC.rsi
+    layers:
+    - map:
+      - enum.PowerCellVisualLayers.Base
+      state: empty
+      scale: 0.5, 0.5
+    - map:
+      - enum.PowerCellVisualLayers.Unshaded
+      state: o2
+      shader: unshaded
+      scale: 0.5, 0.5
+  - type: Tag
+    tags:
+    - N14PowerCellSmall
+    - N14AmmoCell
+  - type: Battery
+    maxCharge: 1200
+    startingCharge: 1200
+  - type: LaserCell
+    fireCost: 50
+    shot: N14MFLaserRed
+
+- type: entity
+  name: microfusion cell
+  description: A standard red microfusion cell for large energy weapons.
+  id: N14MicrofusionCell
+  suffix: Full
+  parent: N14BasePowerCell
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Battery/microfusion.rsi
+    layers:
+    - map:
+      - enum.PowerCellVisualLayers.Base
+      state: empty
+    - map:
+      - enum.PowerCellVisualLayers.Unshaded
+      state: o2
+      shader: unshaded
+  - type: Battery
+    maxCharge: 1200
+    startingCharge: 1200
+  - type: LaserCell
+    fireCost: 25
+    shot: N14MFLaserRed
+
+- type: entity
+  abstract: true
+  parent: UnsensoredClothingUniformBase
+  id: N14ClothingUniformBase
+  components:
+  - type: Butcherable
+    butcheringType: Knife
+    spawned:
+    - id: MaterialCloth1
+      amount: 3
+    - id: N14MaterialThread1
+      amount: 3
+
+- type: Tag
+  id: Skirt
+
+- type: entity
+  parent: BaseKnife
+  id: N14BaseKnife
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Knife
+    - SurgeryTool
+  - type: Execution
+    doAfterDuration: 4.0
+  - type: Utensil
+    types:
+    - Knife
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 0.8
+    damage:
+      types:
+        Slash: 8
+        Piercing: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Sprite
+  - type: Item
+    size: Small
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+
+- type: entity
+  parent: N14FalloutArmorBase
+  id: N14ClothingOuterCombatArmorMK2
+  name: combat armor mk2
+  description: A suit of combat armor that's used in combat. It looks stronger than basic combat armor.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutcombatmk2.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutcombatmk2.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.6
+        Heat: 0.65
+    priceMultiplier: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+
+- type: entity
+  parent: N14IDCard
+  id: N14IDPassportBlank
+  name: blank passport
+  description: An old pre-war passport that's been scrubbed clean of its old print, now used by wastelanders as
+    personal ID.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/identification.rsi
+    state: passport_blank
+    scale: 0.7, 0.7
+  - type: Clothing
+    sprite: _Nuclear14/Objects/Misc/identification.rsi
+
+- type: Tag
+  id: IdCardBrotherhood
+
+- type: entity
+  id: ReclamationHeadsetFrequencyRadio
+  abstract: true
+  components:
+  - type: TunableRadio
+  - type: RadioMicrophone
+    broadcastChannel: Handheld
+    toggleOnInteract: false
+  - type: ActivatableUI
+    key: enum.HandheldRadioUiKey.Key
+    verbOnly: true
+    verbText: headset-frequency-menu-title
+  - type: UserInterface
+    interfaces:
+      enum.HandheldRadioUiKey.Key:
+        type: HandheldRadioBoundUserInterface
+
+- type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyCommonUR
+  name: common encryption key
+  description: An encryption key used by anyone.
+  components:
+  - type: Unremoveable
+  - type: EncryptionKey
+    channels:
+    - Common
+    defaultChannel: Common
+  - type: Sprite
+    layers:
+    - state: crypt_gray
+    - state: common_label
+
+- type: reagent
+  id: HealingMixture
+  name: reagent-name-healing-mixture
+  group: Chems
+  desc: reagent-desc-healing-mixture
+  physicalDesc: reagent-physical-desc-soothing
+  color: '#934435'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 1.0
+      effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: HealingMixtureAmbient
+        cooldown: 45
+        messageKeys:
+        - drug-ambience-healing-mixture-1
+        - drug-ambience-healing-mixture-2
+      - !type:HealthChange
+        damage:
+          groups:
+            Burn: -9
+            Brute: -9
+            Airloss: -3
+      - !type:ModifyBleed
+        amount: -2
+      - !type:Vomit
+        conditions:
+        - !type:ReagentCondition
+          min: 30
+          reagent: HealingMixture
+
+- type: Tag
+  id: N14EmptySyringe
+
+- type: entity
+  parent: N14ChemicalSyringe
+  id: N14ChemicalSyringeAntidoteEmpty
+  suffix: empty
+  name: antidote syringe
+  description: A syringe filled with an effective antitoxin.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/antidote-injector.rsi
+    netsync: false
+    layers:
+    - state: antidotesyringefill1
+      map:
+      - enum.SolutionContainerLayers.Fill
+      visible: false
+    - state: icon
+      map:
+      - enum.SolutionContainerLayers.Base
+  - type: Icon
+    sprite: _Nuclear14/Objects/Specific/Medical/antidote-injector.rsi
+    state: icon
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: true
+    fillBaseName: antidotesyringefill
+    emptySpriteName: icon
+  - type: Appearance
+  - type: Tag
+    tags:
+    - Syringe
+  - type: UseDelay
+    delay: 0.75
+
+- type: reagent
+  id: Antidote
+  name: reagent-name-antidote
+  group: Chems
+  desc: reagent-desc-antidote
+  physicalDesc: reagent-physical-desc-soothing
+  color: '#D41244'
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.2
+      effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: AntidoteAmbient
+        cooldown: 40
+        messageKeys:
+        - drug-ambience-antidote-1
+        - drug-ambience-antidote-2
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: -2
+            Radiation: -0.5
+
+- type: reagent
+  id: RobustHealingMixture
+  name: reagent-name-robust-healing-mixture
+  group: Chems
+  desc: reagent-desc-robust-healing-mixture
+  physicalDesc: reagent-physical-desc-gleaming
+  color: '#ff113a'
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: RobustHealingMixtureAmbient
+        cooldown: 40
+        messageKeys:
+        - drug-ambience-robust-healing-mixture-1
+        - drug-ambience-robust-healing-mixture-2
+      - !type:HealthChange
+        damage:
+          groups:
+            Burn: -9
+            Brute: -9
+            Airloss: -4.5
+      - !type:ModifyBleed
+        amount: -3
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          min: 30
+          reagent: RobustHealingMixture
+        - !type:MobStateCondition {}
+        damage:
+          groups:
+            Burn: -1.5
+            Brute: -1.5
+            Airloss: -1.5
+          types:
+            Poison: 5
+            Cellular: 0.75
+      - !type:MovementSpeedModifier
+        walkSpeedModifier: 0.5
+        sprintSpeedModifier: 0.5
+        conditions:
+        - !type:ReagentCondition
+          min: 30
+          reagent: RobustHealingMixture
+
+- type: entity
+  parent: BaseItem
+  id: N14BaseHealingItem
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_medical.rsi
+  - type: Item
+    size: Small
+    sprite: Objects/Specific/Medical/medical.rsi
+    heldPrefix: regenerative-mesh
+  - type: StaticPrice
+    price: 0
+
+- type: Tag
+  id: N14CleanGauze
+
+- type: stack
+  id: N14CleanGauze10
+  name: roll of gauze
+  icon:
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_medical.rsi
+    state: gauze
+  spawn: N14CleanGauze1
+  maxCount: 10
+  itemSize: 1
+
+- type: explosion
+  id: N14DefaultStructural
+  damagePerIntensity:
+    types:
+      Heat: 5
+      Blunt: 5
+      Piercing: 5
+      Structural: 60
+  tileBreakChance:
+  - 0
+  tileBreakIntensity:
+  - 0
+  tileBreakRerollReduction: 20
+  lightColor: Orange
+  texturePath: /Textures/Effects/fire.rsi
+  fireStates: 3
+
+- type: entity
+  name: AER-9
+  parent: N14BaseWeaponPowerCellMedium
+  id: N14WeaponLaserRifle
+  description: A sturdy pre-war laser rifle. Fires a standard red laser beam — reliable, well-understood technology
+    that remains the backbone of energy weapon armories.
+  components:
+  - type: Wieldable
+  - type: GunWieldBonus
+    minAngle: -24
+    maxAngle: -50
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Battery/laser_rifle.rsi
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-unshaded-4
+      map:
+      - enum.GunVisualLayers.MagUnshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _Nuclear14/Objects/Weapons/Guns/Battery/laser_rifle.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: true
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: N14MicrofusionCellRed
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        whitelist:
+          tags:
+          - N14MicrofusionCell
+  - type: Gun
+    fireRate: 3.5
+    soundGunshot:
+      collection: N14LaserAutoRifleGunshot
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: StaticPrice
+    price: 250
+
+- type: Tag
+  id: N14MicrofusionCell
+
+- type: entity
+  name: N14BasePistol
+  parent: BaseItem
+  id: N14BaseWeaponPistol
+  description: A rooty tooty point and shooty.
+  abstract: true
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+      map:
+      - enum.GunVisualLayers.Base
+    - state: mag-0
+      map:
+      - enum.GunVisualLayers.Mag
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,1
+    - 0,1,0,1
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Pistols/viper.rsi
+    quickEquip: false
+    slots:
+    - suitStorage
+    - Belt
+  - type: Gun
+    projectileSpeed: 60
+    minAngle: 1
+    maxAngle: 7
+    angleIncrease: 0.5
+    angleDecay: 4
+    fireRate: 6
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_cock.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistol
+        insertSound: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
+        ejectSound: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazinePistol
+      gun_chamber:
+        name: Chamber
+        startingItem: CartridgePistol
+        priority: 1
+        whitelist:
+          tags:
+          - CartridgePistol
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot {}
+      gun_chamber: !type:ContainerSlot {}
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: AmmoCounter
+  - type: StaticPrice
+    price: 8
+
+- type: entity
+  name: cardboard box
+  parent: BoxBase
+  id: N14BoxCardboardMREBox
+  description: An old cardboard box for storing things.
+  components:
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,4,3
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/storage.rsi
+    state: c-ration
+  - type: TimedDespawn
+    lifetime: 300
+  - type: PauseTimedDespawnInEntityStorage
+
+- type: entity
+  parent: FoodTinBase
+  id: N14FoodTinK
+  name: k ration
+  description: A canned food product containing the field option of a military combat ration.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Food/Tins/k_ration.rsi
+  - type: FlavorProfile
+    flavors:
+    - piquant
+    - meaty
+    - salty
+  - type: Edible
+    trash:
+    - N14FoodTinKTrash
+  - type: Tag
+    tags:
+    - Meat
+
+- type: entity
+  parent:
+  - FoodTinBase
+  - BaseSlicingRefinableFood
+  id: N14FoodTinKCracker
+  name: k ration crackers
+  description: A canned food product containing crackers as part of a military combat ration. Use a knife to portion
+    the crackers out.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Food/Tins/c_ration_2.rsi
+  - type: ToolRefinable
+    refineResult:
+    - id: N14FoodCrackerKSlice
+      amount: 5
+  - type: FlavorProfile
+    flavors:
+    - butter
+    - bread
+  - type: Edible
+    trash:
+    - N14FoodTinC2Trash
+  - type: Tag
+    tags:
+    - Bread
+
+- type: entity
+  parent: FoodTinBase
+  id: N14FoodTinC3
+  name: c ration type 3
+  description: A canned food product containing the dessert portion of a military combat ration.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Food/Tins/c_ration_3.rsi
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - fruity
+    - cheap
+  - type: Edible
+    trash:
+    - N14FoodTinC3Trash
+  - type: Tag
+    tags:
+    - Fruit
+
+- type: entity
+  parent: N14CigPackBase
+  id: N14CigarettePackWinston
+  name: Winston cigs pack
+  description: 'A refined red cigarette packet. A label on the packaging reads: Winston. Winston tastes good, like
+    a cigarette should!'
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/winston.rsi
+  - type: Item
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/winston.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: N14CigaretteWinston
+        amount: 8
+
+- type: entity
+  parent: N14CigPackBase
+  id: N14CigarettePackSalem
+  name: Salem cigs pack
+  description: 'A refined green cigarette packet. A label on the packaging reads: Salem. Refreshes your taste.'
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/salem.rsi
+  - type: Item
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/salem.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: N14CigaretteSalem
+        amount: 8
+
+- type: entity
+  parent: N14CigPackBase
+  id: N14CigarettePackRepublics
+  name: Republics cig pack
+  description: 'A rustic cardboard cigarette pack with the flag of the New California Republic on it. A label on
+    the packaging reads: Republics. Taste the freedom, feel the burn.'
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/republics.rsi
+  - type: Item
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/republics.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: N14CigaretteRepublic
+        amount: 8
+
+- type: entity
+  parent: N14CigPackBase
+  id: N14CigarettePackMarlboro
+  name: Marlboro cigs pack
+  description: 'A cool red cigarette packet. A label on the packaging reads: Marlboro. Where there''s a man, there''s
+    a Marlboro.'
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/marlboro.rsi
+  - type: Item
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/marlboro.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: N14CigaretteMarlboro
+        amount: 8
+
+- type: entity
+  parent: N14CigPackBase
+  id: N14CigarettePackKool
+  name: Kools cigs pack
+  description: 'A kool green cigarette packet. A label on the packaging reads: KOOL. So good, it''s got to be KOOL!'
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/kool.rsi
+  - type: Item
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/kool.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: N14CigaretteKool
+        amount: 8
+
+- type: entity
+  parent: BaseWeaponRifle
+  id: N14WeaponRifleBase
+  abstract: true
+  components:
+  - type: Item
+    size: Large
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Wieldable
+    wieldedSpeedModifier: 0.85
+  - type: GunWieldBonus
+    minAngle: -21
+    maxAngle: -38
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot {}
+      gun_chamber: !type:ContainerSlot {}
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  id: N14BaseWeaponPowerCellSmall
+  parent: N14BaseWeaponPowerCell
+  abstract: true
+  components:
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Battery/taser.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,0
+    - 0,1,0,1
+  - type: Gun
+    availableModes:
+    - Semiauto
+    minAngle: 1
+    maxAngle: 9
+    angleIncrease: 0.5
+    angleDecay: 4
+
+- type: Tag
+  id: N14PowerCellSmall
+
+- type: entity
+  name: microfusion cell
+  description: A rechargeable energy cell. Its calibration determines the beam emitted by a compatible laser.
+  id: N14BasePowerCell
+  abstract: true
+  parent: BasePowerCell
+  components:
+  - type: Battery
+    pricePerJoule: 0.015
+  - type: Explosive
+    explosionType: N14DefaultStructural
+    maxIntensity: 200
+    intensitySlope: 1.5
+  - type: Tag
+    tags:
+    - N14MicrofusionCell
+    - N14AmmoCell
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Ammunition/Battery/microfusion.rsi
+  - type: InjectableSolution
+    solution: battery
+  - type: DrawableSolution
+    solution: battery
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Zinc
+        Quantity: 5
+  - type: Appearance
+  - type: Riggable
+  - type: LaserCell
+    fireCost: 50
+    shot: N14MFLaserRed
+
+- type: entity
+  parent: Clothing
+  id: N14IDCard
+  name: identification card
+  description: Make sure you don't lose this, or you're in some deep shit.
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/id_cards.rsi
+  - type: Clothing
+    slots:
+    - idcard
+    sprite: Objects/Misc/id_cards.rsi
+  - type: Item
+    heldPrefix: default
+    size: Small
+  - type: Access
+  - type: IdCard
+  - type: StationRecordKeyStorage
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+
+- type: entity
+  id: N14CleanGauze1
+  parent: N14CleanGauze10
+  suffix: Single
+  components:
+  - type: Stack
+    stackType: N14CleanGauze10
+    count: 1
+
+- type: entity
+  id: N14BaseWeaponPowerCellMedium
+  parent: N14BaseWeaponPowerCell
+  abstract: true
+  components:
+  - type: Item
+    size: Large
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Battery/taser.rsi
+    quickEquip: false
+    slots:
+    - Belt
+
+- type: entity
+  parent: FoodTinBaseTrash
+  id: N14FoodTinKTrash
+  name: K ration
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Food/Tins/k_ration.rsi
+
+- type: entity
+  parent: FoodTinBaseTrash
+  id: N14FoodTinC2Trash
+  name: c ration type 2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Food/Tins/c_ration_2.rsi
+
+- type: entity
+  parent: FoodTinBaseTrash
+  id: N14FoodTinC3Trash
+  name: c ration type 3
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Food/Tins/c_ration_3.rsi
+
+- type: entity
+  id: N14CigPackBase
+  parent:
+  - BaseStorageItem
+  - BaseBagOpenClose
+  name: cigarette pack
+  abstract: true
+  components:
+  - type: Sprite
+    scale: 0.65, 0.65
+    layers:
+    - state: closed
+    - state: open
+      map:
+      - openLayer
+      visible: false
+    - state: overlay_cig_0
+      map:
+      - cig0
+      sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/overlays.rsi
+      visible: false
+    - state: overlay_cig_1
+      map:
+      - cig1
+      sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/overlays.rsi
+      visible: false
+    - state: overlay_cig_2
+      map:
+      - cig2
+      sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/overlays.rsi
+      visible: false
+    - state: overlay_cig_3
+      map:
+      - cig3
+      sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/overlays.rsi
+      visible: false
+    - state: overlay_cig_4
+      map:
+      - cig4
+      sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/overlays.rsi
+      visible: false
+    - state: overlay_cig_5
+      map:
+      - cig5
+      sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/overlays.rsi
+      visible: false
+    - state: overlay_cig_6
+      map:
+      - cig6
+      sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/overlays.rsi
+      visible: false
+    - state: overlay_cig_7
+      map:
+      - cig7
+      sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/overlays.rsi
+      visible: false
+    - state: overlay_cig_8
+      map:
+      - cig8
+      sprite: _Nuclear14/Objects/Consumable/Smokeables/Packs/overlays.rsi
+      visible: false
+  - type: Tag
+    tags:
+    - CigPack
+    - Trash
+  - type: PhysicalComposition
+    materialComposition:
+      Cardboard: 10
+  - type: Item
+    size: Tiny
+    shape:
+    - 0,0,0,1
+  - type: Storage
+    grid:
+    - 0,0,4,1
+    whitelist:
+      tags:
+      - Cigarette
+      - Lighter
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: Cigarette
+        amount: 8
+  - type: ItemCounter
+    count:
+      tags:
+      - Cigarette
+    composite: true
+    layerStates:
+    - cig0
+    - cig1
+    - cig2
+    - cig3
+    - cig4
+    - cig5
+    - cig6
+    - cig7
+    - cig8
+  - type: Appearance
+  - type: StaticPrice
+    price: 5
+
+- type: entity
+  parent: N14Cigarette
+  id: N14CigaretteWinston
+  description: A Winston brand cigarette.
+  suffix: winston
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Cigarettes/winston.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Cigarettes/winston.rsi
+
+- type: entity
+  parent: N14CigaretteKool
+  id: N14CigaretteSalem
+  description: A Salem brand cigarette.
+  suffix: salem
+
+- type: entity
+  parent: N14Cigarette
+  id: N14CigaretteRepublic
+  description: A Republic brand cigarette.
+  suffix: republic
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Cigarettes/republic.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Cigarettes/republic.rsi
+
+- type: entity
+  parent: N14Cigarette
+  id: N14CigaretteMarlboro
+  description: A Marlboro brand cigarette.
+  suffix: marlboro
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Cigarettes/marl.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Cigarettes/marl.rsi
+
+- type: entity
+  parent: N14Cigarette
+  id: N14CigaretteKool
+  description: A Kool brand cigarette.
+  suffix: kool
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Cigarettes/kool.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Cigarettes/kool.rsi
+
+- type: entity
+  id: N14BaseWeaponPowerCell
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Sprite
+  - type: Item
+    size: Large
+  - type: AmmoCounter
+  - type: Gun
+    minAngle: 25
+    maxAngle: 60
+    angleIncrease: 4
+    angleDecay: 16
+    fireRate: 1
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: N14MicrofusionCellRed
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        whitelist:
+          tags:
+          - N14MicrofusionCell
+  - type: Appearance
+  - type: StaticPrice
+    price: 25
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot {}
+  - type: PowerCellSlot
+    cellSlotId: gun_magazine
+  - type: BatteryAmmoProvider
+    proto: N14MFLaserRed
+    fireCost: 25
+    useLaserCell: true
+
+- type: Tag
+  id: Lighter
+
+- type: entity
+  parent: Cigarette
+  id: N14Cigarette
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
+    state: unlit-icon
+    scale: 0.5, 0.5
+  - type: Tag
+    tags:
+    - SuperMutantWearable
+    - Cigarette
+    - Trash
+  - type: SpaceGarbage
+  - type: Clothing
+    sprite: _Nuclear14/Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
+    slots:
+    - mask
+    equippedPrefix: unlit
+  - type: Item
+    size: Tiny
+
+- type: Tag
+  id: SuperMutantWearable
+
+- type: injectorMode
+  parent: N14ChemicalSyringeInjectMode
+  id: N14StimpakInjectMode
+  transferAmounts:
+  - 25
+
+- type: entity
+  parent: FoodBreadSliceBase
+  id: N14FoodCrackerKSlice
+  name: K ration cracker
+  description: Also called a ranger cracker for its buttery flavour.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Consumable/Food/Tins/crackers.rsi
+    layers:
+    - state: k_cracker
+  - type: FlavorProfile
+    flavors: [butter, bread]
+  - type: StaticPrice
+    price: 1
+  - type: Solution
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 1
