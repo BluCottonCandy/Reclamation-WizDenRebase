@@ -205,26 +205,6 @@
     state: rubber_single
 
 - type: entity
-  parent: N14TableWoodSquare
-  id: N14TableWoodCabledrum
-  name: cable drum
-  description: A wooden cable drum, has some cracks in it.
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
-    state: cable_reel
-
-- type: entity
-  parent: N14TableWoodSquare
-  id: N14TableWoodLow
-  name: low wooden table
-  description: A low wooden square table.
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
-    state: table_wood_low
-
-- type: entity
   parent:
   - N14WallBunkerSlantedIndestructible
   - N14BaseWallSlantedMetalStrong
@@ -374,26 +354,6 @@
   - type: Sprite
     sprite: _Nuclear14/Structures/Furniture/rugs.rsi
     state: mat_blank
-
-- type: entity
-  parent: N14TableDeskSchool
-  id: N14TableWoodSquare
-  name: square wooden table
-  description: A wooden square table.
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
-    state: table_wood_square
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape: !type:PhysShapeAabb
-          bounds: -0.35,-0.15,0.35,0.45
-        density: 55
-        mask:
-        - TableMask
-        layer:
-        - TableLayer
 
 - type: entity
   parent: N14BaseWallSlanted
@@ -588,36 +548,6 @@
     damageContainer: Inorganic
 
 - type: entity
-  id: N14TableDeskSchool
-  parent: N14FreeTableBase
-  name: school desk
-  description: A wooden desk for studying at.
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Structures/Furniture/Tables/schooldesk.rsi
-    state: desk_1
-  - type: Damageable
-    damageModifierSet: Wood
-  - type: Destructible
-    thresholds:
-    - trigger: !type:DamageTrigger
-        damage: 50
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WoodDestroy
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          MaterialWoodPlank:
-            min: 1
-            max: 1
-      - !type:DoActsBehavior
-        acts:
-        - Destruction
-  - type: Injurable
-    damageContainer: Inorganic
-
-- type: entity
   parent: BaseWallIndestructible
   id: N14BaseWallSlanted
   suffix: slanted
@@ -683,52 +613,5 @@
         layer:
         - MidImpassable
         - LowImpassable
-  - type: Injurable
-    damageContainer: Inorganic
-
-- type: entity
-  id: N14FreeTableBase
-  parent: BaseStructure
-  name: table
-  description: A square piece of metal standing on four metal legs.
-  abstract: true
-  components:
-  - type: Damageable
-    damageModifierSet: Metallic
-  - type: Destructible
-    thresholds:
-    - trigger: !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WoodDestroy
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          SheetSteel1:
-            min: 1
-            max: 1
-      - !type:DoActsBehavior
-        acts:
-        - Destruction
-  - type: PlaceableSurface
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape: !type:PhysShapeAabb
-          bounds: -0.45,-0.45,0.45,0.45
-        density: 55
-        mask:
-        - TableMask
-        layer:
-        - TableLayer
-  - type: Sprite
-    netsync: false
-  - type: Climbable
-  - type: Bonkable
-    bonkDamage:
-      types:
-        Blunt: 4
-  - type: Clickable
   - type: Injurable
     damageContainer: Inorganic

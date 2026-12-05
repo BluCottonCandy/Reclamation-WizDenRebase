@@ -1,0 +1,301 @@
+- type: construction
+  name: reclamation-construction-n14tabledeskschooldamaged-name
+  id: N14TableDeskSchoolDamaged
+  graph: N14WoodTableRecipes
+  targetNode: TableDeskSchoolDamaged
+  category: construction-category-furniture
+  description: reclamation-construction-n14tabledeskschooldamaged-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablewoodend-name
+  id: N14TableWoodEnd
+  graph: N14WoodTableRecipes
+  targetNode: TableWoodEnd
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablewoodend-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablewoodround-name
+  id: N14TableWoodRound
+  graph: N14WoodTableRecipes
+  targetNode: TableWoodRound
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablewoodround-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablewoodsquare-name
+  id: N14TableWoodSquare
+  graph: N14WoodTableRecipes
+  targetNode: TableWoodSquare
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablewoodsquare-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablewoodlow-name
+  id: N14TableWoodLow
+  graph: N14WoodTableRecipes
+  targetNode: TableWoodLow
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablewoodlow-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablewoodstand-name
+  id: N14TableWoodStand
+  graph: N14WoodTableRecipes
+  targetNode: TableWoodStand
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablewoodstand-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablewoodcabledrum-name
+  id: N14TableWoodCabledrum
+  graph: N14WoodTableRecipes
+  targetNode: TableWoodCabledrum
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablewoodcabledrum-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tabledeskwood-name
+  id: N14TableDeskWood
+  graph: N14WoodTableRecipes
+  targetNode: TableDeskWood
+  category: construction-category-furniture
+  description: reclamation-construction-n14tabledeskwood-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tabledeskwood2-name
+  id: N14TableDeskWood2
+  graph: N14WoodTableRecipes
+  targetNode: TableDeskWood2
+  category: construction-category-furniture
+  description: reclamation-construction-n14tabledeskwood2-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tabledeskwoodsmall-name
+  id: N14TableDeskWoodSmall
+  graph: N14WoodTableRecipes
+  targetNode: TableDeskWoodSmall
+  category: construction-category-furniture
+  description: reclamation-construction-n14tabledeskwoodsmall-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablecasinocards-name
+  id: N14TableCasinoCards
+  graph: N14WoodTableRecipes
+  targetNode: TableCasinoCards
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablecasinocards-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablecasinopool-name
+  id: N14TableCasinoPool
+  graph: N14WoodTableRecipes
+  targetNode: TableCasinoPool
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablecasinopool-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablewoodenovalwide-name
+  id: N14TableWoodenOvalWide
+  graph: N14WoodTableRecipes
+  targetNode: TableWoodenOvalWide
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablewoodenovalwide-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablewoodensquarewide-name
+  id: N14TableWoodenSquareWide
+  graph: N14WoodTableRecipes
+  targetNode: TableWoodenSquareWide
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablewoodensquarewide-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablecountercraft-name
+  id: N14TableCounterCraft
+  graph: N14WoodTableRecipes
+  targetNode: TableCounterCraft
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablecountercraft-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablecountercraftbend-name
+  id: N14TableCounterCraftBend
+  graph: N14WoodTableRecipes
+  targetNode: TableCounterCraftBend
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablecountercraftbend-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablecountercraftintersect-name
+  id: N14TableCounterCraftIntersect
+  graph: N14WoodTableRecipes
+  targetNode: TableCounterCraftIntersect
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablecountercraftintersect-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablecountercraftcross-name
+  id: N14TableCounterCraftCross
+  graph: N14WoodTableRecipes
+  targetNode: TableCounterCraftCross
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablecountercraftcross-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablecasinodice-name
+  id: N14TableCasinoDice
+  graph: N14WoodTableRecipes
+  targetNode: TableCasinoDice
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablecasinodice-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablecounterbar-name
+  id: N14TableCounterBar
+  graph: N14TableCounterBarRecipes
+  targetNode: TableCounterBar
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablecounterbar-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  canRotate: true
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablemetalgrate-name
+  id: N14TableMetalGrate
+  graph: N14TableMetalGrateRecipes
+  targetNode: TableMetalGrate
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablemetalgrate-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  canRotate: true
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-n14tablewoodsettler-name
+  id: N14TableWoodSettler
+  graph: N14TableRecipes
+  targetNode: TableWoodSettler
+  category: construction-category-furniture
+  description: reclamation-construction-n14tablewoodsettler-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  canRotate: true
+  conditions:
+  - !type:TileNotBlocked {}
+
+- type: construction
+  name: reclamation-construction-tablewoodreinforced-name
+  id: TableWoodReinforced
+  graph: Table
+  targetNode: TableWoodReinforced
+  category: construction-category-furniture
+  description: reclamation-construction-tablewoodreinforced-description
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked {}
