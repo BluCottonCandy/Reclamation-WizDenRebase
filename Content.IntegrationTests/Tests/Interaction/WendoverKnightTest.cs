@@ -27,7 +27,7 @@ namespace Content.IntegrationTests.Tests.Interaction;
 
 public sealed class WendoverKnightTest : GameTest
 {
-    private static readonly Robust.Shared.Prototypes.ProtoId<GameMapPrototype> WendoverKnightBarracksId = "WendoverKnightBarracks";
+    private static readonly string WendoverKnightBarracksId = "WendoverKnightBarracks";
     private static readonly Robust.Shared.Prototypes.ProtoId<RadioChannelPrototype> HandheldId = "Handheld";
     private static readonly Robust.Shared.Prototypes.ProtoId<RadioChannelPrototype> BrotherhoodOfSteelId = "BrotherhoodOfSteel";
 

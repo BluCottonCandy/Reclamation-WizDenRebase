@@ -16,7 +16,7 @@
 
 - type: stack
   id: FloorTileMetalGrate
-  name: metal grate floor
+  name: reclamation-stack-metal-grate-floor
   spawn: FloorTileItemMetalGrate
 
 - type: entity
@@ -37,7 +37,7 @@
 
 - type: stack
   id: FloorTileMetalIndustrial
-  name: industrial floor
+  name: reclamation-stack-industrial-floor
   spawn: FloorTileItemMetalIndustrial
 
 - type: entity
@@ -58,7 +58,7 @@
 
 - type: stack
   id: FloorTileMetalMS13
-  name: metal tile floor
+  name: reclamation-stack-metal-tile-floor
   spawn: FloorTileItemMetalMS13
 
 - type: entity
@@ -81,6 +81,6 @@
 
 - type: stack
   id: FloorTilesItemMS13WoodWide
-  name: wood wide
+  name: reclamation-stack-wood-wide
   spawn: FloorTilesItemMS13WoodWide
   maxCount: 30

@@ -16,7 +16,7 @@ namespace Content.IntegrationTests.Tests.Interaction;
 
 public sealed class LinkedLevelRadioTest : GameTest
 {
-    private static readonly Robust.Shared.Prototypes.ProtoId<GameMapPrototype> EmptyId = "Empty";
+    private static readonly string EmptyId = "Empty";
     private static readonly Robust.Shared.Prototypes.ProtoId<RadioChannelPrototype> MedicalId = "Medical";
     private static readonly Robust.Shared.Prototypes.ProtoId<RadioChannelPrototype> CentComId = "CentCom";
 
