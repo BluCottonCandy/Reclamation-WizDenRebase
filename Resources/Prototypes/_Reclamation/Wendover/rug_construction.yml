@@ -1,0 +1,150 @@
+- type: constructionGraph
+  id: N14Rugs
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: rugmat
+      steps: &smallRugCloth
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+      completed: &snapRugToGrid
+      - !type:SnapToGrid {}
+    - to: rugwelcome
+      steps: *smallRugCloth
+      completed: *snapRugToGrid
+    - to: rugvulgar1
+      steps: *smallRugCloth
+      completed: *snapRugToGrid
+    - to: rugvulgar2
+      steps: *smallRugCloth
+      completed: *snapRugToGrid
+    - to: rugtown
+      steps: *smallRugCloth
+      completed: *snapRugToGrid
+    - to: rugncr
+      steps: *smallRugCloth
+      completed: *snapRugToGrid
+    - to: rugbos
+      steps: *smallRugCloth
+      completed: *snapRugToGrid
+    - to: rubbersingle
+      steps: *smallRugCloth
+      completed: *snapRugToGrid
+    - to: rubber1
+      steps: *smallRugCloth
+      completed: *snapRugToGrid
+    - to: rubber2
+      steps: *smallRugCloth
+      completed: *snapRugToGrid
+    - to: rubber3
+      steps: *smallRugCloth
+      completed: *snapRugToGrid
+    - to: rubberlarge
+      steps: &largeRugCloth
+      - material: Cloth
+        amount: 3
+        doAfter: 3
+      completed: *snapRugToGrid
+    - to: rugblue
+      steps: *largeRugCloth
+      completed: *snapRugToGrid
+    - to: rugblueshag
+      steps: *largeRugCloth
+      completed: *snapRugToGrid
+    - to: rugfancy
+      steps: *largeRugCloth
+      completed: *snapRugToGrid
+    - to: rugred
+      steps: *largeRugCloth
+      completed: *snapRugToGrid
+    - to: rugyellow
+      steps: *largeRugCloth
+      completed: *snapRugToGrid
+
+  - node: rugmat
+    entity: N14RugMat
+    edges: &dismantleSmallRug
+    - to: start
+      steps:
+      - tool: Prying
+        doAfter: 2
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 2
+      - !type:DeleteEntity {}
+
+  - node: rugwelcome
+    entity: N14RugMatWelcome
+    edges: *dismantleSmallRug
+
+  - node: rugvulgar1
+    entity: N14RugMatVulgar1
+    edges: *dismantleSmallRug
+
+  - node: rugvulgar2
+    entity: N14RugMatVulgar2
+    edges: *dismantleSmallRug
+
+  - node: rugtown
+    entity: N14RugMatTown
+    edges: *dismantleSmallRug
+
+  - node: rugncr
+    entity: N14RugMatNCR
+    edges: *dismantleSmallRug
+
+  - node: rugbos
+    entity: N14RugMatBOS
+    edges: *dismantleSmallRug
+
+  - node: rubbersingle
+    entity: N14RugMatRubberSingle
+    edges: *dismantleSmallRug
+
+  - node: rubber1
+    entity: N14RugMatRubber1
+    edges: *dismantleSmallRug
+
+  - node: rubber2
+    entity: N14RugMatRubber2
+    edges: *dismantleSmallRug
+
+  - node: rubber3
+    entity: N14RugMatRubber3
+    edges: *dismantleSmallRug
+
+  - node: rubberlarge
+    entity: N14RugMatRubberLarge
+    edges: &dismantleLargeRug
+    - to: start
+      steps:
+      - tool: Prying
+        doAfter: 3
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 3
+      - !type:DeleteEntity {}
+
+  - node: rugblue
+    entity: N14RugBlue
+    edges: *dismantleLargeRug
+
+  - node: rugblueshag
+    entity: N14RugBlueShag
+    edges: *dismantleLargeRug
+
+  - node: rugfancy
+    entity: N14RugBrownFancy
+    edges: *dismantleLargeRug
+
+  - node: rugred
+    entity: N14RugRed
+    edges: *dismantleLargeRug
+
+  - node: rugyellow
+    entity: N14RugYellow
+    edges: *dismantleLargeRug
