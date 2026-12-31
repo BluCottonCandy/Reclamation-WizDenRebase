@@ -677,6 +677,8 @@
   categories:
   - HideSpawnMenu
   components:
+  - type: TimedDespawn
+    lifetime: 1 # Transient detonator, also clean up if its trigger fails.
   - type: TriggerOnSpawn
   - type: ExplodeOnTrigger
   - type: Explosive
@@ -1700,6 +1702,7 @@
   components:
   - type: Sprite
     sprite: Objects/Misc/id_cards.rsi
+    state: default
   - type: Clothing
     slots:
     - idcard

@@ -23,7 +23,7 @@
           reagent: ReclamationSoothingPowder
           min: 20
 - type: entity
-  parent: Pill
+  parent: [SolutionPill, BaseItem]
   id: ReclamationSoothingPowder
   name: herbal pain reliever
   description: A bitter herbal pain reliever made from xander root, broc flower and wild agave. Slowly metabolizes
@@ -42,3 +42,36 @@
         Quantity: 10
   - type: Item
     size: Small
+  # Use edible behavior without the Pill component that forces pill sprites.
+  - type: Edible
+    delay: 0.6
+    forceFeedDelay: 2
+    transferAmount: null
+    edible: Pill
+  - type: BadFood
+  - type: FlavorProfile
+    ignoreReagents: []
+  - type: ExplosionResistance
+    damageCoefficient: 0.025 # survives conventional explosives but not minibombs and nukes
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:SpillBehavior
+        solution: food
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: SolutionSpiker
+    sourceSolution: food
+  - type: Extractable
+    grindableSolutionName: food
+  - type: StaticPrice
+    price: 0
+  - type: Tag
+    tags:
+    - Pill

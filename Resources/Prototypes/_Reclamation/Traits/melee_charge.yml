@@ -1,7 +1,7 @@
 - type: entity
   id: MisfitsActionMeleeCharge
-  name: action-name-MisfitsActionMeleeCharge
-  description: action-description-MisfitsActionMeleeCharge
+  name: "Charge!"
+  description: "Charge in the designated direction at a steep Stamina cost."
   categories:
   - HideSpawnMenu
   components:

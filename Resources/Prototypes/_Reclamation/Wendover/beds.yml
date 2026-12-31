@@ -124,7 +124,7 @@
       graph: N14Bed
       node: bedroll
     - type: StaticPrice
-      price: 6
+      price: 20
 
 - type: entity
   parent: N14Bedroll

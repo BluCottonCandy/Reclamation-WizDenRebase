@@ -59,6 +59,22 @@ jobs:
         $env:DOTNET_gcServer=1
         dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
 
+    # Surface NUnit assertions when the test adapter only prints the pool cleanup trace.
+    - name: Show integration failure details
+      if: failure()
+      shell: pwsh
+      run: |
+        Get-ChildItem -Path test_results -Recurse -Filter '*.xml' -ErrorAction SilentlyContinue | ForEach-Object {
+          [xml]$report = Get-Content -LiteralPath $_.FullName -Raw
+          foreach ($case in $report.SelectNodes("//test-case[@result='Failed' or @result='Warning']")) {
+            Write-Host "NUnit case $($case.GetAttribute('fullname'))"
+            foreach ($detail in $case.SelectNodes("failure/message|reason/message|assertions/assertion/message") | Select-Object -First 10) {
+              $msg = $detail.InnerText -replace '[\\r\\n]+', ' '
+              Write-Host ("NUnit detail " + $msg.Substring(0, [Math]::Min(600, $msg.Length)))
+            }
+          }
+        }
+
     - name: Archive NUnit3 test results.
       if: always()
       uses: actions/upload-artifact@v4

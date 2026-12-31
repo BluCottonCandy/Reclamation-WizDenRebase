@@ -72,7 +72,7 @@
         spawn:
           SheetSteel1:
             min: 5
-            max: 10
+            max: 5
       - !type:DoActsBehavior
         acts:
         - Destruction

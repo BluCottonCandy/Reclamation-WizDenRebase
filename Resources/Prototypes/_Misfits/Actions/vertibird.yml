@@ -1,8 +1,8 @@
 # #Misfits Add - Flyable vertibird pilot action.
 - type: entity
   id: ActionVertibirdTakeOff
-  name: action-name-vertibird-takeoff
-  description: action-description-vertibird-takeoff
+  name: "Take off"
+  description: "Lift the vertibird into flight."
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -17,8 +17,8 @@
 
 - type: entity
   id: ActionVertibirdLand
-  name: action-name-vertibird-land
-  description: action-description-vertibird-land
+  name: "Land"
+  description: "Bring the vertibird down to the current level."
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -33,8 +33,8 @@
 
 - type: entity
   id: ActionVertibirdMoveUp
-  name: action-name-vertibird-move-up
-  description: action-description-vertibird-move-up
+  name: "Ascend z-level"
+  description: "Move the airborne vertibird to the z-level above."
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -49,8 +49,8 @@
 
 - type: entity
   id: ActionVertibirdMoveDown
-  name: action-name-vertibird-move-down
-  description: action-description-vertibird-move-down
+  name: "Descend z-level"
+  description: "Move the airborne vertibird to the z-level below."
   categories: [ HideSpawnMenu ]
   components:
   - type: Action

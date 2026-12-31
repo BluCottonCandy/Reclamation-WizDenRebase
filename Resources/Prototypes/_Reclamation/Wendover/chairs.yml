@@ -334,6 +334,8 @@
   name: folding chair
   suffix: folding
   components:
+  - type: StaticPrice
+    price: 14
   - type: Sprite
     sprite: Structures/Furniture/folding_chair.rsi
     layers:

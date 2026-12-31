@@ -32,7 +32,7 @@
 
 - type: material
   id: N14RawIron
-  stackEntity: N14IronOre
+  stackEntity: N14IronOre1
   name: materials-raw-N14iron
   unit: materials-unit-chunk
   icon:
