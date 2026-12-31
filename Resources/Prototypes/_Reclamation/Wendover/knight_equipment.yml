@@ -107,6 +107,7 @@
   name: Brotherhood radio earpiece
   components:
   - type: ActiveRadio
+    channels: [PBS, Handheld]
   - type: ContainerFill
     containers:
       key_slots:
