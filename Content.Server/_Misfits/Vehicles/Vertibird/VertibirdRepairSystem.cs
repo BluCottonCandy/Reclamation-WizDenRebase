@@ -14,7 +14,7 @@ using Content.Shared.Tools.Systems;
 
 namespace Content.Server._Misfits.Vehicles.Vertibird;
 
-public sealed class VertibirdRepairSystem : EntitySystem
+public sealed partial class VertibirdRepairSystem : EntitySystem
 {
     [Dependency] private SharedChargesSystem _charges = default!;
     [Dependency] private DamageableSystem _damageable = default!;

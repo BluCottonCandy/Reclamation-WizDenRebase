@@ -12,9 +12,9 @@ namespace Content.Client._Misfits.Vehicles.Vertibird;
 /// <see cref="CanDropTargetEvent"/> are only ever raised there. The server re-checks
 /// the drop it receives; this only decides what the cursor lets you attempt.
 /// </summary>
-public sealed class VertibirdCargoDragSystem : EntitySystem
+public sealed partial class VertibirdCargoDragSystem : EntitySystem
 {
-    [Dependency] private readonly SharedVertibirdSystem _vertibird = default!;
+    [Dependency] private SharedVertibirdSystem _vertibird = default!;
 
     public override void Initialize()
     {

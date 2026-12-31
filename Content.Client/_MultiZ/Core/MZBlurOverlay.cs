@@ -18,11 +18,11 @@ namespace Content.Client._MultiZ.Core;
 /// Blur overlay applied when looking up or down between Z-levels.
 /// Renders a semi-transparent dark tint over the viewport edges.
 /// </summary>
-public sealed class MZBlurOverlay : Overlay
+public sealed partial class MZBlurOverlay : Overlay
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 

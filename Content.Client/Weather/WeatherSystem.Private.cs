@@ -8,7 +8,7 @@ namespace Content.Client.Weather;
 
 public sealed partial class WeatherSystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
     private EntityUid? _privateOwner;
     private EntityUid? _privateSound;
     private EntityUid? _privateMap;

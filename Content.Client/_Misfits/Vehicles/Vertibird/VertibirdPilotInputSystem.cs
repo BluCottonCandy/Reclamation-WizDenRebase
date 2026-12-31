@@ -13,7 +13,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._Misfits.Vehicles.Vertibird;
 
-public sealed class VertibirdPilotInputSystem : EntitySystem
+public sealed partial class VertibirdPilotInputSystem : EntitySystem
 {
     private const float CameraPanFactor = 0.55f;
     private const float CameraMaxOffset = 10f;
@@ -21,12 +21,12 @@ public sealed class VertibirdPilotInputSystem : EntitySystem
     private const float CameraSyncThreshold = 0.1f;
     private static readonly TimeSpan CameraSyncInterval = TimeSpan.FromSeconds(0.1);
 
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IEyeManager _eyeManager = default!;
+    [Dependency] private IInputManager _input = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private EntityUid? _cameraPilot;
     private Vector2 _cameraOffset;
@@ -60,7 +60,7 @@ public sealed class VertibirdPilotInputSystem : EntitySystem
             !_input.MouseScreenPosition.IsValid ||
             !TryGetActiveVertibird(pilot, out _) ||
             !TryComp<EyeComponent>(pilot, out var eye) ||
-            !TryComp<TransformComponent>(pilot, out var xform))
+            !TryComp(pilot, out TransformComponent? xform))
         {
             ResetCamera();
             return;

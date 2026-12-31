@@ -16,18 +16,19 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._ReclamationProject.Blindness;
 
-public sealed class BlindConcentrationSystem : EntitySystem
+public sealed partial class BlindConcentrationSystem : EntitySystem
 {
+    private static readonly Robust.Shared.Prototypes.EntProtoId ReclamationActionBlindConcentrateId = "ReclamationActionBlindConcentrate";
     public const float WhisperRange = 7f;
     public const float SpeakingRange = 14f;
     [Dependency] private BlindAwarenessSystem _awareness = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly StorageSystem _storage = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly MobStateSystem _mob = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private StorageSystem _storage = default!;
+    [Dependency] private HandsSystem _hands = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private MobStateSystem _mob = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -48,7 +49,7 @@ public sealed class BlindConcentrationSystem : EntitySystem
         if (HasComp<SensitiveHearingComponent>(uid))
             EnableAutomaticFocus(uid, comp);
         else
-            _actions.AddAction(uid, ref comp.Action, "ReclamationActionBlindConcentrate");
+            _actions.AddAction(uid, ref comp.Action, ReclamationActionBlindConcentrateId);
         // Exclusive loadouts delete the default bag and its contents later in this tick.
         // Wait for equipment selection to finish before creating the one starting blindfold.
         Timer.Spawn(0, () =>
@@ -92,7 +93,7 @@ public sealed class BlindConcentrationSystem : EntitySystem
             return;
         focus.OpenEyeRadiusMultiplier = BlindConcentrationComponent.DefaultOpenEyeRadiusMultiplier;
         Stop(uid, focus);
-        _actions.AddAction(uid, ref focus.Action, "ReclamationActionBlindConcentrate");
+        _actions.AddAction(uid, ref focus.Action, ReclamationActionBlindConcentrateId);
     }
 
     public bool HasExtendedHearing(EntityUid uid)

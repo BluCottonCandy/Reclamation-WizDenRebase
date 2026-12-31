@@ -15,18 +15,18 @@ using Robust.Shared.Audio;
 namespace Content.Server._NC.Trade;
 
 
-public sealed class NcStoreSystem : EntitySystem
+public sealed partial class NcStoreSystem : EntitySystem
 {
     private const float MaxUseDistance = 2.5f;
     private const float MaxCrateDistance = 4f;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly NcStoreLogicSystem _logic = default!;
-    [Dependency] private readonly PopupSystem _popups = default!;
-    [Dependency] private readonly StoreStructuredSystem _storeUi = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private NcStoreLogicSystem _logic = default!;
+    [Dependency] private PopupSystem _popups = default!;
+    [Dependency] private StoreStructuredSystem _storeUi = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

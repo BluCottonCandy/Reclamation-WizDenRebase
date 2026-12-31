@@ -101,7 +101,7 @@ public sealed partial class ProximityNPCSystem : EntitySystem
         _nearby.Clear();
         _next = 0;
         _pursuits.RemoveWhere(PursuitExpired);
-        if (EntityManager.Count<ProximityNPCComponent>() == 0)
+        if (Count<ProximityNPCComponent>() == 0)
             return;
 
         var players = EntityQueryEnumerator<ActorComponent, TransformComponent>();

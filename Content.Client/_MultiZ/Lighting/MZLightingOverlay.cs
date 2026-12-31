@@ -22,11 +22,11 @@ namespace Content.Client._MultiZ.Lighting;
 /// Projects point lights from adjacent Z-levels through openings.
 /// Lights on the level above/below appear on the current level at matching world positions.
 /// </summary>
-public sealed class MZLightingOverlay : Overlay
+public sealed partial class MZLightingOverlay : Overlay
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 

@@ -18,7 +18,7 @@ public sealed partial class MedievalHeavyAttackSystem : EntitySystem
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
 
-    [Dependency] private readonly MovementModStatusSystem _movement = default!;
+    [Dependency] private MovementModStatusSystem _movement = default!;
 
     public override void Initialize()
     {

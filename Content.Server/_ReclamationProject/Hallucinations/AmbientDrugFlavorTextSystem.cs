@@ -15,13 +15,14 @@ namespace Content.Server._ReclamationProject.Hallucinations;
 
 public sealed partial class AmbientDrugFlavorTextSystem : EntityEffectSystem<ActorComponent, AmbientDrugFlavorText>
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly SymptomSpeechSystem _speech = default!;
+    private static readonly Robust.Shared.Prototypes.ProtoId<SymptomSpeechPrototype> SymptomDrugHighId = "SymptomDrugHigh";
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private SymptomSpeechSystem _speech = default!;
 
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
 
     protected override void Effect(Entity<ActorComponent> ent, ref EntityEffectEvent<AmbientDrugFlavorText> args)
     {
@@ -29,7 +30,7 @@ public sealed partial class AmbientDrugFlavorTextSystem : EntityEffectSystem<Act
         if (flavor.MessageKeys.Count == 0)
             return;
         if (!HasComp<DrugHallucinationResistanceComponent>(ent) &&
-            _prototypes.Index<SymptomSpeechPrototype>("SymptomDrugHigh").SourceMessages.Any(key => flavor.MessageKeys.Contains(key)))
+            _prototypes.Index<SymptomSpeechPrototype>(SymptomDrugHighId).SourceMessages.Any(key => flavor.MessageKeys.Contains(key)))
             _status.TryUpdateStatusEffectDuration(ent, "ReclamationDrugHigh", TimeSpan.FromSeconds(5));
         var cooldowns = EnsureComp<DrugAmbienceCooldownComponent>(ent);
         if (cooldowns.NextAllowed.GetValueOrDefault(flavor.CooldownId) > _timing.CurTime)

@@ -6,10 +6,10 @@ using Robust.Shared.Timing;
 namespace Content.Server._ReclamationProject.Blindness;
 
 /// <summary>Records successful gunfire at a fixed location, without revealing subsequent movement.</summary>
-public sealed class QuietGunshotSystem : EntitySystem
+public sealed partial class QuietGunshotSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transforms = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transforms = default!;
 
     public override void Initialize()
     {

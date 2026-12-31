@@ -14,7 +14,7 @@ namespace Content.Server._Misfits.Vehicles.Vertibird;
 /// otherwise means waiting out a 55 second startup and hauling fuel and gun belts
 /// to the pad every time.
 /// </summary>
-public sealed class VertibirdAdminVerbSystem : EntitySystem
+public sealed partial class VertibirdAdminVerbSystem : EntitySystem
 {
     [Dependency] private IAdminManager _admin = default!;
 

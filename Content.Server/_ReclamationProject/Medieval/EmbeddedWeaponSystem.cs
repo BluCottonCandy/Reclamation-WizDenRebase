@@ -19,10 +19,10 @@ public sealed partial class EmbeddedWeaponInjuryComponent : Component
 /// <summary>Only weapons currently lodged in a body need recurring damage updates.</summary>
 public sealed partial class EmbeddedWeaponSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly AimedHitSystem _aim = default!;
-    [Dependency] private readonly MobStateSystem _mob = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private DamageableSystem _damage = default!;
+    [Dependency] private AimedHitSystem _aim = default!;
+    [Dependency] private MobStateSystem _mob = default!;
 
     public override void Initialize()
     {

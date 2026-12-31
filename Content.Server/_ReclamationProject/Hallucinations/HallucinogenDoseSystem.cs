@@ -14,8 +14,9 @@ namespace Content.Server._ReclamationProject.Hallucinations;
 
 public sealed partial class HallucinogenDoseSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    private static readonly Robust.Shared.Prototypes.ProtoId<SymptomSpeechPrototype> SymptomDrugHighId = "SymptomDrugHigh";
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private Dictionary<string, FixedPoint2> _current = new();
     private HashSet<string>? _hallucinogens;
@@ -36,7 +37,7 @@ public sealed partial class HallucinogenDoseSystem : EntitySystem
 
     private HashSet<string> FindHallucinogens()
     {
-        var messages = _prototypes.Index<SymptomSpeechPrototype>("SymptomDrugHigh").SourceMessages.ToHashSet();
+        var messages = _prototypes.Index<SymptomSpeechPrototype>(SymptomDrugHighId).SourceMessages.ToHashSet();
         return _prototypes.EnumeratePrototypes<ReagentPrototype>()
             .Where(r => r.Metabolisms?.Metabolisms.Values.Any(m => m.Effects.Any(effect =>
                 effect is ModifyStatusEffect { Type: StatusEffectMetabolismType.Add } status &&

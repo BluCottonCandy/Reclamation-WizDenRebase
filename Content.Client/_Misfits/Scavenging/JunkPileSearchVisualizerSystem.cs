@@ -9,8 +9,8 @@ namespace Content.Client._Misfits.Scavenging;
 /// </summary>
 public sealed partial class JunkPileSearchVisualizerSystem : VisualizerSystem<JunkPileSearchableComponent>
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
 
     protected override void OnAppearanceChange(EntityUid uid, JunkPileSearchableComponent component,
         ref AppearanceChangeEvent args)

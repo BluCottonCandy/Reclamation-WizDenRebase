@@ -19,11 +19,11 @@ namespace Content.Client._MultiZ.Core;
 /// rendered as the lower map. Sky-map entities are not part of that lower-map
 /// viewport pass and must be composited explicitly.
 /// </summary>
-public sealed class MZSkyPlayerOverlay : Overlay
+public sealed partial class MZSkyPlayerOverlay : Overlay
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 

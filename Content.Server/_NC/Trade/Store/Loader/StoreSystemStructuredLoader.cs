@@ -5,14 +5,14 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._NC.Trade;
 
 
-public sealed class StoreSystemStructuredLoader : EntitySystem
+public sealed partial class StoreSystemStructuredLoader : EntitySystem
 {
 
-    [Dependency] private readonly NcContractSystem _contracts = default!;
+    [Dependency] private NcContractSystem _contracts = default!;
 
     private readonly HashSet<EntityUid> _contractsInitialized = new();
     private readonly HashSet<EntityUid> _loadedStores = new();
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     public override void Initialize()
     {

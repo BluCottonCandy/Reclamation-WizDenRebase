@@ -15,15 +15,15 @@ public sealed partial class NcStoreLogicSystem : EntitySystem
 {
     private static readonly IComparer<string> OrdinalIds = new OrdinalIdComparer();
 
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] public readonly NcStoreCurrencySystem _currency = default!;
-    [Dependency] private readonly EntityStorageSystem _entityStorage = default!;
-    [Dependency] public readonly IEntityManager _ents = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] public readonly NcStoreInventorySystem _inventory = default!;
-    [Dependency] public readonly IPrototypeManager _protos = default!;
-    [Dependency] private readonly SharedSpecialSystem _special = default!;
-    [Dependency] public readonly SharedStackSystem _stacks = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] public NcStoreCurrencySystem _currency = default!;
+    [Dependency] private EntityStorageSystem _entityStorage = default!;
+    [Dependency] public IEntityManager _ents = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] public NcStoreInventorySystem _inventory = default!;
+    [Dependency] public IPrototypeManager _protos = default!;
+    [Dependency] private SharedSpecialSystem _special = default!;
+    [Dependency] public SharedStackSystem _stacks = default!;
 
     public override void Initialize()
     {

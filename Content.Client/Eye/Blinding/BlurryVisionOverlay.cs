@@ -12,11 +12,15 @@ namespace Content.Client.Eye.Blinding
 {
     public sealed partial class BlurryVisionOverlay : Overlay
     {
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IConfigurationManager _configManager = default!;
+        private static readonly Robust.Shared.Prototypes.ProtoId<ShaderPrototype> CataractsId = "Cataracts";
+        private static readonly Robust.Shared.Prototypes.ProtoId<ShaderPrototype> CircleMaskId = "CircleMask";
+        private static readonly Robust.Shared.Prototypes.ProtoId<ShaderPrototype> ReclamationBlindConcentrationId = "ReclamationBlindConcentration";
+        private static readonly Robust.Shared.Prototypes.ProtoId<ShaderPrototype> GreyscaleFullscreenId = "GreyscaleFullscreen";
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IConfigurationManager _configManager = default!;
 
         public override bool RequestScreenTexture => true;
         public override OverlaySpace Space => OverlaySpace.WorldSpace;
@@ -38,10 +42,10 @@ namespace Content.Client.Eye.Blinding
         public BlurryVisionOverlay()
         {
             IoCManager.InjectDependencies(this);
-            _cataractsShader = _prototypeManager.Index<ShaderPrototype>("Cataracts").InstanceUnique();
-            _circleMaskShader = _prototypeManager.Index<ShaderPrototype>("CircleMask").InstanceUnique();
-            _concentrationShader = _prototypeManager.Index<ShaderPrototype>("ReclamationBlindConcentration").InstanceUnique();
-            _greyscaleShader = _prototypeManager.Index<ShaderPrototype>("GreyscaleFullscreen").InstanceUnique();
+            _cataractsShader = _prototypeManager.Index<ShaderPrototype>(CataractsId).InstanceUnique();
+            _circleMaskShader = _prototypeManager.Index<ShaderPrototype>(CircleMaskId).InstanceUnique();
+            _concentrationShader = _prototypeManager.Index<ShaderPrototype>(ReclamationBlindConcentrationId).InstanceUnique();
+            _greyscaleShader = _prototypeManager.Index<ShaderPrototype>(GreyscaleFullscreenId).InstanceUnique();
 
             _circleMaskShader.SetParameter("CircleMinDist", 0.0f);
             _circleMaskShader.SetParameter("CirclePow", NoMotion_Pow);

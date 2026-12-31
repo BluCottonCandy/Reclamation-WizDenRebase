@@ -10,10 +10,10 @@ using Robust.Shared.Console;
 namespace Content.Server._Misfits.Special;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class SpecialGetCommand : IConsoleCommand
+public sealed partial class SpecialGetCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPlayerManager _players = default!;
 
     public string Command => "specialget";
     public string Description => "Shows a player's SPECIAL values.";
@@ -85,10 +85,10 @@ public sealed class SpecialGetCommand : IConsoleCommand
 }
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class SpecialSetCommand : IConsoleCommand
+public sealed partial class SpecialSetCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPlayerManager _players = default!;
 
     public string Command => "specialset";
     public string Description => "Sets a player's base SPECIAL stat.";
@@ -234,10 +234,10 @@ public sealed class SpecialSetCommand : IConsoleCommand
 }
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class SpecialModCommand : IConsoleCommand
+public sealed partial class SpecialModCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPlayerManager _players = default!;
 
     public string Command => "specialmod";
     public string Description => "Adds a temporary SPECIAL modifier to a player.";

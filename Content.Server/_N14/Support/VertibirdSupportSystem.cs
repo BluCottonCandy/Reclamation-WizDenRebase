@@ -20,15 +20,15 @@ namespace Content.Server._N14.Support
     /// <summary>
     /// Manages scheduled vertibird fire support.
     /// </summary>
-    public sealed class VertibirdSupportSystem : SharedVertibirdSupportSystem
+    public sealed partial class VertibirdSupportSystem : SharedVertibirdSupportSystem
     {
-        [Dependency] private readonly ExplosionSystem _explosions = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly SharedRoofSystem _roof = default!;
-        [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+        [Dependency] private ExplosionSystem _explosions = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private SharedAudioSystem _audio = default!;
+        [Dependency] private SharedTransformSystem _transform = default!;
+        [Dependency] private SharedRoofSystem _roof = default!;
+        [Dependency] private SharedMapSystem _mapSystem = default!;
 
         public override void Initialize()
         {
