@@ -13,6 +13,7 @@ namespace Content.Client.Stylesheets
 {
     public sealed partial class StylesheetManager : IStylesheetManager
     {
+        private static readonly Robust.Shared.Prototypes.ProtoId<UiThemePrototype> PipboyGreenId = "pipboy_green";
         [Dependency] private ILogManager _logManager = default!;
         [Dependency] private IUserInterfaceManager _userInterfaceManager = default!;
         [Dependency] private IReflectionManager _reflection = default!;
@@ -64,7 +65,7 @@ namespace Content.Client.Stylesheets
         private void SetPalette(string id)
         {
             var theme = _prototypes.TryIndex<UiThemePrototype>(id, out var selected)
-                ? selected : _prototypes.Index<UiThemePrototype>("pipboy_green");
+                ? selected : _prototypes.Index<UiThemePrototype>(PipboyGreenId);
             var sheet = new NanotrasenStylesheet(theme, this);
             Stylesheets[sheet.StylesheetName] = SheetNanotrasen = sheet.Stylesheet;
             _userInterfaceManager.Stylesheet = SheetNanotrasen;

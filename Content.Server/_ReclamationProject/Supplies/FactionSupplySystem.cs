@@ -20,7 +20,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 namespace Content.Server._ReclamationProject.Supplies;
 /// <summary>One round-local budget per faction, independent of vendor/player count.</summary>
-public sealed class FactionSupplySystem : EntitySystem
+public sealed partial class FactionSupplySystem : EntitySystem
 {
     public const int Capacity = 200;
     public const int IncomePerMinute = 3;
@@ -30,8 +30,8 @@ public sealed class FactionSupplySystem : EntitySystem
     private bool MatchesCrateProduct(EntityUid crate, string? product) => product == null || MetaData(crate).EntityPrototype?.ID == product;
     public const string CurrencyPrefix = "Supply points: ";
     public static readonly string[] Factions = { "Brotherhood", "Town", "Minutemen", "Forged", "Railroad", "Institute", "Triggermen", "Pack", "Atom Cats" };
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     private sealed class Budget { public int Points = 50; public long Minute; }
     private readonly Dictionary<string, Budget> _budgets = new();
     private TimeSpan? _roundStart;

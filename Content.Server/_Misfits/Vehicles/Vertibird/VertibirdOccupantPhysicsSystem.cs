@@ -38,9 +38,9 @@ public sealed partial class VertibirdOccupantPhysicsComponent : Component
     public bool PreviousCanCollide = true;
 }
 
-public sealed class VertibirdOccupantPhysicsSystem : EntitySystem
+public sealed partial class VertibirdOccupantPhysicsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
     public override void Initialize()
     {

@@ -72,7 +72,7 @@
         spawn:
           SheetSteel1:
             min: 5
-            max: 10
+            max: 5
       - !type:DoActsBehavior
         acts:
         - Destruction
@@ -1981,7 +1981,7 @@
             visible: true
   - type: ReinforcedWallReplacementMarker
   - type: StaticPrice
-    price: 150
+    price: 230
   - type: RadiationBlocker
     resistance: 8
   - type: Injurable

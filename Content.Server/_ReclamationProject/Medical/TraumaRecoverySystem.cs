@@ -38,10 +38,10 @@ public sealed partial class TraumaRecoverySystem : EntitySystem
 {
     [Dependency] private InitialBodySystem _anatomy = default!;
     [Dependency] private SharedRottingSystem _rotting = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly MobStateSystem _mobs = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private BodySystem _body = default!;
+    [Dependency] private MobStateSystem _mobs = default!;
+    [Dependency] private DamageableSystem _damage = default!;
     private TimeSpan _nextRecovery;
 
     public override void Initialize()

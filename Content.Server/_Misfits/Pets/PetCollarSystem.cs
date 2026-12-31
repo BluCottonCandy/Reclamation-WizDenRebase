@@ -97,7 +97,7 @@ public sealed partial class PetCollarSystem : EntitySystem
 
     private void OnCardNameChanged(EntityUid uid, PetCollarComponent collar, PetCollarNameChangedEvent ev)
     {
-        if (!TryComp<TransformComponent>(uid, out var xform))
+        if (!TryComp(uid, out TransformComponent? xform))
             return;
 
         var pet = xform.ParentUid;
@@ -120,7 +120,7 @@ public sealed partial class PetCollarSystem : EntitySystem
             return;
         }
 
-        if (TryComp<MetaDataComponent>(pet, out var meta) && meta.EntityPrototype != null)
+        if (TryComp(pet, out MetaDataComponent? meta) && meta.EntityPrototype != null)
             _meta.SetEntityName(pet, meta.EntityPrototype.Name);
     }
 }

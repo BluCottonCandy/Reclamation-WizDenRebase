@@ -94,7 +94,7 @@
       map:
       - base
   - type: Item
-    size: Small
+    size: Normal
     sprite: _ReclamationProject/Objects/Weapons/Medieval/sling_held.rsi
   - type: MedievalHiRes
   - type: Clothing
@@ -167,7 +167,7 @@
       map:
       - base
   - type: Item
-    size: Small
+    size: Huge
     sprite: _ReclamationProject/Objects/Weapons/Medieval/balearic_sling_held.rsi
   - type: MedievalHiRes
   - type: Clothing

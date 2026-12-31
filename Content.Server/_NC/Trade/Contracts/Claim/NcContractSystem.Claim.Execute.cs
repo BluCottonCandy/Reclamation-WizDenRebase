@@ -5,7 +5,7 @@ namespace Content.Server._NC.Trade;
 
 public sealed partial class NcContractSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStackSystem _stacks = default!;
+    [Dependency] private SharedStackSystem _stacks = default!;
 
     private bool TryExecuteClaimTakePlan(
         ClaimContext ctx,
@@ -16,7 +16,7 @@ public sealed partial class NcContractSystem : EntitySystem
 
         foreach (var e in ctx.TakePlan)
         {
-            if (!EntityManager.EntityExists(e.Entity))
+            if (!Exists(e.Entity))
             {
                 fail = ClaimAttemptResult.Fail(
                     ClaimFailureReason.ExecutionFailed,
@@ -56,7 +56,7 @@ public sealed partial class NcContractSystem : EntitySystem
         // Execute
         foreach (var e in ctx.TakePlan)
         {
-            if (!EntityManager.EntityExists(e.Entity))
+            if (!Exists(e.Entity))
                 continue;
 
             if (e.IsStack)
@@ -70,12 +70,12 @@ public sealed partial class NcContractSystem : EntitySystem
                 _stacks.SetCount(e.Entity, left, stack);
 
                 if (stack.Count <= 0)
-                    EntityManager.DeleteEntity(e.Entity);
+                    Del(e.Entity);
 
                 continue;
             }
 
-            EntityManager.DeleteEntity(e.Entity);
+            Del(e.Entity);
         }
 
         _inventory.InvalidateInventoryCache(ctx.User);

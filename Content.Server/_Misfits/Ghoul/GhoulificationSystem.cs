@@ -44,14 +44,15 @@ public sealed partial class GhoulReversalComponent : Component;
 
 public sealed partial class GhoulificationSystem : EntityEffectSystem<AcquiredGhoulificationComponent, ReverseGhoulification>
 {
-    [Dependency] private readonly HumanoidProfileSystem _profiles = default!;
-    [Dependency] private readonly SharedVisualBodySystem _appearance = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly MobStateSystem _mobs = default!;
-    [Dependency] private readonly MobThresholdSystem _thresholds = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
+    private static readonly Robust.Shared.Prototypes.EntProtoId MobHumanId = "MobHuman";
+    [Dependency] private HumanoidProfileSystem _profiles = default!;
+    [Dependency] private SharedVisualBodySystem _appearance = default!;
+    [Dependency] private DamageableSystem _damage = default!;
+    [Dependency] private MobStateSystem _mobs = default!;
+    [Dependency] private MobThresholdSystem _thresholds = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ChatSystem _chat = default!;
 
     // Finish the death event before reviving. Only qualifying deaths enter this queue.
     private readonly Queue<EntityUid> _deaths = new();
@@ -150,7 +151,7 @@ public sealed partial class GhoulificationSystem : EntityEffectSystem<AcquiredGh
         else
         {
             // A round-start ghoul has species defenses and thresholds on its body prototype.
-            var human = ProtoMan.Index<EntityPrototype>("MobHuman");
+            var human = ProtoMan.Index<EntityPrototype>(MobHumanId);
             if (human.TryComp<DamageableComponent>(out var normalDamage, Factory))
                 _damage.SetDamageModifierSetId(ent.Owner, normalDamage.DamageModifierSetId);
             if (human.TryComp<MobThresholdsComponent>(out var normalThresholds, Factory) &&

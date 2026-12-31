@@ -47,19 +47,21 @@ namespace Content.Client._ReclamationProject.Hallucinations;
 /// Private visual encounters. Like client-side casing effects, these entities never exist on the server.
 /// Enemy definitions supply attack visuals and cadence; real combat and damage are never invoked.
 /// </summary>
-public sealed class DrugHallucinationSystem : EntitySystem
+public sealed partial class DrugHallucinationSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IEyeManager _eye = default!;
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedTransformSystem _transforms = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    private static readonly Robust.Shared.Prototypes.ProtoId<ShaderPrototype> SelectionOutlineInrangeId = "SelectionOutlineInrange";
+    private static readonly Robust.Shared.Prototypes.ProtoId<ShaderPrototype> SelectionOutlineId = "SelectionOutline";
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private IInputManager _input = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedTransformSystem _transforms = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly MeleeWeaponSystem _melee = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private MeleeWeaponSystem _melee = default!;
 
     // Choose a family before its variant so color variants do not overwhelm the encounter pool.
     private static readonly string[][] Types =
@@ -78,12 +80,12 @@ public sealed class DrugHallucinationSystem : EntitySystem
         new[] { "ReclamationPhantomEyebot" },
         new[] { "ReclamationPhantomSentryBot", "ReclamationPhantomSentryBotBallistic" },
     };
-    [Dependency] private readonly WeatherSystem _weather = default!;
-    [Dependency] private readonly SpriteSystem _sprites = default!;
-    [Dependency] private readonly SatiationSystem _satiation = default!;
-    [Dependency] private readonly StatusEffectsSystem _effects = default!;
-    [Dependency] private readonly ExamineSystem _examine = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] private WeatherSystem _weather = default!;
+    [Dependency] private SpriteSystem _sprites = default!;
+    [Dependency] private SatiationSystem _satiation = default!;
+    [Dependency] private StatusEffectsSystem _effects = default!;
+    [Dependency] private ExamineSystem _examine = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
     private const string HoverShader = "ReclamationHallucinationOutline";
     private EntityUid? _hovered;
     private ShaderInstance? _hoverInRange;
@@ -246,7 +248,7 @@ public sealed class DrugHallucinationSystem : EntitySystem
         {
             var temptation = _temptations[i];
             if (!Deleted(temptation.Uid) && now < temptation.Expires) continue;
-            if (!Deleted(temptation.Uid)) EntityManager.DeleteEntity(temptation.Uid);
+            if (!Deleted(temptation.Uid)) Del(temptation.Uid);
             _temptations.RemoveAt(i);
         }
         var target = _transforms.GetWorldPosition(transform);
@@ -307,7 +309,7 @@ public sealed class DrugHallucinationSystem : EntitySystem
             var shot = _shots[i];
             if (Deleted(shot.Uid) || now >= shot.Expires)
             {
-                if (!Deleted(shot.Uid)) EntityManager.DeleteEntity(shot.Uid);
+                if (!Deleted(shot.Uid)) Del(shot.Uid);
                 _shots.RemoveAt(i);
                 continue;
             }
@@ -323,7 +325,7 @@ public sealed class DrugHallucinationSystem : EntitySystem
                     var index = _phantoms.FindIndex(p => p.Uid == shooter);
                     if (index >= 0) Remove(index);
                 }
-                EntityManager.DeleteEntity(shot.Uid);
+                Del(shot.Uid);
                 _shots.RemoveAt(i);
                 continue;
             }
@@ -415,7 +417,7 @@ public sealed class DrugHallucinationSystem : EntitySystem
         for (var i = _temptations.Count - 1; i >= 0; i--)
         {
             if (_temptations[i].Kind != kind) continue;
-            if (!Deleted(_temptations[i].Uid)) EntityManager.DeleteEntity(_temptations[i].Uid);
+            if (!Deleted(_temptations[i].Uid)) Del(_temptations[i].Uid);
             _temptations.RemoveAt(i);
         }
         var spawned = false;
@@ -491,8 +493,8 @@ public sealed class DrugHallucinationSystem : EntitySystem
         var position = _transforms.GetWorldPosition(Transform(uid));
         var inRange = Vector2.DistanceSquared(origin, position) <= SharedInteractionSystem.InteractionRangeSquared &&
             ClearPath(origin, position, user, Transform(user).MapID);
-        _hoverInRange ??= _prototypes.Index<ShaderPrototype>("SelectionOutlineInrange").InstanceUnique();
-        _hoverOutOfRange ??= _prototypes.Index<ShaderPrototype>("SelectionOutline").InstanceUnique();
+        _hoverInRange ??= _prototypes.Index<ShaderPrototype>(SelectionOutlineInrangeId).InstanceUnique();
+        _hoverOutOfRange ??= _prototypes.Index<ShaderPrototype>(SelectionOutlineId).InstanceUnique();
         var shader = inRange ? _hoverInRange : _hoverOutOfRange;
         shader.SetParameter("outline_width", (float)_eye.MainViewport.GetRenderScale());
         if (!_sprites.TryGetPostShader(sprite, HoverShader, out var current) || current.Shader != shader)
@@ -539,7 +541,7 @@ public sealed class DrugHallucinationSystem : EntitySystem
                 Vector2.DistanceSquared(position, origin) > SharedInteractionSystem.InteractionRange * SharedInteractionSystem.InteractionRange ||
                 !ClearPath(origin, position, user, xform.MapID)) continue;
             _temptations.RemoveAt(i);
-            EntityManager.DeleteEntity(uid);
+            Del(uid);
             _consumeTemptationRelease = true;
             return true; // Never send a pickup/interact request for a client-only entity to the server.
         }
@@ -699,7 +701,7 @@ public sealed class DrugHallucinationSystem : EntitySystem
         _phantoms.RemoveAt(index);
         if (_phantoms.Count == 0) EndEncounter();
         if (!Deleted(phantom.Uid))
-            EntityManager.DeleteEntity(phantom.Uid);
+            Del(phantom.Uid);
     }
 
     private void Clear()
@@ -707,7 +709,7 @@ public sealed class DrugHallucinationSystem : EntitySystem
         _weather.StopHallucination();
         ClearHover();
         foreach (var temptation in _temptations)
-            if (!Deleted(temptation.Uid)) EntityManager.DeleteEntity(temptation.Uid);
+            if (!Deleted(temptation.Uid)) Del(temptation.Uid);
         _temptations.Clear();
         ClearEnemies();
     }
@@ -719,7 +721,7 @@ public sealed class DrugHallucinationSystem : EntitySystem
         for (var i = _phantoms.Count - 1; i >= 0; i--)
             Remove(i);
         foreach (var shot in _shots)
-            if (!Deleted(shot.Uid)) EntityManager.DeleteEntity(shot.Uid);
+            if (!Deleted(shot.Uid)) Del(shot.Uid);
         _shots.Clear();
     }
 

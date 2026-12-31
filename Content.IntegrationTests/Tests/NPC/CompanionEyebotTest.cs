@@ -1,3 +1,5 @@
+#nullable enable annotations
+
 using System.Linq;
 using Content.Server._Misfits.Pets;
 using Content.IntegrationTests.Fixtures;

@@ -92,7 +92,7 @@
   - type: Item
     heldPrefix: scrap
   - type: Appearance
-  - type: StaticPrice
+  - type: StackPrice
     price: 1
 
 - type: entity

@@ -25,13 +25,13 @@ public sealed partial class SymptomSpeechSystem : EntitySystem
 {
     public static readonly TimeSpan GlobalCooldown = TimeSpan.FromMinutes(2);
     [Dependency] private StatusEffectsSystem _status = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly MobStateSystem _mob = default!;
-    [Dependency] private readonly BloodstreamSystem _blood = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private MobStateSystem _mob = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
     private readonly Dictionary<string, string> _sourceMessages = new(StringComparer.Ordinal);
     private bool _mapped;
     private TimeSpan _nextScan;

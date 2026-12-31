@@ -30,21 +30,21 @@ public sealed partial class StoreStructuredSystem : EntitySystem
     private readonly Dictionary<EntityUid, HashSet<ShoppingSession>> _watchers = new();
     private readonly List<ShoppingSession> _checkSessions = new();
     private TimeSpan _nextCheck;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly NcContractSystem _contracts = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private NcContractSystem _contracts = default!;
     private readonly NcInventorySnapshot _crateSnapScratch = new();
     private readonly List<EntityUid> _deepCrateItemsScratch = new();
     private readonly List<EntityUid> _deepUserItemsScratch = new();
-    [Dependency] private readonly NcStoreInventorySystem _inventory = default!;
-    [Dependency] private readonly StoreSystemStructuredLoader _loader = default!;
-    [Dependency] private readonly NcStoreLogicSystem _logic = default!;
-    [Dependency] private readonly PopupSystem _popups = default!;
-    [Dependency] private readonly NcStoreSystem _storeSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private NcStoreInventorySystem _inventory = default!;
+    [Dependency] private StoreSystemStructuredLoader _loader = default!;
+    [Dependency] private NcStoreLogicSystem _logic = default!;
+    [Dependency] private PopupSystem _popups = default!;
+    [Dependency] private NcStoreSystem _storeSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
     private readonly NcInventorySnapshot _userSnapScratch = new();
 
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
 
     public override void Initialize()
     {
@@ -194,7 +194,7 @@ public sealed partial class StoreStructuredSystem : EntitySystem
     }
 
     private bool CanContinue(EntityUid store, NcStoreComponent comp, EntityUid user) =>
-        TryComp<TransformComponent>(user, out var transform) &&
+        TryComp(user, out TransformComponent? transform) &&
         _xform.InRange(Transform(store).Coordinates, transform.Coordinates, AutoCloseDistance) &&
         _storeSystem.CanUseStore(store, comp, user);
 

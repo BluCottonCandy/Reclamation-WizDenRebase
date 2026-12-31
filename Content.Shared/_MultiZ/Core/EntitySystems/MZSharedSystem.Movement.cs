@@ -50,9 +50,9 @@ public abstract partial class MZSharedSystem
     private readonly List<EntityUid> _zMovementUpdateQueue = new();
     private bool _movementInitialized;
 
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private DamageableSystem _damage = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     private void InitMovement()
     {

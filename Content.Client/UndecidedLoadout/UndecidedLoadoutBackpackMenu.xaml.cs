@@ -9,7 +9,7 @@ namespace Content.Client.UndecidedLoadout;
 [GenerateTypedNameReferences]
 public sealed partial class UndecidedLoadoutBackpackMenu : FancyWindow
 {
-    [Dependency] private readonly IEntitySystemManager _sysMan = default!;
+    [Dependency] private IEntitySystemManager _sysMan = default!;
     private readonly SpriteSystem _spriteSystem;
 
     private readonly UndecidedLoadoutBackpackBoundUserInterface _owner;

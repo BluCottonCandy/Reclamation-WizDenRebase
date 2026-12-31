@@ -14,7 +14,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._Misfits.Hallucinations;
 
-public sealed class MentalParacusiaSystem : EntitySystem
+public sealed partial class MentalParacusiaSystem : EntitySystem
 {
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private SharedAudioSystem _audio = default!;

@@ -24,6 +24,8 @@ namespace Content.IntegrationTests.Tests.Lobby;
 
 public sealed class FeralRageTest : GameTest
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<TraitPrototype> MisfitsFeralRageId = "MisfitsFeralRage";
+
     [TestCase("Ghoul")]
     [TestCase("GhoulGlowing")]
     public async Task PlayableAndPreviewUseGhoulOrgans(string species)
@@ -82,7 +84,7 @@ public sealed class FeralRageTest : GameTest
         EntityUid patient = default;
         await Server.WaitAssertion(() =>
         {
-            var trait = SProtoMan.Index<TraitPrototype>("MisfitsFeralRage");
+            var trait = SProtoMan.Index<TraitPrototype>(MisfitsFeralRageId);
             Assert.That(trait.Reclamation!.Requirements.Single().Values, Is.EquivalentTo(new[] { "Ghoul", "GhoulGlowing" }));
             patient = SSpawnAtPosition("N14MobGhoul", TestMap.GridCoords);
             foreach (var special in trait.Specials)

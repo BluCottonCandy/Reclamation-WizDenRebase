@@ -18,7 +18,7 @@ namespace Content.Server._Misfits.Weapons;
 /// </summary>
 public sealed partial class BallisticDamageFalloffSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

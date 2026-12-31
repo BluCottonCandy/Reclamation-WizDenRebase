@@ -5,9 +5,9 @@ using Robust.Shared.Spawners;
 
 namespace Content.Server._Misfits.Storage;
 
-public sealed class PauseTimedDespawnInEntityStorageSystem : EntitySystem
+public sealed partial class PauseTimedDespawnInEntityStorageSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {

@@ -25,17 +25,17 @@ namespace Content.Server._Misfits.Vehicles.Aircraft;
 /// Applies configurable hull damage when a flying aircraft strikes a hard
 /// obstacle and removes the portion of its drift driving it into that obstacle.
 /// </summary>
-public sealed class AircraftImpactDamageSystem : EntitySystem
+public sealed partial class AircraftImpactDamageSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly DestructionMomentumSystem _momentum = default!;
-    [Dependency] private readonly ExplosionSystem _explosion = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private DestructionMomentumSystem _momentum = default!;
+    [Dependency] private ExplosionSystem _explosion = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {

@@ -8,7 +8,7 @@ public sealed partial class ClearHeadedSystem : EntitySystem
 {
     private static readonly EntProtoId Rainbow = "StatusEffectSeeingRainbow";
 
-    [Dependency] private readonly StatusEffectsSystem _effects = default!;
+    [Dependency] private StatusEffectsSystem _effects = default!;
 
     public override void Initialize()
     {

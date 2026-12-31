@@ -1,3 +1,4 @@
+using Content.Shared._Misfits.Ghoul;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Utility;
@@ -56,11 +57,15 @@ public sealed class DamageAllPrototypesTest : GameTest
                         {
                             var damage = new DamageSpecifier(type, FixedPoint2.Epsilon);
                             var previousDamage = _damageableSystem.GetTotalDamage(entity);
+                            // Ghoul immunity intercepts the dose even when armor is bypassed.
+                            var immune = type.ID == "Radiation" &&
+                                SEntMan.TryGetComponent<GhoulRadiationHealingComponent>(entity, out var ghoul) &&
+                                ghoul.Immune;
                             _damageableSystem.ChangeDamage(entity, damage, ignoreResistances: true);
                             Assert.That(
                                 _damageableSystem.GetTotalDamage(entity),
-                                Is.EqualTo(FixedPoint2.Epsilon + previousDamage),
-                                $"{injurable} should take {type.ID} damage.");
+                                Is.EqualTo(immune ? previousDamage : FixedPoint2.Epsilon + previousDamage),
+                                $"{injurable} unexpected damage change for {type.ID} (immune={immune}).");
 
                             _damageableSystem.ClearAllDamage(entity);
                         });

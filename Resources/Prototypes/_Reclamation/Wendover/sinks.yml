@@ -149,6 +149,7 @@
   - type: Transform
     anchored: true
   - type: Physics
+    canCollide: false
     bodyType: Static
   - type: Anchorable
   - type: Pullable

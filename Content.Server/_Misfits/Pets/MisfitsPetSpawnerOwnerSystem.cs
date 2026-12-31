@@ -35,7 +35,7 @@ public sealed partial class MisfitsPetSpawnerOwnerSystem : EntitySystem
         if (!Exists(ownerEnt) || Deleted(ownerEnt) || TerminatingOrDeleted(ownerEnt))
             return;
 
-        if (!TryComp<TransformComponent>(ownerEnt, out var ownerXform))
+        if (!TryComp(ownerEnt, out TransformComponent? ownerXform))
             return;
 
         // Move the spawned pet to the owner's current coordinates and re-anchor

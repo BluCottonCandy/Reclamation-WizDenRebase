@@ -106,6 +106,8 @@
   id: N14ClothingHeadsetBrotherhoodOfSteel
   name: Brotherhood radio earpiece
   components:
+  - type: ActiveRadio
+    channels: [PBS, Handheld]
   - type: ContainerFill
     containers:
       key_slots:
@@ -325,6 +327,9 @@
   name: leather boots
   description: Brown leather boots, that's all.
   components:
+  - type: ContainerContainer
+    containers:
+      item: !type:ContainerSlot {}
   - type: Sprite
     sprite: _Nuclear14/Clothing/Shoes/FalloutBoots/leatherboots.rsi
   - type: Clothing
@@ -356,7 +361,6 @@
     - Knife
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Melee/combat_knife.rsi
-    size: 2
     state: icon
   - type: MeleeWeapon
     wideAnimationRotation: -135
@@ -678,6 +682,8 @@
   categories:
   - HideSpawnMenu
   components:
+  - type: TimedDespawn
+    lifetime: 1 # Transient detonator, also clean up if its trigger fails.
   - type: TriggerOnSpawn
   - type: ExplodeOnTrigger
   - type: Explosive
@@ -1285,7 +1291,7 @@
 
 - type: stack
   id: N14CleanGauze10
-  name: roll of gauze
+  name: reclamation-stack-clean-gauze
   icon:
     sprite: _Nuclear14/Objects/Specific/Medical/ms13_medical.rsi
     state: gauze
@@ -1463,7 +1469,7 @@
     sprite: _Nuclear14/Objects/Consumable/Food/Tins/k_ration.rsi
   - type: FlavorProfile
     flavors:
-    - piquant
+    - reclamationPiquant
     - meaty
     - salty
   - type: Edible
@@ -1701,6 +1707,7 @@
   components:
   - type: Sprite
     sprite: Objects/Misc/id_cards.rsi
+    state: default
   - type: Clothing
     slots:
     - idcard
@@ -2013,3 +2020,8 @@
         Quantity: 5
       - ReagentId: Vitamin
         Quantity: 1
+
+- type: flavor
+  id: reclamationPiquant
+  flavorType: Base
+  description: reclamation-flavor-piquant

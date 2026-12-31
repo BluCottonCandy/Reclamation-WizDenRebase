@@ -27,6 +27,10 @@ namespace Content.IntegrationTests.Tests.Interaction;
 
 public sealed class WendoverKnightTest : GameTest
 {
+    private static readonly string WendoverKnightBarracksId = "WendoverKnightBarracks";
+    private static readonly Robust.Shared.Prototypes.ProtoId<RadioChannelPrototype> HandheldId = "Handheld";
+    private static readonly Robust.Shared.Prototypes.ProtoId<RadioChannelPrototype> BrotherhoodOfSteelId = "BrotherhoodOfSteel";
+
     [Test]
     public async Task KnightJoinsTheBarracksWithGearAndVendor()
     {
@@ -36,7 +40,7 @@ public sealed class WendoverKnightTest : GameTest
         {
             var maps = SEntMan.System<SharedMapSystem>();
             var ticker = SEntMan.System<ServerGameTicker>();
-            grid = ticker.LoadGameMap(SProtoMan.Index<GameMapPrototype>("WendoverKnightBarracks"), out mapId)[0];
+            grid = ticker.LoadGameMap(SProtoMan.Index<GameMapPrototype>(WendoverKnightBarracksId), out mapId)[0];
             maps.InitializeMap(mapId);
         });
         // APC receivers dispatch changes to doors and telecom servers on the next power update.
@@ -161,13 +165,13 @@ public sealed class WendoverKnightTest : GameTest
         Assert.That(SEntMan.HasComponent<TunableRadioComponent>(handheld), Is.False);
         var receiver = SEntMan.EnsureComponent<LinkedRadioTestReceiverComponent>(headset);
         var radio = SEntMan.System<RadioSystem>();
-        var channel = SProtoMan.Index<RadioChannelPrototype>("Handheld");
+        var channel = SProtoMan.Index<RadioChannelPrototype>(HandheldId);
         radio.SendRadioMessage(knight, "public frequency check", channel, handheld);
         Assert.That(receiver.Messages, Is.EqualTo(1));
         SEntMan.EventBus.RaiseLocalEvent(headset, new SelectHandheldRadioFrequencyMessage(1400));
         radio.SendRadioMessage(knight, "fixed handset off frequency", channel, handheld);
         Assert.That(receiver.Messages, Is.EqualTo(1));
-        var brotherhood = SProtoMan.Index<RadioChannelPrototype>("BrotherhoodOfSteel");
+        var brotherhood = SProtoMan.Index<RadioChannelPrototype>(BrotherhoodOfSteelId);
         Assert.That(brotherhood.KeyCode, Is.EqualTo('b'));
         radio.SendRadioMessage(knight, "Brotherhood channel check", brotherhood, headset);
         Assert.That(receiver.Messages, Is.EqualTo(2));

@@ -17,11 +17,11 @@ using Robust.Shared.Maths;
 
 namespace Content.Client._MultiZ.Core;
 
-public sealed class MZVisibleEntityOverlay : Overlay
+public sealed partial class MZVisibleEntityOverlay : Overlay
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 

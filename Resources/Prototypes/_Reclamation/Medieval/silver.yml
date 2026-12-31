@@ -9,7 +9,7 @@
 
 - type: material
   id: N14RawSilver
-  stackEntity: N14SilverOre
+  stackEntity: N14SilverOre1
   name: materials-raw-N14silver
   unit: materials-unit-chunk
   icon: { sprite: _Nuclear14/Objects/Misc/materials.rsi, state: silver }

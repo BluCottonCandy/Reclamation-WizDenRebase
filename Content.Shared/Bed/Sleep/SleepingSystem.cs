@@ -157,6 +157,10 @@ public sealed partial class SleepingSystem : EntitySystem
 
     private void OnComponentRemoved(Entity<SleepingComponent> ent, ref ComponentRemove args)
     {
+        // During deletion the stun and action components may already be gone.
+        if (TerminatingOrDeleted(ent.Owner))
+            return;
+
         _actionsSystem.RemoveAction(ent.Owner, ent.Comp.WakeAction);
 
         var ev = new SleepStateChangedEvent(false);

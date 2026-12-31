@@ -47,11 +47,11 @@ public sealed partial class InternalBleedingComponent : Component
 
 public sealed partial class TraumaRecoverySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly BloodstreamSystem _blood = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _move = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
+    [Dependency] private MovementSpeedModifierSystem _move = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     // One roll per burst on a body part; pellets in the same burst share a deadline.
     private bool _applyingFailure;

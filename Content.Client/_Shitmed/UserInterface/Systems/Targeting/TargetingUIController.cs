@@ -6,11 +6,11 @@ using Robust.Client.UserInterface.Controllers;
 
 namespace Content.Client._Shitmed.UserInterface.Systems.Targeting;
 
-public sealed class TargetingUIController : UIController, IOnStateEntered<GameplayState>
+public sealed partial class TargetingUIController : UIController, IOnStateEntered<GameplayState>
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IEntityNetworkManager _network = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IEntityNetworkManager _network = default!;
+    [Dependency] private IPlayerManager _players = default!;
 
     private TargetingControl? Doll => UIManager.GetActiveUIWidgetOrNull<TargetingControl>();
 

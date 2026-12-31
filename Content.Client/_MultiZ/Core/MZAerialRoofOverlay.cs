@@ -19,7 +19,7 @@ namespace Content.Client._MultiZ.Core;
 /// layer is compositing the map below. Roof authority remains the ordinary
 /// <see cref="SharedRoofSystem"/>, including MarkerWeatherblocker IsRoof tiles.
 /// </summary>
-public sealed class MZAerialRoofOverlay : Overlay
+public sealed partial class MZAerialRoofOverlay : Overlay
 {
     // Near-black and mostly opaque: enough structure bleeds through to read the
     // footprint from altitude, while interiors remain deliberately unattractive
@@ -27,9 +27,9 @@ public sealed class MZAerialRoofOverlay : Overlay
     private static readonly Color RoofPanel = Color.FromHex("#080808E8");
     private static readonly Color RoofSeam = Color.FromHex("#202020F2");
 
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     private List<Entity<MapGridComponent>> _grids = new();
     private readonly SharedMapSystem _map;

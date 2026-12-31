@@ -1,0 +1,54 @@
+name: Wendover bulk audit
+on:
+  workflow_dispatch:
+    inputs:
+      prototypes:
+        description: Space-separated reviewed entity IDs (empty for report only)
+        required: false
+        type: string
+  pull_request:
+    paths:
+      - 'Tools/Wendover/port.mjs'
+      - '.github/workflows/wendover-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Tools/Wendover
+            Resources/Prototypes
+            Resources/Maps/Reclamation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node Tools/Wendover/port.mjs --test
+      - uses: actions/checkout@v4
+        with:
+          repository: BluCottonCandy/Reclamation-Project
+          ref: main
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Resources/Maps/Reclamation/Wendover-edit.yml
+            /Resources/Maps/Reclamation/Wendover-enclave-edit.yml
+            /Resources/Maps/Reclamation/Wendover-vault-edit.yml
+      - name: Compare Wendover layers
+        env:
+          IDS: ${{ inputs.prototypes }}
+        run: |
+          read -ra ids <<< "$IDS"
+          node Tools/Wendover/port.mjs original staged "${ids[@]}"
+          git -C original rev-parse HEAD > staged/source-revision.txt
+          git rev-parse HEAD > staged/rebase-revision.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wendover-review
+          path: staged/
+          retention-days: 7

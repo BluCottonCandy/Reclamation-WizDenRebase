@@ -18,6 +18,10 @@ namespace Content.IntegrationTests.Tests.Lobby;
 
 public sealed class ReclamationBlacksmithTest : GameTest
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<LatheRecipePackPrototype> ReclamationBlacksmithWeaponsId = "ReclamationBlacksmithWeapons";
+    private static readonly Robust.Shared.Prototypes.ProtoId<TraitPrototype> ReclamationBlacksmithId = "ReclamationBlacksmith";
+    private static readonly Robust.Shared.Prototypes.ProtoId<LatheRecipePrototype> N14IngotSilverId = "N14IngotSilver";
+
     [TestCase("RPMedievalIronRoundShield")]
     [TestCase("RiotShield")]
     public async Task RaisedShieldsApplyTheirProtectionToTheWholeHit(string shieldId)
@@ -53,7 +57,7 @@ public sealed class ReclamationBlacksmithTest : GameTest
             await CreateTestMap();
             await Server.WaitAssertion(() =>
             {
-                var recipes = SProtoMan.Index<LatheRecipePackPrototype>("ReclamationBlacksmithWeapons").Recipes;
+                var recipes = SProtoMan.Index<LatheRecipePackPrototype>(ReclamationBlacksmithWeaponsId).Recipes;
                 Assert.That(recipes, Has.Count.EqualTo(160));
                 foreach (var id in recipes)
                 {
@@ -85,7 +89,7 @@ public sealed class ReclamationBlacksmithTest : GameTest
                 var other = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
                 var store = SEntMan.System<SharedMaterialStorageSystem>();
                 var lathes = SEntMan.System<LatheSystem>();
-                var perk = SProtoMan.Index<TraitPrototype>("ReclamationBlacksmith");
+                var perk = SProtoMan.Index<TraitPrototype>(ReclamationBlacksmithId);
                 Assert.That(perk.Reclamation, Is.Not.Null);
                 Assert.That(perk.Cost, Is.EqualTo(15));
                 foreach (var special in perk.Specials)
@@ -117,7 +121,7 @@ public sealed class ReclamationBlacksmithTest : GameTest
                 Assert.That(store.GetStoredMaterials(forge)["N14Silver"], Is.EqualTo(silver - recipes.Sum(r => r.Materials["N14Silver"])));
                 Assert.That(Load("N14SilverOre1"), Is.True);
                 Assert.That(Load("Coal1"), Is.True);
-                Assert.That(lathes.TryAddToQueue(forge, SProtoMan.Index<LatheRecipePrototype>("N14IngotSilver"), 1, user: other), Is.True);
+                Assert.That(lathes.TryAddToQueue(forge, SProtoMan.Index<LatheRecipePrototype>(N14IngotSilverId), 1, user: other), Is.True);
             });
         }
         catch (Exception error)

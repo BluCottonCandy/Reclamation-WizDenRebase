@@ -14,7 +14,7 @@ namespace Content.Server._MultiZ.Ghost;
 /// <summary>
 /// Server-side ghost Z-level mover. Grants up/down actions to ghosts and handles the teleport.
 /// </summary>
-public sealed class MZGhostMoverSystem : EntitySystem
+public sealed partial class MZGhostMoverSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     // #Cythisiax Fixed - inject concrete server MZSystem, not abstract MZSharedSystem.

@@ -14,12 +14,15 @@ namespace Content.Client.Eye.Blinding
 {
     public sealed partial class BlindOverlay : Overlay
     {
+        private static readonly Robust.Shared.Prototypes.ProtoId<ShaderPrototype> GreyscaleFullscreenId = "GreyscaleFullscreen";
+        private static readonly Robust.Shared.Prototypes.ProtoId<ShaderPrototype> CircleMaskId = "CircleMask";
+        private static readonly Robust.Shared.Prototypes.ProtoId<ShaderPrototype> ReclamationBlindConcentrationId = "ReclamationBlindConcentration";
         internal static readonly Color AwarenessTint = Color.FromHex("#FF3038");
 
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private IGameTiming _timing = default!;
 
         public override bool RequestScreenTexture => true;
         public override OverlaySpace Space => OverlaySpace.WorldSpace;
@@ -32,9 +35,9 @@ namespace Content.Client.Eye.Blinding
         public BlindOverlay()
         {
             IoCManager.InjectDependencies(this);
-            _greyscaleShader = _prototypeManager.Index<ShaderPrototype>("GreyscaleFullscreen").InstanceUnique();
-            _circleMaskShader = _prototypeManager.Index<ShaderPrototype>("CircleMask").InstanceUnique();
-            _concentrationShader = _prototypeManager.Index<ShaderPrototype>("ReclamationBlindConcentration").InstanceUnique();
+            _greyscaleShader = _prototypeManager.Index<ShaderPrototype>(GreyscaleFullscreenId).InstanceUnique();
+            _circleMaskShader = _prototypeManager.Index<ShaderPrototype>(CircleMaskId).InstanceUnique();
+            _concentrationShader = _prototypeManager.Index<ShaderPrototype>(ReclamationBlindConcentrationId).InstanceUnique();
         }
         protected override bool BeforeDraw(in OverlayDrawArgs args)
         {

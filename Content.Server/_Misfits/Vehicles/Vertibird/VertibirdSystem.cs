@@ -1247,7 +1247,7 @@ public sealed partial class VertibirdSystem : EntitySystem
         }
 
         var altitude = 0;
-        if (TryComp<TransformComponent>(ent, out var xform) &&
+        if (TryComp(ent, out TransformComponent? xform) &&
             xform.MapUid is { } mapUid &&
             TryComp<MZMapComponent>(mapUid, out var zMap))
         {

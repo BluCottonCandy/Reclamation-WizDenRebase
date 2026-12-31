@@ -16,6 +16,10 @@ namespace Content.IntegrationTests.Tests.Interaction;
 
 public sealed class LinkedLevelRadioTest : GameTest
 {
+    private static readonly string EmptyId = "Empty";
+    private static readonly Robust.Shared.Prototypes.ProtoId<RadioChannelPrototype> MedicalId = "Medical";
+    private static readonly Robust.Shared.Prototypes.ProtoId<RadioChannelPrototype> CentComId = "CentCom";
+
     [Test]
     public async Task SendsAcrossTheLocationUsingItsOwnTelecomServer()
     {
@@ -23,7 +27,7 @@ public sealed class LinkedLevelRadioTest : GameTest
         {
             var maps = SEntMan.System<SharedMapSystem>();
             var radios = SEntMan.System<RadioSystem>();
-            var groundTemplate = SProtoMan.Index<GameMapPrototype>("Empty");
+            var groundTemplate = SProtoMan.Index<GameMapPrototype>(EmptyId);
             var location = groundTemplate.Persistence(groundTemplate.MapPath);
             location.MapsAbove = [location.MapPath];
             location.MapsBelow = [location.MapPath];
@@ -61,7 +65,7 @@ public sealed class LinkedLevelRadioTest : GameTest
                 var farRelay = SSpawnAtPosition("TelecomServerFilledMedical", new EntityCoordinates(remote, 0, 0));
                 var localPower = SComp<ApcPowerReceiverComponent>(relay);
                 SComp<ApcPowerReceiverComponent>(farRelay).Powered = true;
-                var channel = SProtoMan.Index<RadioChannelPrototype>("Medical");
+                var channel = SProtoMan.Index<RadioChannelPrototype>(MedicalId);
 
                 localPower.Powered = false;
                 radios.SendRadioMessage(pilot, "remote relay only", channel, headset);
@@ -84,7 +88,7 @@ public sealed class LinkedLevelRadioTest : GameTest
                 Assert.That(clinic.Messages, Is.EqualTo(3));
                 Assert.That(elsewhere.Messages, Is.Zero);
                 var distantLongRangeReceiver = Receiver(remote, "CentCom");
-                radios.SendRadioMessage(pilot, "long-range transmission", SProtoMan.Index<RadioChannelPrototype>("CentCom"), headset);
+                radios.SendRadioMessage(pilot, "long-range transmission", SProtoMan.Index<RadioChannelPrototype>(CentComId), headset);
                 Assert.That(distantLongRangeReceiver.Messages, Is.EqualTo(1));
             }
             finally

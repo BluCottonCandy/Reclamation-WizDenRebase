@@ -5,14 +5,14 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._NC.Trade;
 
 
-public sealed class StoreSystemStructuredLoader : EntitySystem
+public sealed partial class StoreSystemStructuredLoader : EntitySystem
 {
 
-    [Dependency] private readonly NcContractSystem _contracts = default!;
+    [Dependency] private NcContractSystem _contracts = default!;
 
     private readonly HashSet<EntityUid> _contractsInitialized = new();
     private readonly HashSet<EntityUid> _loadedStores = new();
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     public override void Initialize()
     {
@@ -34,8 +34,12 @@ public sealed class StoreSystemStructuredLoader : EntitySystem
     public void EnsureLoaded(EntityUid uid, NcStoreComponent comp, string reason) =>
         EnsureLoadedInternal(uid, comp, reason, true);
 
-    private void OnStartup(EntityUid uid, NcStoreComponent comp, ComponentStartup args) =>
-        EnsureLoadedInternal(uid, comp, "Startup", true);
+    private void OnStartup(EntityUid uid, NcStoreComponent comp, ComponentStartup args)
+    {
+        // MapInit populates runtime listings. Only load here for components added later.
+        if (MetaData(uid).EntityLifeStage == EntityLifeStage.MapInitialized)
+            EnsureLoadedInternal(uid, comp, "Startup", true);
+    }
 
     private void EnsureLoadedInternal(EntityUid uid, NcStoreComponent comp, string reason, bool allowContractsInit)
     {

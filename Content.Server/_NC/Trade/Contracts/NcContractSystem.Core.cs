@@ -15,11 +15,11 @@ public sealed partial class NcContractSystem : EntitySystem
     private readonly Dictionary<string, List<string>> _ancestorsCache = new(StringComparer.Ordinal);
     private readonly Dictionary<(EntityUid Store, string Difficulty), CooldownState> _contractCooldown = new();
     private readonly Dictionary<string, int> _depthCache = new(StringComparer.Ordinal);
-    [Dependency] private readonly NcStoreInventorySystem _inventory = default!;
-    [Dependency] private readonly NcStoreLogicSystem _logic = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private NcStoreInventorySystem _inventory = default!;
+    [Dependency] private NcStoreLogicSystem _logic = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
     private readonly Dictionary<QuasiKey, double> _quasiPhase = new();
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
     private readonly List<EntityUid> _scratchCrateItems = new();
     private readonly List<EntityUid> _scratchUserItems = new();
     private readonly Dictionary<QuasiKey, SmallBagState> _smallBags = new();

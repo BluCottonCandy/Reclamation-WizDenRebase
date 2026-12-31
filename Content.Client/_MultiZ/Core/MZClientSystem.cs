@@ -18,12 +18,12 @@ namespace Content.Client._MultiZ.Core;
 /// Client-side Multi-Z system. Manages overlays for Z-level blur, visible entity projection,
 /// and stair FOV previews.
 /// </summary>
-public sealed class MZClientSystem : MZSharedSystem
+public sealed partial class MZClientSystem : MZSharedSystem
 {
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IOverlayManager _overlayManager = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private MZBlurOverlay _blurOverlay = default!;
     private MZAerialRoofOverlay _aerialRoofOverlay = default!;

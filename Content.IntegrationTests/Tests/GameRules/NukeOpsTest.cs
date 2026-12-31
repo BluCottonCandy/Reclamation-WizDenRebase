@@ -1,4 +1,5 @@
 #nullable enable
+using Content.Shared._Misfits.Ghoul;
 using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
@@ -37,6 +38,7 @@ namespace Content.IntegrationTests.Tests.GameRules;
 public sealed class NukeOpsTest : GameTest
 {
     private static readonly ProtoId<NpcFactionPrototype> SyndicateFaction = "Syndicate";
+    private static readonly ProtoId<NpcFactionPrototype> WastelanderFaction = "Wastelander";
     private static readonly ProtoId<NpcFactionPrototype> NanotrasenFaction = "NanoTrasen";
     private static readonly ProtoId<AntagPrototype> Nukeops = "Nukeops";
     private static readonly ProtoId<AntagPrototype> NukeopsCommander = "NukeopsCommander";
@@ -158,7 +160,11 @@ public sealed class NukeOpsTest : GameTest
             Assert.That(_sRoleSystem.MindIsAntagonist(mindCrew), Is.False);
             Assert.That(_sRoleSystem.MindHasRole<NukeopsRoleComponent>(mindCrew), Is.False);
             Assert.That(_sFactionSystem.IsMember(ent, SyndicateFaction), Is.False);
-            Assert.That(_sFactionSystem.IsMember(ent, NanotrasenFaction), Is.True);
+            // Unselected crew retain their species' starting faction.
+            var crewFaction = SEntMan.HasComponent<GhoulRadiationHealingComponent>(ent)
+                ? WastelanderFaction
+                : NanotrasenFaction;
+            Assert.That(_sFactionSystem.IsMember(ent, crewFaction), Is.True);
             var nukeroles = new List<ProtoId<AntagPrototype>> { Nukeops, NukeopsMedic, NukeopsCommander };
             Assert.That(_sRoleSystem.MindGetAllRoleInfo(mindCrew), Has.None.Matches<RoleInfo>(x => nukeroles.Contains(x.Prototype)));
         }

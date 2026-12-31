@@ -46,7 +46,7 @@ public sealed partial class NPCJukeSystem : EntitySystem
     private bool TryRetreat(EntityUid uid, NPCRangedCombatComponent combat, ref NPCSteeringEvent args)
     {
         if (combat.Status != CombatStatus.Normal || combat.Target == uid || args.Transform.Anchored ||
-            !TryComp<TransformComponent>(combat.Target, out var target) || target.MapID != args.Transform.MapID)
+            !TryComp(combat.Target, out TransformComponent? target) || target.MapID != args.Transform.MapID)
             return false;
 
         var away = args.WorldPosition - _transform.GetWorldPosition(target);

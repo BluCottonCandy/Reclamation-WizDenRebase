@@ -6,15 +6,15 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._NC.Trade;
 
-public sealed class NcStoreCurrencySystem : EntitySystem
+public sealed partial class NcStoreCurrencySystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protos = default!;
+    [Dependency] private IPrototypeManager _protos = default!;
 
-    [Dependency] private readonly IEntityManager _ents = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly NcStoreInventorySystem _inventory = default!;
-    [Dependency] private readonly SharedStackSystem _stacks = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] private IEntityManager _ents = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private NcStoreInventorySystem _inventory = default!;
+    [Dependency] private SharedStackSystem _stacks = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
 
     private readonly List<ICurrencyHandler> _handlers = new();
     private readonly Dictionary<string, ICurrencyHandler> _handlerCache = new(StringComparer.Ordinal);

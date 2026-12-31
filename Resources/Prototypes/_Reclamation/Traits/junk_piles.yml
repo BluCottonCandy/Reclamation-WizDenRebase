@@ -223,6 +223,7 @@
   - type: Transform
     anchored: false
   - type: Physics
+    canCollide: false
     bodyType: Static
   - type: InteractionOutline
   - type: Clickable

@@ -182,7 +182,7 @@ public sealed partial class NcContractSystem : EntitySystem
             for (var i = 0; i < items.Count && reserved < need; i++)
             {
                 var ent = items[i];
-                if (ent == EntityUid.Invalid || !EntityManager.EntityExists(ent))
+                if (ent == EntityUid.Invalid || !Exists(ent))
                     continue;
 
                 if (_logic.IsProtectedFromDirectSale(root, ent))
@@ -224,7 +224,7 @@ public sealed partial class NcContractSystem : EntitySystem
         for (var i = 0; i < items.Count && reserved < need; i++)
         {
             var ent = items[i];
-            if (ent == EntityUid.Invalid || !EntityManager.EntityExists(ent))
+            if (ent == EntityUid.Invalid || !Exists(ent))
                 continue;
 
             if (_logic.IsProtectedFromDirectSale(root, ent))

@@ -24,6 +24,9 @@ namespace Content.IntegrationTests.Tests.Lobby;
 
 public sealed class ReclamationClearHeadedTest : GameTest
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<TraitPrototype> UnstableId = "Unstable";
+    private static readonly Robust.Shared.Prototypes.ProtoId<TraitPrototype> ClearHeadedId = "ClearHeaded";
+
     // Isolate Reclamation's chem flavor route from WizDen's separate rainbow status effect.
     [Robust.UnitTesting.Pool.TestPrototypes]
     private const string FlavorOnly = """
@@ -119,7 +122,7 @@ public sealed class ReclamationClearHeadedTest : GameTest
                 SEntMan.System<AtmosphereSystem>().SetMapAtmosphere(TestMap.MapUid, false, air);
                 patient = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
                 medic = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
-                foreach (var special in SProtoMan.Index<TraitPrototype>("Unstable").Specials)
+                foreach (var special in SProtoMan.Index<TraitPrototype>(UnstableId).Specials)
                     special.AfterEquip(patient);
                 Assert.That(SEntMan.System<HallucinationPainSystem>().Begin(patient, encounter), Is.True);
             });
@@ -180,7 +183,7 @@ public sealed class ReclamationClearHeadedTest : GameTest
         {
             var patient = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
             var resistant = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
-            foreach (var special in SProtoMan.Index<TraitPrototype>("ClearHeaded").Specials)
+            foreach (var special in SProtoMan.Index<TraitPrototype>(ClearHeadedId).Specials)
                 special.AfterEquip(resistant);
             var solutions = SEntMan.System<SharedSolutionContainerSystem>();
             var sample = SComp<BloodstreamComponent>(patient);
@@ -227,7 +230,7 @@ public sealed class ReclamationClearHeadedTest : GameTest
         var second = Server.ResolveDependency<IGameTiming>().TickRate;
         void Apply(EntityUid user)
         {
-            foreach (var special in SProtoMan.Index<TraitPrototype>("ClearHeaded").Specials)
+            foreach (var special in SProtoMan.Index<TraitPrototype>(ClearHeadedId).Specials)
                 special.AfterEquip(user);
         }
 

@@ -11,6 +11,8 @@ namespace Content.IntegrationTests.Tests.Lobby;
 
 public sealed class ReclamationMirelurkTest : GameTest
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<TraitPrototype> N14PetMirelurkId = "N14PetMirelurk";
+
     [TestCase("N14MobMirelurk")]
     [TestCase("N14MobRadMirelurk")]
     [TestCase("N14MobPetMirelurk")]
@@ -50,7 +52,7 @@ public sealed class ReclamationMirelurkTest : GameTest
                 }
                 Assert.That(shot.Shooter, Is.EqualTo(mirelurk));
                 shell.ReflectProbByType![ReflectType.SmallCaliber] = 0.5f;
-                var perk = SProtoMan.Index<TraitPrototype>("N14PetMirelurk");
+                var perk = SProtoMan.Index<TraitPrototype>(N14PetMirelurkId);
                 Assert.That(perk.Cost, Is.EqualTo(8));
                 var owner = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
                 foreach (var special in perk.Specials)

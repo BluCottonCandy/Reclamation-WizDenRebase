@@ -12,6 +12,8 @@ namespace Content.IntegrationTests.Tests.Interaction;
 
 public sealed class WendoverPlantPotTest : InteractionTest
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<DamageTypePrototype> BluntId = "Blunt";
+
     protected override string PlayerPrototype => "MobHuman";
 
     [TestCase("N14Plantpot1")]
@@ -38,7 +40,7 @@ public sealed class WendoverPlantPotTest : InteractionTest
         await Drop();
 
         var damage = SEntMan.System<DamageableSystem>();
-        var blunt = new DamageSpecifier(SProtoMan.Index<DamageTypePrototype>("Blunt"), 1);
+        var blunt = new DamageSpecifier(SProtoMan.Index<DamageTypePrototype>(BluntId), 1);
         await Server.WaitPost(() => damage.ChangeDamage(pot, blunt * 39, ignoreResistances: true));
         await RunTicks(1);
         AssertPrototype(prototype);

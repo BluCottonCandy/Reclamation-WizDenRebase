@@ -53,7 +53,7 @@
           MaterialWoodPlank:
             min: 0
             max: 1
-          N14ScrapBrass1:
+          N14Scrap1: # Use single scrap until brass recycling is ported.
             min: 0
             max: 1
       - !type:DoActsBehavior

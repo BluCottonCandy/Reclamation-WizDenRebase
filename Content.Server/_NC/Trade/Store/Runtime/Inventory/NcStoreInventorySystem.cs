@@ -13,11 +13,11 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._NC.Trade;
 
 
-public sealed class NcStoreInventorySystem : EntitySystem
+public sealed partial class NcStoreInventorySystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly IEntityManager _ents = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private IEntityManager _ents = default!;
     private readonly Dictionary<EntityUid, List<EntityUid>> _inventoryCache = new();
     private readonly HashSet<EntityUid> _inventoryDirty = new();
     private readonly Dictionary<string, string?> _productStackTypeCache = new(StringComparer.Ordinal);
@@ -25,11 +25,11 @@ public sealed class NcStoreInventorySystem : EntitySystem
     private readonly HashSet<string> _scratchProtoVisited = new(StringComparer.Ordinal);
     private readonly List<string> _scratchProtoResult = new();
     private readonly List<string> _scratchProtoStack = new();
-    [Dependency] private readonly IPrototypeManager _protos = default!;
+    [Dependency] private IPrototypeManager _protos = default!;
     private readonly Queue<EntityUid> _scratchQueue = new();
     private readonly List<EntityUid> _scratchResult = new();
     private readonly HashSet<EntityUid> _scratchVisited = new();
-    [Dependency] private readonly SharedStackSystem _stacks = default!;
+    [Dependency] private SharedStackSystem _stacks = default!;
 
     public override void Initialize()
     {

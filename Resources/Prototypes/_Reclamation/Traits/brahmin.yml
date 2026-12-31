@@ -268,7 +268,7 @@
     - hide_brahmin_1
     - hide_brahmin_2
   - type: Appearance
-  - type: StaticPrice
+  - type: StackPrice
     price: 1
 - type: entity
   parent: N14MaterialBrahminHide
@@ -312,7 +312,7 @@
   - type: PhysicalComposition
     materialComposition:
       RawLeather: 100
-  - type: StaticPrice
+  - type: StackPrice
     price: 1
 - type: entity
   parent: N14MaterialRawLeather

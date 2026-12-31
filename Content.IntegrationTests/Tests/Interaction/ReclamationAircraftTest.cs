@@ -11,6 +11,8 @@ namespace Content.IntegrationTests.Tests.Interaction;
 
 public sealed class ReclamationAircraftTest : InteractionTest
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<TraitPrototype> N14VertibirdPilotPerkId = "N14VertibirdPilotPerk";
+
     protected override string PlayerPrototype => "MobHuman";
 
     [TestCase("N14VehicleHotAirBalloon")]
@@ -26,7 +28,7 @@ public sealed class ReclamationAircraftTest : InteractionTest
         await Server.WaitAssertion(() => Assert.That(SComp<VertibirdComponent>(aircraft).Pilot, Is.Null));
         await Server.WaitPost(() =>
         {
-            foreach (var special in SProtoMan.Index<TraitPrototype>("N14VertibirdPilotPerk").Specials)
+            foreach (var special in SProtoMan.Index<TraitPrototype>(N14VertibirdPilotPerkId).Specials)
                 special.AfterEquip(SPlayer);
         });
         await SendBui(VertibirdUiKey.Key, new VertibirdSelectSeatMessage(0));

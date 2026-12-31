@@ -44,6 +44,9 @@
     range: 8
     sound:
       path: /Audio/Ambience/Objects/drain.ogg
+  - type: ContainerContainer
+    containers:
+      stash: !type:ContainerSlot {}
   - type: SecretStash
     secretStashName: secret-stash-toilet
     maxItemSize: Small
@@ -151,6 +154,9 @@
     state: junk_toilet
     snapCardinals: false
     drawdepth: Overdoors
+  - type: ContainerContainer
+    containers:
+      stash: !type:ContainerSlot {}
   - type: SecretStash
     secretStashName: secret-stash-toilet
     maxItemSize: Small

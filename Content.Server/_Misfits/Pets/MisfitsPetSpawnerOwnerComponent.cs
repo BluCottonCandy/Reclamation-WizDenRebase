@@ -18,5 +18,5 @@ public sealed partial class MisfitsPetSpawnerOwnerComponent : Component
     /// companion next to them.
     /// </summary>
     [DataField]
-    public EntityUid Owner;
+    public new EntityUid Owner;
 }

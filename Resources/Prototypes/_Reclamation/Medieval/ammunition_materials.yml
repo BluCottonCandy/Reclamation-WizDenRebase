@@ -181,7 +181,7 @@
       reagents:
       - ReagentId: N14Gunpowder
         Quantity: 10
-  - type: StaticPrice
+  - type: StackPrice
     price: 1
 
 - type: entity

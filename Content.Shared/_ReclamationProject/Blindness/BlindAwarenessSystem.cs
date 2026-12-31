@@ -8,12 +8,12 @@ using Content.Shared.Inventory;
 namespace Content.Shared._ReclamationProject.Blindness;
 
 /// <summary>Combines passive awareness aids with the blindness trait's concentration radius.</summary>
-public sealed class BlindAwarenessSystem : EntitySystem
+public sealed partial class BlindAwarenessSystem : EntitySystem
 {
     private const float PassiveRadiusMultiplier = 3f;
     private static readonly string[] BlindfoldSlots = { "eyes", "head", "mask" };
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     [Dependency] private BodySystem _body = default!;
 

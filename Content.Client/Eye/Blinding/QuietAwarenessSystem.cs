@@ -11,17 +11,17 @@ namespace Content.Client.Eye.Blinding;
 /// <summary>Removes quiet characters from the scene before auditory outlines are generated.</summary>
 public sealed partial class QuietAwarenessSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SpriteSystem _sprites = default!;
-    [Dependency] private readonly BlindAwarenessSystem _awareness = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SpriteSystem _sprites = default!;
+    [Dependency] private BlindAwarenessSystem _awareness = default!;
     private const string ShaderId = "ReclamationQuietAwareness";
     private readonly HashSet<EntityUid> _masked = new();
     private ShaderInstance _shader = default!;
     private ShaderInstance _echoShader = default!;
     private readonly Dictionary<EntityUid, TimeSpan> _echoes = new();
-    [Dependency] private readonly SharedTransformSystem _transforms = default!;
+    [Dependency] private SharedTransformSystem _transforms = default!;
 
     public override void Initialize()
     {

@@ -18,11 +18,11 @@ public sealed partial class HallucinationPainSystem : EntitySystem
     private static readonly EntProtoId Collapse = "ReclamationHallucinationCollapse";
     private static readonly EntProtoId Rainbow = "StatusEffectSeeingRainbow";
     private static readonly EntProtoId DrugHigh = "ReclamationDrugHigh";
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mob = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly MobThresholdSystem _thresholds = default!;
-    [Dependency] private readonly StatusEffectsSystem _effects = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mob = default!;
+    [Dependency] private DamageableSystem _damage = default!;
+    [Dependency] private MobThresholdSystem _thresholds = default!;
+    [Dependency] private StatusEffectsSystem _effects = default!;
 
     public override void Initialize()
     {

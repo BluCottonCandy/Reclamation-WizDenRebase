@@ -30,6 +30,11 @@ namespace Content.IntegrationTests.Tests.Lobby;
 
 public sealed class ReclamationPerkTest : GameTest
 {
+    private static readonly string N14BalloonPilotPerkId = "N14BalloonPilotPerk";
+    private static readonly string ParacusiaId = "Paracusia";
+    private static readonly Robust.Shared.Prototypes.ProtoId<Content.Shared.NPC.Prototypes.NpcFactionPrototype> SimpleHostileId = "SimpleHostile";
+    private static readonly Robust.Shared.Prototypes.ProtoId<TraitPrototype> N14RidingPerkId = "N14RidingPerk";
+
     [Robust.UnitTesting.Pool.TestPrototypes]
     private const string ShortMemoryBrahmin = """
         - type: entity
@@ -277,7 +282,7 @@ public sealed class ReclamationPerkTest : GameTest
             var selected = profile.TraitPreferences.Single();
             Assert.That(selected.Id, Is.EqualTo("N14VertibirdPilotPerk"));
             Assert.That(SProtoMan.Index(selected).Cost, Is.EqualTo(10));
-            Assert.That(SProtoMan.HasIndex<TraitPrototype>("N14BalloonPilotPerk"), Is.False);
+            Assert.That(SProtoMan.HasIndex<TraitPrototype>(N14BalloonPilotPerkId), Is.False);
             var pilot = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
             Apply(pilot, selected.Id);
             Assert.That(SEntMan.HasComponent<Content.Shared._Misfits.Vehicles.Vertibird.VertibirdPilotPerkComponent>(pilot), Is.True);
@@ -300,7 +305,7 @@ public sealed class ReclamationPerkTest : GameTest
                 new(), picks, new());
             var selected = loaded.TraitPreferences.Single();
             Assert.That(selected.Id, Is.EqualTo("TraitParacusiaAuditory"));
-            Assert.That(SProtoMan.HasIndex<TraitPrototype>("Paracusia"), Is.False);
+            Assert.That(SProtoMan.HasIndex<TraitPrototype>(ParacusiaId), Is.False);
             Assert.That(SProtoMan.Index(selected).Cost, Is.EqualTo(-2));
             var mob = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
             Apply(mob, selected.Id);
@@ -766,7 +771,7 @@ public sealed class ReclamationPerkTest : GameTest
                 Assert.That(SEntMan.HasComponent<Content.Shared.NPC.ActiveNPCComponent>(mob), Is.False);
                 var factions = SEntMan.System<Content.Shared.NPC.Systems.NpcFactionSystem>();
                 factions.ClearFactions(player);
-                factions.AddFaction(player, "SimpleHostile");
+                factions.AddFaction(player, SimpleHostileId);
                 Assert.That(SEntMan.System<Content.Server.NPC.Systems.NPCRetaliationSystem>()
                     .TryRetaliate((mob, SComp<Content.Server.NPC.Components.NPCRetaliationComponent>(mob)), player), Is.True);
             });
@@ -910,7 +915,7 @@ public sealed class ReclamationPerkTest : GameTest
             var movement = SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(mount);
             var speed = movement.CurrentSprintSpeed;
             Assert.That(buckles.TryBuckle(rider, rider, mount, popup: false), Is.False);
-            foreach (var special in SProtoMan.Index<TraitPrototype>("N14RidingPerk").Specials)
+            foreach (var special in SProtoMan.Index<TraitPrototype>(N14RidingPerkId).Specials)
                 special.AfterEquip(rider);
             Assert.That(buckles.TryBuckle(rider, rider, mount, popup: false), Is.True);
             Assert.That(SComp<Content.Shared.Movement.Components.RelayInputMoverComponent>(rider).RelayEntity, Is.EqualTo(mount));

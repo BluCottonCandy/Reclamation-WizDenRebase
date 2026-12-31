@@ -3,7 +3,7 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._NC.Trade;
 
-[Serializable, NetSerializable, Prototype("ncStoreListing")]
+[Prototype("ncStoreListing")]
 public sealed partial class StoreListingPrototype : IPrototype
 {
     [IdDataField] public string Id = string.Empty;
@@ -35,7 +35,7 @@ public sealed partial class StoreCatalogEntry
     [DataField("amount")] public int Amount { get; set; } = 1;
 }
 
-[Prototype("storeCategoryStructured")]
+[Prototype]
 public sealed partial class StoreCategoryStructuredPrototype : IPrototype
 {
     [IdDataField]
@@ -48,7 +48,7 @@ public sealed partial class StoreCategoryStructuredPrototype : IPrototype
     public List<StoreCatalogEntry> Entries { get; private set; } = new();
 }
 
-[Prototype("storePresetStructured")]
+[Prototype]
 public sealed partial class StorePresetStructuredPrototype : IPrototype
 {
     [DataField("categories", required: true)]
@@ -62,7 +62,7 @@ public sealed partial class StorePresetStructuredPrototype : IPrototype
 }
 
 
-[Prototype("storeContract")]
+[Prototype]
 public sealed partial class StoreContractPrototype : IPrototype
 {
     [IdDataField] public string ID { get; private set; } = default!;
@@ -95,7 +95,7 @@ public sealed partial class StoreContractTargetEntry
     [DataField("weight")] public int Weight { get; set; } = 1;
 }
 
-[Prototype("storeContractsPreset")]
+[Prototype]
 public sealed partial class StoreContractsPresetPrototype : IPrototype
 {
     [IdDataField] public string ID { get; private set; } = default!;
@@ -133,7 +133,7 @@ public partial struct PackIncludeEntry
     }
 }
 
-[Prototype("storeContractPack")]
+[Prototype]
 public sealed partial class StoreContractPackPrototype : IPrototype
 {
     [IdDataField] public string ID { get; private set; } = default!;
@@ -147,7 +147,7 @@ public sealed partial class StoreContractPackPrototype : IPrototype
 
 
 
-[Prototype("ncContractRewardPool")]
+[Prototype]
 public sealed partial class NcContractRewardPoolPrototype : IPrototype
 {
     [IdDataField] public string ID { get; private set; } = default!;
