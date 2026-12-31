@@ -1,3 +1,5 @@
+#nullable enable annotations
+
 using System.Linq;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos;
@@ -22,6 +24,8 @@ namespace Content.IntegrationTests.Tests.Lobby;
 
 public sealed class TraumaRecoveryTest : GameTest
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<TraitPrototype> N14UnnaturalRegId = "N14UnnaturalReg";
+
     private void SetRoomAir()
     {
         var air = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
@@ -51,7 +55,7 @@ public sealed class TraumaRecoveryTest : GameTest
             var recovery = SEntMan.System<TraumaRecoverySystem>();
             if (perk)
             {
-                var trait = SProtoMan.Index<TraitPrototype>("N14UnnaturalReg");
+                var trait = SProtoMan.Index<TraitPrototype>(N14UnnaturalRegId);
                 Assert.That(trait.Cost, Is.EqualTo(7));
                 foreach (var special in trait.Specials)
                     special.AfterEquip(patient);
@@ -169,7 +173,7 @@ public sealed class TraumaRecoveryTest : GameTest
             SetRoomAir();
             patient = SSpawnAtPosition("MobHuman", TestMap.GridCoords);
             var damage = SEntMan.System<DamageableSystem>();
-            foreach (var special in SProtoMan.Index<TraitPrototype>("N14UnnaturalReg").Specials)
+            foreach (var special in SProtoMan.Index<TraitPrototype>(N14UnnaturalRegId).Specials)
                 special.AfterEquip(patient);
             damage.ChangeDamage(patient, new DamageSpecifier { DamageDict = { ["Heat"] = 110 } }, ignoreResistances: true);
             Assert.That(SEntMan.System<MobStateSystem>().IsCritical(patient), Is.True);

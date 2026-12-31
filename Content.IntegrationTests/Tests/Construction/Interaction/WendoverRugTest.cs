@@ -8,6 +8,8 @@ namespace Content.IntegrationTests.Tests.Construction.Interaction;
 
 public sealed class WendoverRugTest : InteractionTest
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<DamageTypePrototype> BluntId = "Blunt";
+
     [TestCase("N14RugMat", 2)]
     [TestCase("N14RugMatWelcome", 2)]
     [TestCase("N14RugMatVulgar1", 2)]
@@ -43,7 +45,7 @@ public sealed class WendoverRugTest : InteractionTest
     public async Task StationCarpetDropsTileAtFiveDamage(string carpet, string tile)
     {
         var target = await SpawnTarget(carpet);
-        var unit = new DamageSpecifier(SProtoMan.Index<DamageTypePrototype>("Blunt"), 1);
+        var unit = new DamageSpecifier(SProtoMan.Index<DamageTypePrototype>(BluntId), 1);
         await Server.WaitAssertion(() =>
         {
             SEntMan.System<DamageableSystem>().ChangeDamage(ToServer(target), unit * 4, ignoreResistances: true);

@@ -15,6 +15,8 @@ namespace Content.IntegrationTests.Tests.NPC;
 
 public sealed class RangedRetreatTest : GameTest
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<TraitPrototype> N14PetCentaurId = "N14PetCentaur";
+
     [TestCase("MobHivebotRanged", true)]
     [TestCase("N14MobCentaur", false)]
     public async Task RetreatTakesPrecedenceWithinTwoAndAHalfTiles(string prototype, bool usesSidestep)
@@ -134,7 +136,7 @@ public sealed class RangedRetreatTest : GameTest
         await CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var perk = SProtoMan.Index<TraitPrototype>("N14PetCentaur");
+            var perk = SProtoMan.Index<TraitPrototype>(N14PetCentaurId);
             Assert.That(perk.Cost, Is.EqualTo(8));
             var requirement = perk.Reclamation!.Requirements.Single();
             Assert.That(requirement.Values, Is.EquivalentTo(new[] { "SuperMutant", "Nightkin" }));
