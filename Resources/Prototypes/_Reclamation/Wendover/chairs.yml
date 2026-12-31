@@ -22,7 +22,7 @@
         sound:
           collection: MetalBreak
   - type: StaticPrice
-    price: 1
+    price: 15
   - type: RequireProjectileTarget
 
 - type: entity
@@ -256,6 +256,8 @@
   name: office chair
   suffix: red
   components:
+  - type: StaticPrice
+    price: 20
   - type: Sprite
     sprite: _Nuclear14/Structures/Furniture/chairs.rsi
     state: office_chair
@@ -278,6 +280,8 @@
   name: office chair
   suffix: blue
   components:
+  - type: StaticPrice
+    price: 20
   - type: Sprite
     sprite: _Nuclear14/Structures/Furniture/chairs.rsi
     state: office_chair_blue
@@ -300,6 +304,8 @@
   name: office chair
   suffix: green
   components:
+  - type: StaticPrice
+    price: 20
   - type: Sprite
     sprite: _Nuclear14/Structures/Furniture/chairs.rsi
     state: office_chair_green
@@ -321,6 +327,8 @@
   id: N14ChairOfficeErgonomic
   suffix: ergo
   components:
+  - type: StaticPrice
+    price: 35
   - type: Sprite
     sprite: _Nuclear14/Structures/Furniture/chairs.rsi
     state: ergo_chair
@@ -335,7 +343,7 @@
   suffix: folding
   components:
   - type: StaticPrice
-    price: 14
+    price: 35
   - type: Sprite
     sprite: Structures/Furniture/folding_chair.rsi
     layers:
@@ -365,6 +373,8 @@
   description: A plastic chair. Looks uncomfy.
   suffix: plastic
   components:
+  - type: StaticPrice
+    price: 40
   - type: Sprite
     state: plastic_chair
   - type: Construction

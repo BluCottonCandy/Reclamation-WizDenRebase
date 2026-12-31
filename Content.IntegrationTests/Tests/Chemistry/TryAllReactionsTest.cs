@@ -116,9 +116,19 @@ public sealed class TryAllReactionsTest : GameTest
 
                     await Server.WaitAssertion(() =>
                     {
-                        //you just got linq'd fool
+                        // Boiling salt water also triggers Saline in the same beaker.
+                        // One unit of water consumes 0.25 salt at the 4:1 recipe ratio.
+                        var expectedProducts = reactionPrototype.Products;
+                        if (reactionPrototype.ID == "WaterSalt")
+                        {
+                            expectedProducts = new()
+                            {
+                                ["Saline"] = 1.25f,
+                                ["TableSalt"] = 0.75f,
+                            };
+                        }
                         //(i'm sorry)
-                        var foundProductsMap = reactionPrototype.Products
+                        var foundProductsMap = expectedProducts
                             .Concat(reactionPrototype.Reactants
                                 .Where(x => x.Value.Catalyst)
                                 .ToDictionary(x => x.Key, x => x.Value.Amount)
@@ -129,11 +139,11 @@ public sealed class TryAllReactionsTest : GameTest
                         {
                             Assert.That(foundProductsMap.TryFirstOrNull(
                                 x => x.Key.Key == reagent.Prototype && x.Key.Value == quantity,
-                                out var foundProduct));
+                                out var foundProduct), Is.True, $"{reaction}: unexpected {quantity} of {reagent.Prototype}");
                             foundProductsMap[foundProduct!.Value.Key] = true;
                         }
 
-                        Assert.That(foundProductsMap.All(x => x.Value));
+                        Assert.That(foundProductsMap.All(x => x.Value), Is.True, $"{reaction}: missing products");
                     });
                 }
                 finally

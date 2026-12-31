@@ -325,6 +325,7 @@
   name: leather boots
   description: Brown leather boots, that's all.
   components:
+  - type: ContainerContainer
   - type: Sprite
     sprite: _Nuclear14/Clothing/Shoes/FalloutBoots/leatherboots.rsi
   - type: Clothing

@@ -21,6 +21,8 @@ public sealed partial class SolutionRegenerationSystem : EntitySystem
 
     private void OnMapInit(Entity<SolutionRegenerationComponent> ent, ref MapInitEvent args)
     {
+        // The transient timer marker belongs to running maps only.
+        RefreshActivity(ent);
         if (ent.Comp.RefillOnDrain)
             return;
 
@@ -30,6 +32,12 @@ public sealed partial class SolutionRegenerationSystem : EntitySystem
     }
 
     private void OnStartup(Entity<SolutionRegenerationComponent> ent, ref ComponentStartup args)
+    {
+        if (MetaData(ent.Owner).EntityLifeStage == EntityLifeStage.MapInitialized)
+            RefreshActivity(ent);
+    }
+
+    private void RefreshActivity(Entity<SolutionRegenerationComponent> ent)
     {
         if (!ent.Comp.RefillOnDrain)
             EnsureComp<ActiveSolutionRegenerationComponent>(ent);
@@ -45,7 +53,8 @@ public sealed partial class SolutionRegenerationSystem : EntitySystem
 
     private void OnSolutionChanged(Entity<SolutionRegenerationComponent> ent, ref SolutionChangedEvent args)
     {
-        if (ent.Comp.RefillOnDrain && ent.Owner == args.Solution.Owner && !TerminatingOrDeleted(ent))
+        if (ent.Comp.RefillOnDrain && ent.Owner == args.Solution.Owner &&
+            MetaData(ent.Owner).EntityLifeStage == EntityLifeStage.MapInitialized)
             RefreshRefill(ent, args.Solution.Comp);
     }
 

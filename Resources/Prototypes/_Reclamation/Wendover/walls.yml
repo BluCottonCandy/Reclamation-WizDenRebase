@@ -1981,7 +1981,7 @@
             visible: true
   - type: ReinforcedWallReplacementMarker
   - type: StaticPrice
-    price: 150
+    price: 230
   - type: RadiationBlocker
     resistance: 8
   - type: Injurable

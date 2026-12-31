@@ -127,7 +127,7 @@
       AntChitin: 100
   - type: Item
     size: Small
-  - type: StaticPrice
+  - type: StackPrice
     price: 2
 
 - type: entity

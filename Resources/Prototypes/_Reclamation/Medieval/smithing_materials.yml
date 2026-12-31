@@ -102,7 +102,7 @@
   - type: PhysicalComposition
     materialComposition:
       Leather: 100
-  - type: StaticPrice
+  - type: StackPrice
     price: 2
 
 - type: entity
@@ -141,7 +141,7 @@
       Thread: 100
   - type: Item
     size: Small
-  - type: StaticPrice
+  - type: StackPrice
     price: 1
 
 - type: entity

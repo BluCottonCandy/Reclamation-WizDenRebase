@@ -7,6 +7,7 @@
   - BaseSlicingRefinableButchering
   description: It's a dirty wasteland animal. Watch out for it's bite, it could be infectious.
   components:
+  - type: ContainerContainer
   - type: InputMover
   - type: ProximityNPC
   - type: MobMover
@@ -56,8 +57,6 @@
   - type: Damageable
     radiationDamageTypes: []
     damageModifierSet: WastelandAnimal
-  - type: Puller
-    needsHands: true
   - type: IgnitionSource
   - type: Grammar
     attributes:
@@ -585,6 +584,8 @@
   description: These pests kill anything that moves, and they are fast. There is a bounty for exterminating these, which
     you can cash in by selling their acid sacs as proof of kill.
   components:
+  - type: Temperature
+    heatCapacity: 5890.4863
   - type: MovementSpeedModifier
     baseWalkSpeed: 3
     baseSprintSpeed: 5
@@ -676,6 +677,8 @@
   description: With a parasitic stinger that launches their acidic larvae at victims, bloatflies are a uniquely disgusting
     pest in the wasteland.
   components:
+  - type: Temperature
+    heatCapacity: 5890.4863
   - type: Sprite
     drawdepth: Mobs
     layers:

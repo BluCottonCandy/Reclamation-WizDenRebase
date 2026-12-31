@@ -1,7 +1,7 @@
 meta:
   format: 7
   category: Map
-  entityCount: 118
+  entityCount: 119
 maps:
 - 2
 grids:
@@ -112,6 +112,13 @@ entities:
     - type: Transform
       parent: 1
       pos: -78.5,173.5
+- proto: SpawnPointLatejoin
+  entities:
+  - uid: 90001
+    components:
+    - type: Transform
+      parent: 1
+      pos: -71.5,173.5
 - proto: MisfitsSpawnPointBoSKnight
   entities:
   - uid: 78320
