@@ -146,6 +146,7 @@
   - type: Construction
     graph: MeatMirelurkClaw
     node: MeatCooked
+    defaultTarget: null
   - type: StaticPrice
     price: 1
 
@@ -170,6 +171,7 @@
   - type: Construction
     graph: MeatRadlurkClaw
     node: MeatCooked
+    defaultTarget: null
   - type: StaticPrice
     price: 1
 

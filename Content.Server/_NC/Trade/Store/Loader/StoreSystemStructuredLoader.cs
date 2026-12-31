@@ -34,8 +34,12 @@ public sealed partial class StoreSystemStructuredLoader : EntitySystem
     public void EnsureLoaded(EntityUid uid, NcStoreComponent comp, string reason) =>
         EnsureLoadedInternal(uid, comp, reason, true);
 
-    private void OnStartup(EntityUid uid, NcStoreComponent comp, ComponentStartup args) =>
-        EnsureLoadedInternal(uid, comp, "Startup", true);
+    private void OnStartup(EntityUid uid, NcStoreComponent comp, ComponentStartup args)
+    {
+        // MapInit populates runtime listings. Only load here for components added later.
+        if (MetaData(uid).EntityLifeStage == EntityLifeStage.MapInitialized)
+            EnsureLoadedInternal(uid, comp, "Startup", true);
+    }
 
     private void EnsureLoadedInternal(EntityUid uid, NcStoreComponent comp, string reason, bool allowContractsInit)
     {

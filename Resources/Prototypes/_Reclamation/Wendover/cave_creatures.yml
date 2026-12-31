@@ -8,6 +8,8 @@
   description: It's a dirty wasteland animal. Watch out for it's bite, it could be infectious.
   components:
   - type: ContainerContainer
+    containers:
+      body_organs: !type:Container {}
   - type: InputMover
   - type: ProximityNPC
   - type: MobMover
@@ -188,6 +190,8 @@
   id: N14MobGiantAnt
   description: It only views you as a pile of resources for the colony. Treat it likewise or die a fool.
   components:
+  - type: Temperature
+    heatCapacity: 339292.06
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -329,6 +333,8 @@
   description: Nothing can kill the roaches, you can launch as many doomsdays as you like, they'll still crawl out of
     the rubble.
   components:
+  - type: Temperature
+    heatCapacity: 7539.8228
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -408,6 +414,8 @@
   description: Fast but weak pests that tend to join colonies of their cousins, the molerats and giant rats, instead
     of making their own nests.
   components:
+  - type: Temperature
+    heatCapacity: 7539.8228
   - type: Sprite
     drawdepth: Mobs
     layers:

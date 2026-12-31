@@ -106,6 +106,7 @@
   id: N14ClothingHeadsetBrotherhoodOfSteel
   name: Brotherhood radio earpiece
   components:
+  - type: ActiveRadio
   - type: ContainerFill
     containers:
       key_slots:
@@ -326,6 +327,8 @@
   description: Brown leather boots, that's all.
   components:
   - type: ContainerContainer
+    containers:
+      item: !type:ContainerSlot {}
   - type: Sprite
     sprite: _Nuclear14/Clothing/Shoes/FalloutBoots/leatherboots.rsi
   - type: Clothing

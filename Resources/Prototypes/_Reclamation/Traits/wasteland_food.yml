@@ -337,7 +337,7 @@
   - type: Construction
     graph: MeatSteakRadchicken
     node: SteakCooked
-    defaultTarget: SteakCooked
+    defaultTarget: null
   - type: StaticPrice
     price: 1
 - type: entity
@@ -360,7 +360,7 @@
   - type: Construction
     graph: MeatSteakPigrat
     node: SteakCooked
-    defaultTarget: SteakCooked
+    defaultTarget: null
   - type: StaticPrice
     price: 1
 - type: entity
@@ -384,7 +384,7 @@
   - type: Construction
     graph: MeatRadroach
     node: MeatCooked
-    defaultTarget: MeatCooked
+    defaultTarget: null
   - type: StaticPrice
     price: 1
 - type: entity
@@ -428,7 +428,7 @@
   - type: Construction
     graph: MeatSteakBrahmin
     node: SteakCooked
-    defaultTarget: SteakCooked
+    defaultTarget: null
   - type: StaticPrice
     price: 1
 - type: entity
@@ -563,7 +563,7 @@
   - type: Construction
     graph: FoodMeatRad
     node: MeatCooked
-    defaultTarget: MeatCooked
+    defaultTarget: null
   - type: Solution
     solution:
       maxVol: 20
@@ -586,7 +586,7 @@
   - type: Construction
     graph: MeatRadchickenCutlet
     node: CutletCooked
-    defaultTarget: CutletCooked
+    defaultTarget: null
   - type: StaticPrice
     price: 1
 - type: entity
@@ -603,7 +603,7 @@
   - type: Construction
     graph: MeatBrahminCutlet
     node: CutletCooked
-    defaultTarget: CutletCooked
+    defaultTarget: null
   - type: StaticPrice
     price: 1
 - type: entity
@@ -637,6 +637,6 @@
   - type: Construction
     graph: MeatRadCutlet
     node: CutletCooked
-    defaultTarget: CutletCooked
+    defaultTarget: null
   - type: StaticPrice
     price: 1
