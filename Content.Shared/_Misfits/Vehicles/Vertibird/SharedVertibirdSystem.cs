@@ -12,12 +12,12 @@ namespace Content.Shared._Misfits.Vehicles.Vertibird;
 /// cargo bay (the client uses it to decide if a drag is a valid drop, the server to
 /// validate the drop it is handed).
 /// </summary>
-public sealed class SharedVertibirdSystem : EntitySystem
+public sealed partial class SharedVertibirdSystem : EntitySystem
 {
     /// <summary>Container holding crates loaded into the cargo bay.</summary>
     public const string CargoContainerId = "vertibird-cargo";
 
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     /// <summary>
     /// A closed crate can be loaded while the bay still has room. Open crates are

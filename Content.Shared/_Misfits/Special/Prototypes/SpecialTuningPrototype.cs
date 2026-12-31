@@ -4,15 +4,17 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Misfits.Special.Prototypes;
 
-[Prototype("specialTuning")]
+[Prototype]
 public sealed partial class SpecialTuningPrototype : IPrototype
 {
     // Code defaults keep the system usable in tests or when the tuning prototype
     // is not loaded. Production values should live in YAML.
+#pragma warning disable RA0039 // Unregistered defaults for tests without a prototype manager. Never indexed or sent.
     public static readonly SpecialTuningPrototype Fallback = new()
     {
         ID = "Fallback",
     };
+#pragma warning restore RA0039
 
     [IdDataField]
     public string ID { get; private set; } = default!;
