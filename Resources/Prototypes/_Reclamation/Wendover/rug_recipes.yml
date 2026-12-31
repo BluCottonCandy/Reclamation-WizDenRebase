@@ -1,0 +1,169 @@
+- type: construction
+  id: N14RugMat
+  name: reclamation-construction-n14rugmat-name
+  description: reclamation-construction-n14rugmat-description
+  graph: N14Rugs
+  targetNode: rugmat
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatWelcome
+  name: reclamation-construction-n14rugmatwelcome-name
+  description: reclamation-construction-n14rugmat-description
+  graph: N14Rugs
+  targetNode: rugwelcome
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatVulgar1
+  name: reclamation-construction-n14rugmatvulgar1-name
+  description: reclamation-construction-n14rugmatvulgar1-description
+  graph: N14Rugs
+  targetNode: rugvulgar1
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatVulgar2
+  name: reclamation-construction-n14rugmatvulgar1-name
+  description: reclamation-construction-n14rugmatvulgar1-description
+  graph: N14Rugs
+  targetNode: rugvulgar2
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatTown
+  name: reclamation-construction-n14rugmattown-name
+  description: reclamation-construction-n14rugmattown-description
+  graph: N14Rugs
+  targetNode: rugtown
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatNCR
+  name: reclamation-construction-n14rugmatncr-name
+  description: reclamation-construction-n14rugmatncr-description
+  graph: N14Rugs
+  targetNode: rugncr
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatBOS
+  name: reclamation-construction-n14rugmatbos-name
+  description: reclamation-construction-n14rugmatncr-description
+  graph: N14Rugs
+  targetNode: rugbos
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatRubberSingle
+  name: reclamation-construction-n14rugmatrubbersingle-name
+  description: reclamation-construction-n14rugmatrubbersingle-description
+  graph: N14Rugs
+  targetNode: rubbersingle
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatRubber1
+  name: reclamation-construction-n14rugmatrubbersingle-name
+  description: reclamation-construction-n14rugmatrubbersingle-description
+  graph: N14Rugs
+  targetNode: rubber1
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatRubber2
+  name: reclamation-construction-n14rugmatrubbersingle-name
+  description: reclamation-construction-n14rugmatrubbersingle-description
+  graph: N14Rugs
+  targetNode: rubber2
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatRubber3
+  name: reclamation-construction-n14rugmatrubbersingle-name
+  description: reclamation-construction-n14rugmatrubbersingle-description
+  graph: N14Rugs
+  targetNode: rubber3
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugMatRubberLarge
+  name: reclamation-construction-n14rugmatrubbersingle-name
+  description: reclamation-construction-n14rugmatrubberlarge-description
+  graph: N14Rugs
+  targetNode: rubberlarge
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugBlue
+  name: reclamation-construction-n14rugblue-name
+  description: reclamation-construction-n14rugblue-description
+  graph: N14Rugs
+  targetNode: rugblue
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugBlueShag
+  name: reclamation-construction-n14rugblueshag-name
+  description: reclamation-construction-n14rugblue-description
+  graph: N14Rugs
+  targetNode: rugblueshag
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugBrownFancy
+  name: reclamation-construction-n14rugbrownfancy-name
+  description: reclamation-construction-n14rugbrownfancy-description
+  graph: N14Rugs
+  targetNode: rugfancy
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugRed
+  name: reclamation-construction-n14rugred-name
+  description: reclamation-construction-n14rugred-description
+  graph: N14Rugs
+  targetNode: rugred
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+
+- type: construction
+  id: N14RugYellow
+  name: reclamation-construction-n14rugyellow-name
+  description: reclamation-construction-n14rugyellow-description
+  graph: N14Rugs
+  targetNode: rugyellow
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
